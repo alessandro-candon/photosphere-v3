@@ -1,20 +1,7 @@
 <template>
   <div>
-    <PageHeader
-      :title="albumName"
-      :subtitle="totalCount > 0 ? `${totalCount} items` : undefined"
-      back-to="/albums"
-    >
+    <PageHeader :title="albumName" back-to="/albums">
       <template #actions>
-        <Button
-          v-if="items.length > 0 && canEditAlbums"
-          :variant="selecting ? 'default' : 'outline'"
-          size="sm"
-          @click="selectionStore.toggleSelecting"
-        >
-          {{ selecting ? 'Done' : 'Select' }}
-        </Button>
-
         <Button
           v-if="canEditAlbums"
           variant="outline"
@@ -174,7 +161,6 @@ const deleteSubmitting = ref(false)
 
 const {
   items,
-  totalCount,
   hasMore,
   loading,
   loadingMore,

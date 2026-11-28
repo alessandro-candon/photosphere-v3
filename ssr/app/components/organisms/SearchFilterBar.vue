@@ -1,12 +1,12 @@
 <template>
   <div class="mb-4 space-y-2.5">
-    <div class="flex flex-wrap items-center gap-2">
+    <div class="flex items-center gap-1.5 sm:gap-2">
       <!-- Scope Selector (Tags vs Captions) -->
       <Select
         id="search-field-select"
         :model-value="selectedField"
         aria-label="Search scope"
-        class="w-32 sm:w-36 shrink-0"
+        class="w-24 sm:w-28 shrink-0 px-2 text-xs sm:text-sm"
         @update:model-value="onFieldChange"
       >
         <option value="labels">Tags</option>
@@ -14,7 +14,7 @@
       </Select>
 
       <!-- Search box + autocomplete suggestions -->
-      <div class="relative min-w-[200px] flex-1">
+      <div class="relative min-w-0 flex-1">
         <Search
           class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
         />
@@ -40,7 +40,7 @@
 
         <!-- Suggestions dropdown -->
         <div
-          v-if="suggestionsOpen && suggestions.length > 0 && searchText.trim()"
+          v-if="suggestionsOpen && suggestions.length > 0 && searchText.trim().length >= 2"
           class="absolute left-0 right-0 top-full z-20 mt-1 max-h-64 overflow-y-auto rounded-xl border border-border bg-surface-elevated p-1 shadow-lg"
           role="listbox"
         >
@@ -57,14 +57,20 @@
         </div>
       </div>
 
-      <Button variant="default" @click="submitSearch">Search</Button>
-
-      <Button variant="outline" @click="openFilterSheet">
+      <Button
+        variant="outline"
+        size="icon"
+        class="relative shrink-0"
+        aria-label="Filters"
+        @click="openFilterSheet"
+      >
         <SlidersHorizontal class="h-4 w-4" />
-        <span>Filters</span>
-        <Badge v-if="activeFilterCount > 0" variant="default" class="ml-0.5">
+        <span
+          v-if="activeFilterCount > 0"
+          class="pointer-events-none absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground"
+        >
           {{ activeFilterCount }}
-        </Badge>
+        </span>
       </Button>
     </div>
 
@@ -153,7 +159,7 @@
         </button>
       </Badge>
 
-      <Button variant="ghost" size="sm" @click="emit('clear-filters')">Clear all</Button>
+      <Button variant="ghost" size="sm" @click="clearAllFilters">Clear all</Button>
     </div>
 
     <!-- Filter Sheet -->
@@ -276,8 +282,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { storeToRefs } from 'pinia'
 import { MapPin, Search, SlidersHorizontal, X } from 'lucide-vue-next'
+import { useFilterStore } from '../../stores/filters'
 import ErrorBanner from '../common/ErrorBanner.vue'
 import Badge from '../ui/Badge.vue'
 import Button from '../ui/Button.vue'
@@ -292,40 +300,39 @@ import type {
   SearchSuggestion,
 } from '../../types'
 
-const props = defineProps<{
-  filters: GalleryFilters
-  suggestions: SearchSuggestion[]
-  locationResults: LocationSearchResult[]
-  locationLoading: boolean
-  locationError: string
-}>()
+const SEARCH_DEBOUNCE_MS = 500
+const MIN_AUTO_SEARCH_CHARS = 2
 
-const emit = defineEmits<{
-  'apply-filters': [filters: GalleryFilters]
-  'clear-filters': []
-  'query-input': [payload: { q: string; field: SearchFieldMode }]
-  'location-search': [q: string]
-}>()
+const filterStore = useFilterStore()
+const { filters, suggestions, locationResults, locationLoading, locationError } =
+  storeToRefs(filterStore)
 
-const selectedField = ref<SearchFieldMode>(props.filters.searchField || 'labels')
-const searchText = ref(props.filters.q || '')
+const selectedField = ref<SearchFieldMode>(filters.value.searchField || 'labels')
+const searchText = ref(filters.value.q || '')
 const suggestionsOpen = ref(false)
 const sheetOpen = ref(false)
 
-const draftFileType = ref<string>(props.filters.fileType || '')
-const draftDateFrom = ref(props.filters.dateFrom || '')
-const draftDateTo = ref(props.filters.dateTo || '')
-const draftNotInAlbum = ref(Boolean(props.filters.notInAlbum))
-const placeInput = ref(props.filters.place || '')
-const draftLat = ref<number | undefined>(props.filters.lat)
-const draftLng = ref<number | undefined>(props.filters.lng)
-const draftPlace = ref<string | undefined>(props.filters.place)
-const draftRadiusStr = ref(String(props.filters.radiusKm ?? 10))
+const draftFileType = ref<string>(filters.value.fileType || '')
+const draftDateFrom = ref(filters.value.dateFrom || '')
+const draftDateTo = ref(filters.value.dateTo || '')
+const draftNotInAlbum = ref(Boolean(filters.value.notInAlbum))
+const placeInput = ref(filters.value.place || '')
+const draftLat = ref<number | undefined>(filters.value.lat)
+const draftLng = ref<number | undefined>(filters.value.lng)
+const draftPlace = ref<string | undefined>(filters.value.place)
+const draftRadiusStr = ref(String(filters.value.radiusKm ?? 10))
 
-let suggestTimer: ReturnType<typeof setTimeout> | null = null
+let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null
+
+const clearDebounceTimer = () => {
+  if (searchDebounceTimer) {
+    clearTimeout(searchDebounceTimer)
+    searchDebounceTimer = null
+  }
+}
 
 watch(
-  () => props.filters,
+  filters,
   (next) => {
     if (next.searchField) {
       selectedField.value = next.searchField
@@ -334,7 +341,9 @@ watch(
     } else if (next.labelIndex !== undefined) {
       selectedField.value = 'labels'
     }
-    searchText.value = next.q || ''
+    if ((next.q || '') !== searchText.value.trim()) {
+      searchText.value = next.q || ''
+    }
     draftFileType.value = next.fileType || ''
     draftDateFrom.value = next.dateFrom || ''
     draftDateTo.value = next.dateTo || ''
@@ -349,25 +358,25 @@ watch(
 )
 
 const activeScopeLabel = computed(() =>
-  props.filters.searchField === 'captions' || props.filters.captionIndex !== undefined
+  filters.value.searchField === 'captions' || filters.value.captionIndex !== undefined
     ? 'Captions'
     : 'Tags'
 )
 
 const activeFilterCount = computed(() => {
   let count = 0
-  if (props.filters.fileType) count += 1
-  if (props.filters.dateFrom || props.filters.dateTo) count += 1
-  if (props.filters.lat !== undefined && props.filters.lng !== undefined) count += 1
-  if (props.filters.notInAlbum) count += 1
+  if (filters.value.fileType) count += 1
+  if (filters.value.dateFrom || filters.value.dateTo) count += 1
+  if (filters.value.lat !== undefined && filters.value.lng !== undefined) count += 1
+  if (filters.value.notInAlbum) count += 1
   return count
 })
 
 const hasAnyActiveFilter = computed(
   () =>
-    Boolean(props.filters.q) ||
-    props.filters.labelIndex !== undefined ||
-    props.filters.captionIndex !== undefined ||
+    Boolean(filters.value.q) ||
+    filters.value.labelIndex !== undefined ||
+    filters.value.captionIndex !== undefined ||
     activeFilterCount.value > 0
 )
 
@@ -376,17 +385,17 @@ const onFieldChange = (rawField: string) => {
   selectedField.value = nextField
   searchText.value = ''
   suggestionsOpen.value = false
-  if (suggestTimer) clearTimeout(suggestTimer)
-  emit('query-input', { q: '', field: nextField })
+  clearDebounceTimer()
+  void filterStore.handleSuggestionQuery({ q: '', field: nextField })
 
   if (
-    props.filters.q ||
-    props.filters.labelIndex !== undefined ||
-    props.filters.captionIndex !== undefined ||
-    props.filters.searchField
+    filters.value.q ||
+    filters.value.labelIndex !== undefined ||
+    filters.value.captionIndex !== undefined ||
+    filters.value.searchField
   ) {
-    emit('apply-filters', {
-      ...props.filters,
+    void filterStore.applyFilters({
+      ...filters.value,
       searchField: nextField,
       q: undefined,
       labelIndex: undefined,
@@ -397,19 +406,63 @@ const onFieldChange = (rawField: string) => {
 
 const onSearchInput = (value: string) => {
   searchText.value = value
+  clearDebounceTimer()
+
+  const trimmed = value.trim()
+  if (trimmed.length < MIN_AUTO_SEARCH_CHARS) {
+    suggestionsOpen.value = false
+    void filterStore.handleSuggestionQuery({ q: '', field: selectedField.value })
+
+    if (trimmed.length === 0) {
+      searchDebounceTimer = setTimeout(() => {
+        searchDebounceTimer = null
+        if (searchText.value.trim().length > 0) return
+        if (
+          filters.value.q ||
+          filters.value.labelIndex !== undefined ||
+          filters.value.captionIndex !== undefined
+        ) {
+          void filterStore.applyFilters(
+            {
+              ...filters.value,
+              q: undefined,
+              labelIndex: undefined,
+              captionIndex: undefined,
+            },
+            { replace: true }
+          )
+        }
+      }, SEARCH_DEBOUNCE_MS)
+    }
+    return
+  }
+
   suggestionsOpen.value = true
-  if (suggestTimer) clearTimeout(suggestTimer)
-  suggestTimer = setTimeout(() => {
-    emit('query-input', { q: value, field: selectedField.value })
-  }, 250)
+  searchDebounceTimer = setTimeout(() => {
+    searchDebounceTimer = null
+    const currentTrimmed = searchText.value.trim()
+    if (currentTrimmed.length < MIN_AUTO_SEARCH_CHARS) return
+    void filterStore.handleSuggestionQuery({ q: currentTrimmed, field: selectedField.value })
+    void filterStore.applyFilters(
+      {
+        ...filters.value,
+        searchField: selectedField.value,
+        q: currentTrimmed,
+        labelIndex: undefined,
+        captionIndex: undefined,
+      },
+      { replace: true }
+    )
+  }, SEARCH_DEBOUNCE_MS)
 }
 
 const submitSearch = () => {
+  clearDebounceTimer()
   suggestionsOpen.value = false
   const trimmed = searchText.value.trim()
-  emit('apply-filters', {
-    ...props.filters,
-    searchField: trimmed ? selectedField.value : props.filters.searchField,
+  void filterStore.applyFilters({
+    ...filters.value,
+    searchField: trimmed ? selectedField.value : filters.value.searchField,
     q: trimmed || undefined,
     labelIndex: undefined,
     captionIndex: undefined,
@@ -417,12 +470,13 @@ const submitSearch = () => {
 }
 
 const pickSuggestion = (item: SearchSuggestion) => {
+  clearDebounceTimer()
   const itemField: SearchFieldMode = item.kind === 'caption' ? 'captions' : 'labels'
   selectedField.value = itemField
   searchText.value = item.text
   suggestionsOpen.value = false
-  emit('apply-filters', {
-    ...props.filters,
+  void filterStore.applyFilters({
+    ...filters.value,
     searchField: itemField,
     q: item.text,
     labelIndex: itemField === 'labels' ? item.index : undefined,
@@ -431,11 +485,12 @@ const pickSuggestion = (item: SearchSuggestion) => {
 }
 
 const clearQuery = () => {
+  clearDebounceTimer()
   searchText.value = ''
   suggestionsOpen.value = false
-  emit('query-input', { q: '', field: selectedField.value })
-  emit('apply-filters', {
-    ...props.filters,
+  void filterStore.handleSuggestionQuery({ q: '', field: selectedField.value })
+  void filterStore.applyFilters({
+    ...filters.value,
     q: undefined,
     labelIndex: undefined,
     captionIndex: undefined,
@@ -449,7 +504,7 @@ const openFilterSheet = () => {
 
 const triggerLocationSearch = () => {
   if (placeInput.value.trim().length >= 2) {
-    emit('location-search', placeInput.value.trim())
+    void filterStore.handleLocationSearch(placeInput.value.trim())
   }
 }
 
@@ -468,13 +523,14 @@ const clearDraftLocation = () => {
 }
 
 const applyDraftFilters = () => {
+  clearDebounceTimer()
   sheetOpen.value = false
   const trimmed = searchText.value.trim()
-  emit('apply-filters', {
+  void filterStore.applyFilters({
     q: trimmed || undefined,
-    searchField: trimmed || props.filters.searchField ? selectedField.value : undefined,
-    labelIndex: trimmed === props.filters.q ? props.filters.labelIndex : undefined,
-    captionIndex: trimmed === props.filters.q ? props.filters.captionIndex : undefined,
+    searchField: trimmed || filters.value.searchField ? selectedField.value : undefined,
+    labelIndex: trimmed === filters.value.q ? filters.value.labelIndex : undefined,
+    captionIndex: trimmed === filters.value.q ? filters.value.captionIndex : undefined,
     fileType: (draftFileType.value || undefined) as MediaFileType | undefined,
     dateFrom: draftDateFrom.value || undefined,
     dateTo: draftDateTo.value || undefined,
@@ -490,7 +546,7 @@ const applyDraftFilters = () => {
 }
 
 const removeFilter = (key: 'q' | 'fileType' | 'dates' | 'location' | 'notInAlbum') => {
-  const next: GalleryFilters = { ...props.filters }
+  const next: GalleryFilters = { ...filters.value }
   if (key === 'q') {
     next.q = undefined
     next.labelIndex = undefined
@@ -508,6 +564,16 @@ const removeFilter = (key: 'q' | 'fileType' | 'dates' | 'location' | 'notInAlbum
     next.place = undefined
   }
   if (key === 'notInAlbum') next.notInAlbum = undefined
-  emit('apply-filters', next)
+  void filterStore.applyFilters(next)
 }
+
+const clearAllFilters = () => {
+  clearDebounceTimer()
+  suggestionsOpen.value = false
+  void filterStore.clearAllFilters()
+}
+
+onBeforeUnmount(() => {
+  clearDebounceTimer()
+})
 </script>

@@ -27,6 +27,7 @@ export const useSelectionStore = defineStore('selection', () => {
       next.add(hash)
     }
     selectedHashes.value = next
+    selecting.value = next.size > 0
   }
 
   const selectAll = (hashes: string[]) => {

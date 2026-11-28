@@ -522,9 +522,9 @@
     "semantic_hash": ""
   },
   "ssr/app/components/common/MediaTile.vue": {
-    "mtime": 1795371230.1982276,
-    "seen": 1795531935.5633378,
-    "ast_hash": "626bc54cfe6491808f3a068b7693a8f6",
+    "mtime": 1795852500.326094,
+    "seen": 1795852605.4864259,
+    "ast_hash": "b2a445f1346ef57a30da4b552d9a04d0",
     "semantic_hash": ""
   },
   "ssr/app/components/common/ThemeToggle.vue": {
@@ -594,15 +594,15 @@
     "semantic_hash": ""
   },
   "ssr/app/components/organisms/PageHeader.vue": {
-    "mtime": 1795371054.1878586,
-    "seen": 1795531935.563352,
-    "ast_hash": "8486f65ddd13fc0146cffd991cfbb3c2",
+    "mtime": 1795852528.0482814,
+    "seen": 1795852605.486449,
+    "ast_hash": "03b658fa3769191d59f867faa46e1b6b",
     "semantic_hash": ""
   },
   "ssr/app/components/organisms/SearchFilterBar.vue": {
-    "mtime": 1795379194.1476114,
-    "seen": 1795531935.563353,
-    "ast_hash": "7c8e8fd6689b3dbddea9776cae9b6868",
+    "mtime": 1795852501.379101,
+    "seen": 1795852605.4864504,
+    "ast_hash": "0727445857efea4a0ee0be95b8b7b400",
     "semantic_hash": ""
   },
   "ssr/app/components/organisms/SelectionActionBar.vue": {
@@ -678,9 +678,9 @@
     "semantic_hash": ""
   },
   "ssr/app/composables/useGalleryFilters.ts": {
-    "mtime": 1795807809.8614733,
-    "seen": 1795849553.3832142,
-    "ast_hash": "5d8fcee2d5347638a47ff186d9df2898",
+    "mtime": 1795852498.710083,
+    "seen": 1795852605.4864733,
+    "ast_hash": "878d04c94bb8358355bf655f933c1c21",
     "semantic_hash": ""
   },
   "ssr/app/composables/useMapSettings.ts": {
@@ -732,21 +732,21 @@
     "semantic_hash": ""
   },
   "ssr/app/pages/albums/[albumName].vue": {
-    "mtime": 1795371750.0057073,
-    "seen": 1795531935.5634022,
-    "ast_hash": "7ce756203e63c3f06e24d243e4772777",
+    "mtime": 1795852532.0643086,
+    "seen": 1795852605.4864936,
+    "ast_hash": "2031148dad08e3ef6f28d9464538354e",
     "semantic_hash": ""
   },
   "ssr/app/pages/albums/index.vue": {
-    "mtime": 1795371750.05504,
-    "seen": 1795531935.5634036,
-    "ast_hash": "e927c088a94a0a3706810bdd5bc44d54",
+    "mtime": 1795852530.2732966,
+    "seen": 1795852605.4864955,
+    "ast_hash": "e0a4c50a029f59130afaf7abb27c552c",
     "semantic_hash": ""
   },
   "ssr/app/pages/index.vue": {
-    "mtime": 1795807809.8621833,
-    "seen": 1795849553.3832378,
-    "ast_hash": "febaeadfbda9a20f4435dfd5f75d4cc6",
+    "mtime": 1795852524.8632598,
+    "seen": 1795852605.486497,
+    "ast_hash": "a59341dbcc9c3f50b67c8ad39ad8c782",
     "semantic_hash": ""
   },
   "ssr/app/pages/login.vue": {
@@ -756,21 +756,21 @@
     "semantic_hash": ""
   },
   "ssr/app/pages/map.vue": {
-    "mtime": 1795807809.8623145,
-    "seen": 1795849553.3832412,
-    "ast_hash": "c569ddd19fcf4dd948cbf589446d600e",
+    "mtime": 1795852527.244276,
+    "seen": 1795852605.4865003,
+    "ast_hash": "95f6d936b0b365338cc76d285e2cb0b9",
     "semantic_hash": ""
   },
   "ssr/app/pages/memories.vue": {
-    "mtime": 1795807809.8624618,
-    "seen": 1795849553.3832428,
-    "ast_hash": "9a58dbae398d9fe0a801e612f4f436a0",
+    "mtime": 1795852532.861314,
+    "seen": 1795852605.486502,
+    "ast_hash": "bcc0126cd7a64059f6b096a6f88a820f",
     "semantic_hash": ""
   },
   "ssr/app/pages/settings.vue": {
-    "mtime": 1795807809.862573,
-    "seen": 1795849553.3832445,
-    "ast_hash": "3decde39b2d0d96334b98d9e37795161",
+    "mtime": 1795852533.599319,
+    "seen": 1795852605.4865034,
+    "ast_hash": "58dc2c98af28371ca7287ed8c77b1cee",
     "semantic_hash": ""
   },
   "ssr/app/plugins/firebase.client.ts": {
@@ -786,9 +786,9 @@
     "semantic_hash": ""
   },
   "ssr/app/stores/selection.ts": {
-    "mtime": 1795371591.039342,
-    "seen": 1795531935.5634131,
-    "ast_hash": "380de7c8baffbe32187ecff533f23c3f",
+    "mtime": 1795852499.449088,
+    "seen": 1795852605.4865105,
+    "ast_hash": "4b940707a4382136edd4d95b7e963cd1",
     "semantic_hash": ""
   },
   "ssr/app/types/api/index.ts": {
@@ -1482,9 +1482,15 @@
     "semantic_hash": ""
   },
   "ssr/test/app/composables-and-shared.test.ts": {
-    "mtime": 1795807809.8685992,
-    "seen": 1795849553.3833427,
-    "ast_hash": "a8c4fed2f6601744951c696fbab92d7d",
+    "mtime": 1795852576.307608,
+    "seen": 1795852605.486609,
+    "ast_hash": "4a1b1609155d071bd9cbb1d689598a8a",
+    "semantic_hash": ""
+  },
+  "ssr/app/stores/filters.ts": {
+    "mtime": 1795852497.961078,
+    "seen": 1795852605.4865086,
+    "ast_hash": "6203a7501e035645be406341a25a2b1a",
     "semantic_hash": ""
   }
 }

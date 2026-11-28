@@ -1,29 +1,6 @@
 <template>
   <div>
-    <PageHeader title="Photos" :subtitle="totalCount > 0 ? `${totalCount} items` : undefined">
-      <template #actions>
-        <Button
-          v-if="items.length > 0 && canEditAlbums"
-          :variant="selecting ? 'default' : 'outline'"
-          size="sm"
-          @click="selectionStore.toggleSelecting"
-        >
-          {{ selecting ? 'Done selecting' : 'Select' }}
-        </Button>
-      </template>
-    </PageHeader>
-
-    <SearchFilterBar
-      :filters="filters"
-      :suggestions="suggestions"
-      :location-results="locationResults"
-      :location-loading="locationLoading"
-      :location-error="locationError"
-      @apply-filters="applyFilters"
-      @clear-filters="clearAllFilters"
-      @query-input="handleSuggestionQuery"
-      @location-search="handleLocationSearch"
-    />
+    <SearchFilterBar />
 
     <div v-if="errorMessage" class="mb-4">
       <ErrorBanner
@@ -98,14 +75,11 @@ import ErrorBanner from '../components/common/ErrorBanner.vue'
 import AlbumPickerSheet from '../components/organisms/AlbumPickerSheet.vue'
 import MediaLightbox from '../components/organisms/MediaLightbox.vue'
 import MediaTimelineGrid from '../components/organisms/MediaTimelineGrid.vue'
-import PageHeader from '../components/organisms/PageHeader.vue'
 import SearchFilterBar from '../components/organisms/SearchFilterBar.vue'
 import SelectionActionBar from '../components/organisms/SelectionActionBar.vue'
-import Button from '../components/ui/Button.vue'
 import { useAlbumPicker } from '../composables/useAlbumPicker'
 import { useGalleryFilters } from '../composables/useGalleryFilters'
 import { useMediaFeed } from '../composables/useMediaFeed'
-import { useSearchAutocomplete } from '../composables/useSearchAutocomplete'
 import { useAuthStore } from '../stores/auth'
 import { useSelectionStore } from '../stores/selection'
 
@@ -113,19 +87,10 @@ const authStore = useAuthStore()
 const selectionStore = useSelectionStore()
 const { canEditAlbums } = storeToRefs(authStore)
 const { selecting, selectedHashes, selectedCount, selectedList } = storeToRefs(selectionStore)
-const { filters, applyFilters, clearAllFilters } = useGalleryFilters()
-const {
-  suggestions,
-  locationResults,
-  locationLoading,
-  locationError,
-  handleSuggestionQuery,
-  handleLocationSearch,
-} = useSearchAutocomplete()
+const { filters } = useGalleryFilters()
 
 const {
   items,
-  totalCount,
   hasMore,
   loading,
   loadingMore,

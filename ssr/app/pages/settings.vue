@@ -3,6 +3,7 @@
     <PageHeader
       title="Settings"
       description="Manage appearance, AI dictionary language, and account session."
+      hide-title-on-mobile
     />
 
     <div class="max-w-3xl space-y-4">

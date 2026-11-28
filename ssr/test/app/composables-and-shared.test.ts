@@ -1,9 +1,12 @@
 import { effectScope, ref } from 'vue'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { useGalleryFilters } from '../../app/composables/useGalleryFilters'
 import { useMediaFeed } from '../../app/composables/useMediaFeed'
 import { useMediaLightbox } from '../../app/composables/useMediaLightbox'
 import { useAuthStore } from '../../app/stores/auth'
+import { useFilterStore } from '../../app/stores/filters'
+import { useSelectionStore } from '../../app/stores/selection'
 import type { GalleryFilters, MediaGridItem } from '../../app/types'
 import {
   formatCompactDate,
@@ -12,7 +15,7 @@ import {
   formatUtcMonthDay,
   toEpochMilliseconds,
 } from '../../shared'
-import { setMockNuxtApp } from '../nuxt-imports-stub'
+import { setMockNavigateTo, setMockNuxtApp, setMockRoute } from '../nuxt-imports-stub'
 
 const makeGridItem = (idx: number): MediaGridItem => ({
   hash: idx.toString(16).padStart(40, '0'),
@@ -34,6 +37,8 @@ describe('Shared Date Helpers, useMediaFeed Race Cancellation & useMediaLightbox
   beforeEach(() => {
     setActivePinia(createPinia())
     setMockNuxtApp({})
+    setMockRoute({ path: '/', query: {}, params: {} })
+    setMockNavigateTo(async () => {})
   })
 
   afterEach(() => {
@@ -149,5 +154,133 @@ describe('Shared Date Helpers, useMediaFeed Race Cancellation & useMediaLightbox
     await new Promise((r) => setTimeout(r, 10))
     expect(lightbox.activeDetail.value?.labels).toEqual(['cane'])
     expect(detailFetchMock).toHaveBeenCalledTimes(3)
+  })
+})
+
+describe('useSelectionStore', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+
+  it('activates selecting on first toggleHash and resets selecting when last hash is deselected', () => {
+    const selectionStore = useSelectionStore()
+    expect(selectionStore.selecting).toBe(false)
+    expect(selectionStore.selectedCount).toBe(0)
+
+    selectionStore.toggleHash('hash-1')
+    expect(selectionStore.selecting).toBe(true)
+    expect(selectionStore.selectedCount).toBe(1)
+
+    selectionStore.toggleHash('hash-2')
+    expect(selectionStore.selecting).toBe(true)
+    expect(selectionStore.selectedCount).toBe(2)
+
+    selectionStore.toggleHash('hash-1')
+    expect(selectionStore.selecting).toBe(true)
+    expect(selectionStore.selectedCount).toBe(1)
+
+    selectionStore.toggleHash('hash-2')
+    expect(selectionStore.selecting).toBe(false)
+    expect(selectionStore.selectedCount).toBe(0)
+  })
+
+  it('clears all hashes and exits selecting mode via clearSelection', () => {
+    const selectionStore = useSelectionStore()
+    selectionStore.toggleHash('hash-1')
+    selectionStore.toggleHash('hash-2')
+    expect(selectionStore.selecting).toBe(true)
+
+    selectionStore.clearSelection()
+    expect(selectionStore.selecting).toBe(false)
+    expect(selectionStore.selectedCount).toBe(0)
+    expect(selectionStore.selectedList).toEqual([])
+  })
+})
+
+describe('useFilterStore & useGalleryFilters', () => {
+  const originalFetch = globalThis.fetch
+
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    setMockNuxtApp({})
+    setMockRoute({ path: '/', query: {}, params: {} })
+    setMockNavigateTo(async () => {})
+  })
+
+  afterEach(() => {
+    globalThis.fetch = originalFetch
+  })
+
+  it('hydrates from URL query and persists active filters across navigation between / and /map', async () => {
+    const navigateMock = vi.fn(async () => {})
+    setMockNavigateTo(navigateMock)
+    setMockRoute({ path: '/', query: { q: 'cat', searchField: 'labels' } })
+
+    const scope1 = effectScope()
+    const first = scope1.run(() => useGalleryFilters())!
+    expect(first.filters.value).toEqual({ q: 'cat', searchField: 'labels' })
+    scope1.stop()
+
+    // Simulate navigating to /map with empty query string; Pinia preserves active filters
+    setMockRoute({ path: '/map', query: {} })
+    const scope2 = effectScope()
+    const second = scope2.run(() => useGalleryFilters())!
+    await Promise.resolve()
+
+    expect(second.filters.value).toEqual({ q: 'cat', searchField: 'labels' })
+    expect(navigateMock).toHaveBeenCalledWith({
+      path: '/map',
+      query: { q: 'cat', searchField: 'labels' },
+    })
+
+    await second.clearAllFilters()
+    expect(second.filters.value).toEqual({})
+    expect(navigateMock).toHaveBeenLastCalledWith({ path: '/map', query: {} })
+    scope2.stop()
+  })
+
+  it('manages search suggestions and location search state including errors', async () => {
+    const filterStore = useFilterStore()
+    globalThis.fetch = vi.fn(async (url: string | URL | Request) => {
+      const target = String(url)
+      if (target.includes('/api/search/suggestions')) {
+        return new Response(
+          JSON.stringify({
+            suggestions: [{ text: 'sunset', kind: 'label', index: 4 }],
+          }),
+          { status: 200 }
+        )
+      }
+      if (target.includes('q=fail')) {
+        return new Response(JSON.stringify({ message: 'Nominatim unavailable' }), {
+          status: 502,
+          statusText: 'Bad Gateway',
+        })
+      }
+      return new Response(
+        JSON.stringify({
+          results: [{ placeId: '1', displayName: 'Milan, Italy', lat: 45.4642, lng: 9.19 }],
+        }),
+        { status: 200 }
+      )
+    }) as unknown as typeof fetch
+
+    await filterStore.handleSuggestionQuery({ q: 'su', field: 'labels' })
+    expect(filterStore.suggestions).toEqual([{ text: 'sunset', kind: 'label', index: 4 }])
+
+    await filterStore.handleSuggestionQuery({ q: ' ', field: 'labels' })
+    expect(filterStore.suggestions).toEqual([])
+
+    await filterStore.handleLocationSearch('Milan')
+    expect(filterStore.locationLoading).toBe(false)
+    expect(filterStore.locationError).toBe('')
+    expect(filterStore.locationResults).toEqual([
+      { placeId: '1', displayName: 'Milan, Italy', lat: 45.4642, lng: 9.19 },
+    ])
+
+    await filterStore.handleLocationSearch('fail')
+    expect(filterStore.locationLoading).toBe(false)
+    expect(filterStore.locationResults).toEqual([])
+    expect(filterStore.locationError).toBe('Nominatim unavailable')
   })
 })
