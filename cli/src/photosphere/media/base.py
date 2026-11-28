@@ -13,7 +13,9 @@ from photosphere.models.database import FileType
 IMAGE_EXTENSIONS: frozenset[str] = frozenset(
     {".png", ".jpg", ".jpeg", ".tiff", ".tif", ".heic", ".webp"}
 )
-VIDEO_EXTENSIONS: frozenset[str] = frozenset({".mp4", ".m4v", ".mov", ".avi", ".mpg"})
+VIDEO_EXTENSIONS: frozenset[str] = frozenset(
+    {".mp4", ".m4v", ".mov", ".avi", ".mpg", ".3gp"}
+)
 
 
 class MediaDecodeError(RuntimeError):

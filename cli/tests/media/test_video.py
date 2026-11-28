@@ -55,7 +55,7 @@ def test_video_processor_scales_first_frame_identically_to_images(
 
 @pytest.mark.parametrize(
     ("ext", "codec"),
-    [(".avi", "mpeg4"), (".mpg", "mpeg1video")],
+    [(".avi", "mpeg4"), (".mpg", "mpeg1video"), (".3gp", "mpeg4")],
 )
 def test_video_processor_supports_avi_and_mpg(
     tmp_path: Path,

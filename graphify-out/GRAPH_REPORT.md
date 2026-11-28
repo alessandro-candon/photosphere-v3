@@ -1,7 +1,7 @@
 # Graph Report - photosphere-v3  (2026-11-28)
 
 ## Corpus Check
-- 222 files · ~2,326,441 words
+- 222 files · ~2,326,466 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 16 file(s) not represented in the graph (top: (none) 7, .example 2, .toml 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c9d1d7a6`
+- Built from commit: `d6318251`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -722,11 +722,11 @@ Nodes (5): Alternative A: Standalone Vanilla JavaScript Modules (`map-heatmap.js
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `MediaRecord` connect `MediaRecord` to `create_sample_jpeg`, `.created_at_timestamp`, `Photosphere v3 SSR Webapp — Feature-by-Feature Recreation Roadmap`, `ingest.py`, `database.py`, `VideoProcessor`, `usePhotosphereApi.ts`, `IngestPipeline`?**
-  _High betweenness centrality (0.217) - this node is a cross-community bridge._
+  _High betweenness centrality (0.211) - this node is a cross-community bridge._
 - **Why does `Phase 1 — Media Proxy, Derived Indexes & Read-Only Gallery + Lightbox (`/`)` connect `usePhotosphereApi.ts` to `Photosphere v3 SSR Webapp — Feature-by-Feature Recreation Roadmap`, `usePhotosphereApi`, `MediaRecord`?**
-  _High betweenness centrality (0.170) - this node is a cross-community bridge._
+  _High betweenness centrality (0.165) - this node is a cross-community bridge._
 - **Why does `MediaGridItem` connect `usePhotosphereApi.ts` to `file-database-cache.ts`, `map.vue`, `.created_at_timestamp`, `MediaLightbox.vue`, `settings.vue`, `MediaTile.vue`, `composables-and-shared.test.ts`, `Target Files to Create/Modify`, `usePhotosphereApi`?**
-  _High betweenness centrality (0.074) - this node is a cross-community bridge._
+  _High betweenness centrality (0.071) - this node is a cross-community bridge._
 - **Are the 39 inferred relationships involving `PhotosphereSettings` (e.g. with `_build_gcs_client()` and `doctor()`) actually correct?**
   _`PhotosphereSettings` has 39 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 24 inferred relationships involving `KeyValueStore` (e.g. with `Package Boundary & Ownership` and `KeyValueDictionary`) actually correct?**

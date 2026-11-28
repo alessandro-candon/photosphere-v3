@@ -57,6 +57,7 @@ const EXTENSION_MIME_MAP: Record<string, string> = {
   mov: 'video/quicktime',
   webm: 'video/webm',
   mkv: 'video/x-matroska',
+  '3gp': 'video/3gpp',
 }
 
 export const inferMediaContentType = (gsUri: string, upstreamType?: string | null): string => {
