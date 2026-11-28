@@ -175,7 +175,12 @@ class GoogleRestClient:
 
         if not response.text.strip():
             return response.status_code, {}
-        parsed = response.json()
+        try:
+            parsed = response.json()
+        except ValueError:
+            if response.status_code in allowed:
+                return response.status_code, {}
+            raise
         return response.status_code, parsed if isinstance(parsed, dict) else {}
 
     def upload_bytes(

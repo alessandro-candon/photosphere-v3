@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "cli/src/photosphere/init/rest_client.py": {
-    "mtime": 1795365461.7550185,
-    "seen": 1795531935.563246,
-    "ast_hash": "cbf752fadef9f7fd14309f398d32f19d",
+    "mtime": 1795872073.7534213,
+    "seen": 1795872088.8532646,
+    "ast_hash": "446dad12327a4cdf7cebcbb17f6aa1ae",
     "semantic_hash": ""
   },
   "cli/src/photosphere/init/templates/__init__.py": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "cli/tests/init/test_bootstrap.py": {
-    "mtime": 1795850750.174293,
-    "seen": 1795850783.8281813,
-    "ast_hash": "04f11db44398327bdce94d53c8c952c1",
+    "mtime": 1795872078.993459,
+    "seen": 1795872088.8533204,
+    "ast_hash": "a4a71419dc6a11fc7b913b6ade8f8966",
     "semantic_hash": ""
   },
   "cli/tests/integration/__init__.py": {
