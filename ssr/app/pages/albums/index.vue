@@ -1,6 +1,6 @@
 <template>
   <div>
-    <PageHeader title="Albums" :subtitle="totalCount > 0 ? `${totalCount} albums` : undefined">
+    <PageHeader title="Albums" hide-title-on-mobile>
       <template #actions>
         <Button v-if="canEditAlbums" size="sm" @click="openCreateDialog">
           <Plus class="h-4 w-4" />
@@ -89,7 +89,6 @@ const { initialized, isAuthenticated, canEditAlbums } = storeToRefs(authStore)
 const { listAlbums, createAlbum, updateAlbum, deleteAlbum } = usePhotosphereApi()
 
 const albums = ref<AlbumSummary[]>([])
-const totalCount = ref(0)
 const page = ref(1)
 const hasMore = ref(false)
 const loading = ref(false)
@@ -124,7 +123,6 @@ const loadAlbums = async (targetPage = 1) => {
       albums.value.push(...res.items)
     }
     page.value = res.page
-    totalCount.value = res.totalCount
     hasMore.value = res.hasMore
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : 'Failed to load albums'

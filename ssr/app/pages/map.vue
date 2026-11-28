@@ -1,42 +1,12 @@
 <template>
   <div>
-    <PageHeader title="World Map" :subtitle="headerSubtitle">
-      <template #actions>
-        <div class="flex flex-wrap items-center gap-2">
-          <Badge v-if="fallbackTriggered" variant="secondary" class="text-xs">
-            Auto-clustered (zoom in for raw)
-          </Badge>
-          <Badge v-else-if="effectiveMode === 'raw'" variant="outline" class="text-xs">
-            Raw points
-          </Badge>
-          <NuxtLink
-            to="/settings"
-            class="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground no-underline transition-colors hover:bg-muted"
-          >
-            <SlidersHorizontal class="h-3.5 w-3.5" />
-            <span>Map Settings</span>
-          </NuxtLink>
-        </div>
-      </template>
-    </PageHeader>
-
-    <SearchFilterBar
-      :filters="filters"
-      :suggestions="suggestions"
-      :location-results="locationResults"
-      :location-loading="locationLoading"
-      :location-error="locationError"
-      @apply-filters="applyFilters"
-      @clear-filters="clearAllFilters"
-      @query-input="handleSuggestionQuery"
-      @location-search="handleLocationSearch"
-    />
+    <SearchFilterBar />
 
     <div v-if="heatmapError" class="mb-3">
       <ErrorBanner :message="heatmapError" retryable @retry="triggerHeatmapFetch(true)" />
     </div>
 
-    <div class="relative h-[calc(100dvh-15rem)] min-h-[460px] w-full md:h-[calc(100dvh-12.5rem)]">
+    <div class="relative h-[calc(100dvh-11rem)] min-h-[460px] w-full md:h-[calc(100dvh-8.5rem)]">
       <ClientOnly>
         <div
           ref="mapContainer"
@@ -108,17 +78,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import type * as LeafletTypes from 'leaflet'
-import { SlidersHorizontal } from 'lucide-vue-next'
 import ErrorBanner from '../components/common/ErrorBanner.vue'
 import AlbumPickerSheet from '../components/organisms/AlbumPickerSheet.vue'
 import MapInspectDrawer from '../components/organisms/MapInspectDrawer.vue'
 import MediaLightbox from '../components/organisms/MediaLightbox.vue'
-import PageHeader from '../components/organisms/PageHeader.vue'
 import SearchFilterBar from '../components/organisms/SearchFilterBar.vue'
-import Badge from '../components/ui/Badge.vue'
 import Skeleton from '../components/ui/Skeleton.vue'
 import { useAlbumPicker } from '../composables/useAlbumPicker'
 import { useGalleryFilters } from '../composables/useGalleryFilters'
@@ -130,9 +97,8 @@ import {
 } from '../composables/useMapSettings'
 import { useMediaLightbox } from '../composables/useMediaLightbox'
 import { usePhotosphereApi } from '../composables/usePhotosphereApi'
-import { useSearchAutocomplete } from '../composables/useSearchAutocomplete'
 import { useAuthStore } from '../stores/auth'
-import type { BasemapStyle, HeatmapDataMode, MediaGridItem } from '../types'
+import type { BasemapStyle, MediaGridItem } from '../types'
 
 const HEATMAP_GRADIENT: Record<number, string> = {
   0.2: '#2563eb',
@@ -147,27 +113,14 @@ const ESRI_ATTRIBUTION = 'Tiles &copy; Esri'
 const authStore = useAuthStore()
 const { canEditAlbums, isAuthenticated } = storeToRefs(authStore)
 const { settings, reloadMapSettings } = useMapSettings()
-const { filters, applyFilters, clearAllFilters } = useGalleryFilters()
+const { filters } = useGalleryFilters()
 const { fetchHeatmapClusters, listFiles } = usePhotosphereApi()
-const {
-  suggestions,
-  locationResults,
-  locationLoading,
-  locationError,
-  handleSuggestionQuery,
-  handleLocationSearch,
-} = useSearchAutocomplete()
 
 const mapContainer = ref<HTMLElement | null>(null)
 
 // Heatmap stats & state
 const heatmapLoading = ref(false)
 const heatmapError = ref('')
-const totalGeolocatedCount = ref(0)
-const viewportPointCount = ref(0)
-const currentPrecision = ref<number>(2)
-const effectiveMode = ref<HeatmapDataMode>('geohash')
-const fallbackTriggered = ref(false)
 
 // Click-to-inspect state
 const inspectOpen = ref(false)
@@ -182,11 +135,6 @@ const inspectLoading = ref(false)
 const inspectLoadingMore = ref(false)
 const inspectError = ref('')
 const pinnedHash = ref<string | null>(null)
-
-const headerSubtitle = computed(() => {
-  if (totalGeolocatedCount.value === 0) return 'Explore geolocated media across the globe'
-  return `${viewportPointCount.value.toLocaleString()} in view · ${totalGeolocatedCount.value.toLocaleString()} geotagged · geohash p${currentPrecision.value}`
-})
 
 const {
   pickerOpen,
@@ -291,11 +239,6 @@ const fetchHeatmapForCurrentViewport = async () => {
       heatmapAbortController.signal
     )
 
-    totalGeolocatedCount.value = res.totalGeolocatedCount
-    viewportPointCount.value = res.viewportPointCount
-    currentPrecision.value = res.precision
-    effectiveMode.value = res.effectiveMode
-    fallbackTriggered.value = res.fallbackTriggered
     heatLayer.setLatLngs(res.points)
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') {

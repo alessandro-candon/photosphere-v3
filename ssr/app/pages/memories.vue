@@ -1,6 +1,10 @@
 <template>
   <div>
-    <PageHeader title="Memories" :subtitle="`On This Day · ${formattedDateLabel}`" />
+    <PageHeader
+      title="Memories"
+      :subtitle="`On This Day · ${formattedDateLabel}`"
+      hide-title-on-mobile
+    />
 
     <div v-if="errorMessage" class="mb-4">
       <ErrorBanner

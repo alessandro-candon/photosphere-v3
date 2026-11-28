@@ -8,6 +8,12 @@
     tabindex="0"
     :aria-label="selecting ? `Select ${item.fileName}` : `Open ${item.fileName}`"
     @click="onMainClick"
+    @pointerdown="onPointerDown"
+    @pointermove="onPointerMove"
+    @pointerup="cancelLongPress"
+    @pointercancel="cancelLongPress"
+    @pointerleave="cancelLongPress"
+    @contextmenu="onContextMenu"
     @keydown.enter.prevent="onMainClick"
     @keydown.space.prevent="onMainClick"
   >
@@ -30,18 +36,13 @@
       <span class="max-w-full truncate px-1 text-[11px]">{{ item.fileName }}</span>
     </div>
 
-    <!-- Selection checkbox (44x44 touch target) -->
+    <!-- Selection checkbox (44x44 touch target, visible only during active selection) -->
     <button
-      v-if="showSelectControl"
+      v-if="showSelectControl && selecting"
       type="button"
       :aria-label="selected ? `Deselect ${item.fileName}` : `Select ${item.fileName}`"
       :aria-pressed="selected"
-      :class="[
-        'absolute left-0 top-0 z-10 flex min-h-11 min-w-11 items-start justify-start p-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        selecting || selected
-          ? 'opacity-100'
-          : 'opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100',
-      ]"
+      class="absolute left-0 top-0 z-10 flex min-h-11 min-w-11 items-start justify-start p-2 opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       @click.stop="emit('toggle-select', item.hash)"
     >
       <span
@@ -69,9 +70,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import { Check, FileText, Film, ImageOff, Video } from 'lucide-vue-next'
 import type { MediaGridItem } from '../../types'
+
+const LONG_PRESS_MS = 500
+const MOVE_CANCEL_PX = 10
 
 const props = withDefaults(
   defineProps<{
@@ -92,6 +96,51 @@ const emit = defineEmits<{
 
 const imgFailed = ref(false)
 
+let longPressTimer: ReturnType<typeof setTimeout> | null = null
+let pressStartX = 0
+let pressStartY = 0
+let isPressing = false
+let longPressTriggered = false
+
+const cancelLongPress = () => {
+  if (longPressTimer) {
+    clearTimeout(longPressTimer)
+    longPressTimer = null
+  }
+  isPressing = false
+}
+
+const onPointerDown = (event: PointerEvent) => {
+  if (!props.showSelectControl || props.selecting) return
+  if (event.pointerType === 'mouse' && event.button !== 0) return
+
+  cancelLongPress()
+  pressStartX = event.clientX
+  pressStartY = event.clientY
+  isPressing = true
+  longPressTriggered = false
+
+  longPressTimer = setTimeout(() => {
+    longPressTimer = null
+    isPressing = false
+    longPressTriggered = true
+    emit('toggle-select', props.item.hash)
+  }, LONG_PRESS_MS)
+}
+
+const onPointerMove = (event: PointerEvent) => {
+  if (!longPressTimer) return
+  if (Math.hypot(event.clientX - pressStartX, event.clientY - pressStartY) > MOVE_CANCEL_PX) {
+    cancelLongPress()
+  }
+}
+
+const onContextMenu = (event: MouseEvent) => {
+  if (props.showSelectControl && (isPressing || longPressTriggered || props.selecting)) {
+    event.preventDefault()
+  }
+}
+
 watch(
   () => props.item.thumbnailUrl,
   () => {
@@ -100,10 +149,18 @@ watch(
 )
 
 const onMainClick = () => {
+  if (longPressTriggered) {
+    longPressTriggered = false
+    return
+  }
   if (props.selecting) {
     emit('toggle-select', props.item.hash)
   } else {
     emit('open', props.item)
   }
 }
+
+onBeforeUnmount(() => {
+  cancelLongPress()
+})
 </script>
