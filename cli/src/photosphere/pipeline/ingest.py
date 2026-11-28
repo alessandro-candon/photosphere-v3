@@ -253,7 +253,11 @@ class IngestPipeline:
         metadata: MediaMetadata,
         source_key: str,
     ) -> tuple[str, str | None]:
-        mime, _ = mimetypes.guess_type(metadata.source_path.name)
+        suffix = metadata.source_path.suffix.lower()
+        if suffix == ".3gp":
+            mime: str | None = "video/3gpp"
+        else:
+            mime, _ = mimetypes.guess_type(metadata.source_path.name)
         source_uri = self.gcs.upload_blob(
             self.settings.media_bucket,
             metadata.source_path,

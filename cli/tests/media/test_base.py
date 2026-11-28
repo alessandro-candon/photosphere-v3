@@ -23,6 +23,7 @@ def test_compute_sha1_and_classify_media_type(tmp_path: Path) -> None:
 
     assert classify_media_type(Path("IMG.HEIC")) == FileType.IMAGE
     assert classify_media_type(Path("clip.MOV")) == FileType.VIDEO
+    assert classify_media_type(Path("clip.3GP")) == FileType.VIDEO
     assert classify_media_type(Path("notes.txt")) is None
 
 

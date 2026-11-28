@@ -898,7 +898,7 @@
       "file_type": "code",
       "norm_label": "mediametadata",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L43"
+      "source_location": "L45"
     },
     {
       "id": "cli_src_photosphere_pipeline_ingest_ingestpipeline",
@@ -1301,7 +1301,7 @@
       "file_type": "code",
       "norm_label": "mediadecodeerror",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L19"
+      "source_location": "L21"
     },
     {
       "id": "cli_src_photosphere_progress_tqdmprintlogger",
@@ -3596,7 +3596,7 @@
       "file_type": "code",
       "norm_label": ".geohash()",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L61"
+      "source_location": "L63"
     },
     {
       "id": "ssr_server_utils_file_filters_sortmediahashesbydistance",
@@ -4916,7 +4916,7 @@
       "file_type": "code",
       "norm_label": "._build_dry_run_preview()",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L330"
+      "source_location": "L334"
     },
     {
       "id": "cli_src_photosphere_pipeline_ingest_ingestpipeline_commit_databases",
@@ -4928,7 +4928,7 @@
       "file_type": "code",
       "norm_label": "._commit_databases()",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L580"
+      "source_location": "L584"
     },
     {
       "id": "cli_src_photosphere_pipeline_ingest_ingestpipeline_extract_media_or_skip",
@@ -4940,7 +4940,7 @@
       "file_type": "code",
       "norm_label": "._extract_media_or_skip()",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L275"
+      "source_location": "L279"
     },
     {
       "id": "cli_src_photosphere_pipeline_ingest_ingestpipeline_load_kv_store",
@@ -4976,7 +4976,7 @@
       "file_type": "code",
       "norm_label": "._process_single_file()",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L395"
+      "source_location": "L399"
     },
     {
       "id": "cli_src_photosphere_pipeline_ingest_ingestpipeline_record_skip_event",
@@ -4988,7 +4988,7 @@
       "file_type": "code",
       "norm_label": "._record_skip_event()",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L367"
+      "source_location": "L371"
     },
     {
       "id": "cli_src_photosphere_pipeline_ingest_ingestpipeline_resolve_ai_provider",
@@ -5012,7 +5012,7 @@
       "file_type": "code",
       "norm_label": ".run()",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L623"
+      "source_location": "L627"
     },
     {
       "id": "cli_src_photosphere_pipeline_ingest_ingestpipeline_run_translation",
@@ -5024,7 +5024,7 @@
       "file_type": "code",
       "norm_label": "._run_translation()",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L601"
+      "source_location": "L605"
     },
     {
       "id": "cli_src_photosphere_pipeline_ingest_ingestpipeline_upload_media_pair",
@@ -7352,7 +7352,7 @@
       "file_type": "code",
       "norm_label": "applycommonmediaheaders()",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L290"
+      "source_location": "L291"
     },
     {
       "id": "ssr_server_services_media_cache_service_evictifneeded",
@@ -7364,7 +7364,7 @@
       "file_type": "code",
       "norm_label": "evictifneeded()",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L154"
+      "source_location": "L155"
     },
     {
       "id": "ssr_server_services_media_cache_service_getcachestate",
@@ -7376,7 +7376,7 @@
       "file_type": "code",
       "norm_label": "getcachestate()",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L78"
+      "source_location": "L79"
     },
     {
       "id": "ssr_server_services_media_cache_service_infermediacontenttype",
@@ -7388,7 +7388,7 @@
       "file_type": "code",
       "norm_label": "infermediacontenttype()",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L62"
+      "source_location": "L63"
     },
     {
       "id": "ssr_server_services_media_cache_service_parsebyterange",
@@ -7400,7 +7400,7 @@
       "file_type": "code",
       "norm_label": "parsebyterange()",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L198"
+      "source_location": "L199"
     },
     {
       "id": "ssr_server_services_media_cache_service_readfileslice",
@@ -7412,7 +7412,7 @@
       "file_type": "code",
       "norm_label": "readfileslice()",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L229"
+      "source_location": "L230"
     },
     {
       "id": "ssr_server_services_media_cache_service_sendmediaresponse",
@@ -7424,7 +7424,7 @@
       "file_type": "code",
       "norm_label": "sendmediaresponse()",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L297"
+      "source_location": "L298"
     },
     {
       "id": "ssr_server_services_media_cache_service_servemediafromcache",
@@ -7436,7 +7436,7 @@
       "file_type": "code",
       "norm_label": "servemediafromcache()",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L327"
+      "source_location": "L328"
     },
     {
       "id": "ssr_server_services_media_cache_service_storeindiskcache",
@@ -7448,7 +7448,7 @@
       "file_type": "code",
       "norm_label": "storeindiskcache()",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L248"
+      "source_location": "L249"
     },
     {
       "id": "ssr_server_services_media_cache_service_touchentry",
@@ -7460,7 +7460,7 @@
       "file_type": "code",
       "norm_label": "touchentry()",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L149"
+      "source_location": "L150"
     },
     {
       "id": "ssr_server_utils_async_mutex_createasyncmutex",
@@ -7988,7 +7988,7 @@
       "file_type": "code",
       "norm_label": "classify_media_type()",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L32"
+      "source_location": "L34"
     },
     {
       "id": "cli_src_photosphere_media_base_compute_sha1",
@@ -8000,7 +8000,7 @@
       "file_type": "code",
       "norm_label": "compute_sha1()",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L23"
+      "source_location": "L25"
     },
     {
       "id": "cli_tests_dedup_test_skipped_test_skipped_manager_moves_collision_safely_and_logs_manifest",
@@ -8036,7 +8036,7 @@
       "file_type": "code",
       "norm_label": "test_media_metadata_properties_and_decode_error()",
       "source_file": "cli/tests/media/test_base.py",
-      "source_location": "L29"
+      "source_location": "L30"
     },
     {
       "id": "cli_src_photosphere_ai_moondream2_moondream2_tokenizer_snapshot_dir",
@@ -8768,7 +8768,7 @@
       "file_type": "code",
       "norm_label": ".created_at_timestamp()",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L56"
+      "source_location": "L58"
     },
     {
       "id": "ssr_app_components_organisms_albumeditordialog_onsubmit",
@@ -12550,7 +12550,7 @@
       "source_location": "L13"
     },
     {
-      "id": "cli_src_photosphere_media_base_rationale_62",
+      "id": "cli_src_photosphere_media_base_rationale_64",
       "label": "Return precision-9 base-32 geohash when GPS coordinates exist.",
       "_origin": "ast",
       "community": 144,
@@ -12558,7 +12558,7 @@
       "file_type": "rationale",
       "norm_label": "return precision-9 base-32 geohash when gps coordinates exist.",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L62"
+      "source_location": "L64"
     },
     {
       "id": "infra_readme",
@@ -14459,7 +14459,7 @@
       "source_location": "L259"
     },
     {
-      "id": "cli_src_photosphere_media_base_rationale_44",
+      "id": "cli_src_photosphere_media_base_rationale_46",
       "label": "Extracted metadata, hashes, and generated thumbnail path for one local file.",
       "_origin": "ast",
       "community": 22,
@@ -14467,7 +14467,7 @@
       "file_type": "rationale",
       "norm_label": "extracted metadata, hashes, and generated thumbnail path for one local file.",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L44"
+      "source_location": "L46"
     },
     {
       "id": "cli_src_photosphere_pipeline_ingest_rationale_142",
@@ -14481,7 +14481,7 @@
       "source_location": "L142"
     },
     {
-      "id": "cli_src_photosphere_pipeline_ingest_rationale_413",
+      "id": "cli_src_photosphere_pipeline_ingest_rationale_417",
       "label": "Process one file; return True when a new upload was performed.",
       "_origin": "ast",
       "community": 22,
@@ -14489,10 +14489,10 @@
       "file_type": "rationale",
       "norm_label": "process one file; return true when a new upload was performed.",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L413"
+      "source_location": "L417"
     },
     {
-      "id": "cli_src_photosphere_pipeline_ingest_rationale_589",
+      "id": "cli_src_photosphere_pipeline_ingest_rationale_593",
       "label": "Flush en_* dicts before media_db and return updated GCS generations.",
       "_origin": "ast",
       "community": 22,
@@ -14500,10 +14500,10 @@
       "file_type": "rationale",
       "norm_label": "flush en_* dicts before media_db and return updated gcs generations.",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L589"
+      "source_location": "L593"
     },
     {
-      "id": "cli_src_photosphere_pipeline_ingest_rationale_635",
+      "id": "cli_src_photosphere_pipeline_ingest_rationale_639",
       "label": "Execute full local-to-GCS ingestion pipeline.",
       "_origin": "ast",
       "community": 22,
@@ -14511,7 +14511,7 @@
       "file_type": "rationale",
       "norm_label": "execute full local-to-gcs ingestion pipeline.",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L635"
+      "source_location": "L639"
     },
     {
       "id": "cli_src_photosphere_pipeline_ingest_rationale_64",
@@ -19202,7 +19202,7 @@
       "source_location": "L171"
     },
     {
-      "id": "cli_src_photosphere_media_base_rationale_20",
+      "id": "cli_src_photosphere_media_base_rationale_22",
       "label": "Raised when an image or video container cannot be decoded.",
       "_origin": "ast",
       "community": 42,
@@ -19210,7 +19210,7 @@
       "file_type": "rationale",
       "norm_label": "raised when an image or video container cannot be decoded.",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L20"
+      "source_location": "L22"
     },
     {
       "id": "cli_src_photosphere_media_image_rationale_147",
@@ -21418,7 +21418,7 @@
       "source_location": "L1"
     },
     {
-      "id": "cli_src_photosphere_media_base_rationale_24",
+      "id": "cli_src_photosphere_media_base_rationale_26",
       "label": "Return lowercase hex SHA-1 digest computed over raw file bytes.",
       "_origin": "ast",
       "community": 54,
@@ -21426,10 +21426,10 @@
       "file_type": "rationale",
       "norm_label": "return lowercase hex sha-1 digest computed over raw file bytes.",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L24"
+      "source_location": "L26"
     },
     {
-      "id": "cli_src_photosphere_media_base_rationale_33",
+      "id": "cli_src_photosphere_media_base_rationale_35",
       "label": "Classify supported extensions; return None for unsupported files.",
       "_origin": "ast",
       "community": 54,
@@ -21437,7 +21437,7 @@
       "file_type": "rationale",
       "norm_label": "classify supported extensions; return none for unsupported files.",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L33"
+      "source_location": "L35"
     },
     {
       "id": "cli_tests_dedup_test_skipped_rationale_1",
@@ -22855,7 +22855,7 @@
       "source_location": "L154"
     },
     {
-      "id": "cli_src_photosphere_media_base_rationale_57",
+      "id": "cli_src_photosphere_media_base_rationale_59",
       "label": "Return Unix epoch seconds for created_at when available.",
       "_origin": "ast",
       "community": 68,
@@ -22863,7 +22863,7 @@
       "file_type": "rationale",
       "norm_label": "return unix epoch seconds for created_at when available.",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L57"
+      "source_location": "L59"
     },
     {
       "id": "ssr_app_components_common_confirmdialog",
@@ -30278,7 +30278,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L64",
+      "source_location": "L66",
       "weight": 1.0
     },
     {
@@ -30866,7 +30866,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L345",
+      "source_location": "L349",
       "weight": 1.0
     },
     {
@@ -30878,7 +30878,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L590",
+      "source_location": "L594",
       "weight": 1.0
     },
     {
@@ -30890,7 +30890,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L312",
+      "source_location": "L316",
       "weight": 1.0
     },
     {
@@ -30974,7 +30974,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L414",
+      "source_location": "L418",
       "weight": 1.0
     },
     {
@@ -30986,7 +30986,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L416",
+      "source_location": "L420",
       "weight": 1.0
     },
     {
@@ -30998,7 +30998,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L417",
+      "source_location": "L421",
       "weight": 1.0
     },
     {
@@ -31010,7 +31010,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L439",
+      "source_location": "L443",
       "weight": 1.0
     },
     {
@@ -31022,7 +31022,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L460",
+      "source_location": "L464",
       "weight": 1.0
     },
     {
@@ -31034,7 +31034,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L483",
+      "source_location": "L487",
       "weight": 1.0
     },
     {
@@ -31046,7 +31046,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L511",
+      "source_location": "L515",
       "weight": 1.0
     },
     {
@@ -31058,7 +31058,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L523",
+      "source_location": "L527",
       "weight": 1.0
     },
     {
@@ -31070,7 +31070,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L534",
+      "source_location": "L538",
       "weight": 1.0
     },
     {
@@ -31082,7 +31082,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L548",
+      "source_location": "L552",
       "weight": 1.0
     },
     {
@@ -31094,7 +31094,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L382",
+      "source_location": "L386",
       "weight": 1.0
     },
     {
@@ -31118,7 +31118,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L647",
+      "source_location": "L651",
       "weight": 1.0
     },
     {
@@ -31130,7 +31130,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L648",
+      "source_location": "L652",
       "weight": 1.0
     },
     {
@@ -31142,7 +31142,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L659",
+      "source_location": "L663",
       "weight": 1.0
     },
     {
@@ -31154,7 +31154,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L661",
+      "source_location": "L665",
       "weight": 1.0
     },
     {
@@ -31166,7 +31166,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L670",
+      "source_location": "L674",
       "weight": 1.0
     },
     {
@@ -31178,7 +31178,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L678",
+      "source_location": "L682",
       "weight": 1.0
     },
     {
@@ -31190,7 +31190,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L680",
+      "source_location": "L684",
       "weight": 1.0
     },
     {
@@ -31202,7 +31202,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L711",
+      "source_location": "L715",
       "weight": 1.0
     },
     {
@@ -31214,7 +31214,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L725",
+      "source_location": "L729",
       "weight": 1.0
     },
     {
@@ -31226,7 +31226,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L739",
+      "source_location": "L743",
       "weight": 1.0
     },
     {
@@ -31238,7 +31238,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L613",
+      "source_location": "L617",
       "weight": 1.0
     },
     {
@@ -34490,7 +34490,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L187",
+      "source_location": "L188",
       "weight": 1.0
     },
     {
@@ -34502,7 +34502,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L304",
+      "source_location": "L305",
       "weight": 1.0
     },
     {
@@ -34514,7 +34514,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L307",
+      "source_location": "L308",
       "weight": 1.0
     },
     {
@@ -34526,7 +34526,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L354",
+      "source_location": "L355",
       "weight": 1.0
     },
     {
@@ -34538,7 +34538,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L359",
+      "source_location": "L360",
       "weight": 1.0
     },
     {
@@ -34550,7 +34550,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L361",
+      "source_location": "L362",
       "weight": 1.0
     },
     {
@@ -34562,7 +34562,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L371",
+      "source_location": "L372",
       "weight": 1.0
     },
     {
@@ -34574,7 +34574,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L374",
+      "source_location": "L375",
       "weight": 1.0
     },
     {
@@ -34586,7 +34586,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L390",
+      "source_location": "L391",
       "weight": 1.0
     },
     {
@@ -34598,7 +34598,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L414",
+      "source_location": "L415",
       "weight": 1.0
     },
     {
@@ -34610,7 +34610,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L419",
+      "source_location": "L420",
       "weight": 1.0
     },
     {
@@ -34622,7 +34622,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L466",
+      "source_location": "L467",
       "weight": 1.0
     },
     {
@@ -34634,7 +34634,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L478",
+      "source_location": "L479",
       "weight": 1.0
     },
     {
@@ -34646,7 +34646,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L266",
+      "source_location": "L267",
       "weight": 1.0
     },
     {
@@ -34658,7 +34658,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L286",
+      "source_location": "L287",
       "weight": 1.0
     },
     {
@@ -37530,7 +37530,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L330",
+      "source_location": "L334",
       "weight": 1.0
     },
     {
@@ -37542,7 +37542,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L580",
+      "source_location": "L584",
       "weight": 1.0
     },
     {
@@ -37554,7 +37554,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L275",
+      "source_location": "L279",
       "weight": 1.0
     },
     {
@@ -37566,7 +37566,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L275",
+      "source_location": "L279",
       "weight": 1.0
     },
     {
@@ -37602,7 +37602,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L395",
+      "source_location": "L399",
       "weight": 1.0
     },
     {
@@ -58861,7 +58861,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L32",
+      "source_location": "L34",
       "weight": 1.0
     },
     {
@@ -58873,7 +58873,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L23",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
@@ -59257,7 +59257,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L330",
+      "source_location": "L334",
       "weight": 1.0
     },
     {
@@ -59269,7 +59269,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L330",
+      "source_location": "L334",
       "weight": 1.0
     },
     {
@@ -59281,7 +59281,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L330",
+      "source_location": "L334",
       "weight": 1.0
     },
     {
@@ -59293,7 +59293,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L330",
+      "source_location": "L334",
       "weight": 1.0
     },
     {
@@ -59305,7 +59305,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L330",
+      "source_location": "L334",
       "weight": 1.0
     },
     {
@@ -59317,7 +59317,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L580",
+      "source_location": "L584",
       "weight": 1.0
     },
     {
@@ -59329,7 +59329,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L275",
+      "source_location": "L279",
       "weight": 1.0
     },
     {
@@ -59341,7 +59341,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L275",
+      "source_location": "L279",
       "weight": 1.0
     },
     {
@@ -59353,7 +59353,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L275",
+      "source_location": "L279",
       "weight": 1.0
     },
     {
@@ -59413,7 +59413,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L395",
+      "source_location": "L399",
       "weight": 1.0
     },
     {
@@ -59425,7 +59425,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L395",
+      "source_location": "L399",
       "weight": 1.0
     },
     {
@@ -59437,7 +59437,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L395",
+      "source_location": "L399",
       "weight": 1.0
     },
     {
@@ -59449,7 +59449,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L395",
+      "source_location": "L399",
       "weight": 1.0
     },
     {
@@ -59461,7 +59461,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L395",
+      "source_location": "L399",
       "weight": 1.0
     },
     {
@@ -59473,7 +59473,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L367",
+      "source_location": "L371",
       "weight": 1.0
     },
     {
@@ -59485,7 +59485,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L367",
+      "source_location": "L371",
       "weight": 1.0
     },
     {
@@ -59497,7 +59497,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L367",
+      "source_location": "L371",
       "weight": 1.0
     },
     {
@@ -59509,7 +59509,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L623",
+      "source_location": "L627",
       "weight": 1.0
     },
     {
@@ -59521,7 +59521,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L623",
+      "source_location": "L627",
       "weight": 1.0
     },
     {
@@ -59533,7 +59533,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L601",
+      "source_location": "L605",
       "weight": 1.0
     },
     {
@@ -59545,7 +59545,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L601",
+      "source_location": "L605",
       "weight": 1.0
     },
     {
@@ -60349,7 +60349,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/tests/media/test_base.py",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0
     },
     {
@@ -62974,7 +62974,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -62985,7 +62985,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L23",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
@@ -62996,7 +62996,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L32",
+      "source_location": "L34",
       "weight": 1.0
     },
     {
@@ -63007,7 +63007,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L43",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -64624,7 +64624,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/tests/media/test_base.py",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0
     },
     {
@@ -75728,17 +75728,6 @@
     },
     {
       "source": "ssr_server_services_media_cache_service",
-      "target": "ssr_server_services_media_cache_service_touchentry",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L149",
-      "weight": 1.0
-    },
-    {
-      "source": "ssr_server_services_media_cache_service",
       "target": "ssr_server_services_media_cache_service_lruentry",
       "relation": "contains",
       "_origin": "ast",
@@ -75750,13 +75739,24 @@
     },
     {
       "source": "ssr_server_services_media_cache_service",
+      "target": "ssr_server_services_media_cache_service_touchentry",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "ssr/server/services/media-cache.service.ts",
+      "source_location": "L150",
+      "weight": 1.0
+    },
+    {
+      "source": "ssr_server_services_media_cache_service",
       "target": "ssr_server_services_media_cache_service_evictifneeded",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L154",
+      "source_location": "L155",
       "weight": 1.0
     },
     {
@@ -75767,18 +75767,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L198",
-      "weight": 1.0
-    },
-    {
-      "source": "ssr_server_services_media_cache_service",
-      "target": "ssr_server_services_media_cache_service_readfileslice",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L229",
+      "source_location": "L199",
       "weight": 1.0
     },
     {
@@ -75794,13 +75783,24 @@
     },
     {
       "source": "ssr_server_services_media_cache_service",
+      "target": "ssr_server_services_media_cache_service_readfileslice",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "ssr/server/services/media-cache.service.ts",
+      "source_location": "L230",
+      "weight": 1.0
+    },
+    {
+      "source": "ssr_server_services_media_cache_service",
       "target": "ssr_server_services_media_cache_service_storeindiskcache",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L248",
+      "source_location": "L249",
       "weight": 1.0
     },
     {
@@ -75822,7 +75822,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L290",
+      "source_location": "L291",
       "weight": 1.0
     },
     {
@@ -75833,7 +75833,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L297",
+      "source_location": "L298",
       "weight": 1.0
     },
     {
@@ -75844,7 +75844,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L327",
+      "source_location": "L328",
       "weight": 1.0
     },
     {
@@ -75899,7 +75899,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L62",
+      "source_location": "L63",
       "weight": 1.0
     },
     {
@@ -75910,7 +75910,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "ssr/server/services/media-cache.service.ts",
-      "source_location": "L78",
+      "source_location": "L79",
       "weight": 1.0
     },
     {
@@ -78005,7 +78005,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -78973,7 +78973,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L56",
+      "source_location": "L58",
       "weight": 1.0
     },
     {
@@ -78984,7 +78984,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L61",
+      "source_location": "L63",
       "weight": 1.0
     },
     {
@@ -79259,7 +79259,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L275",
+      "source_location": "L279",
       "weight": 1.0
     },
     {
@@ -79270,7 +79270,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L330",
+      "source_location": "L334",
       "weight": 1.0
     },
     {
@@ -79281,7 +79281,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L367",
+      "source_location": "L371",
       "weight": 1.0
     },
     {
@@ -79292,7 +79292,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L395",
+      "source_location": "L399",
       "weight": 1.0
     },
     {
@@ -79303,7 +79303,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L580",
+      "source_location": "L584",
       "weight": 1.0
     },
     {
@@ -79314,7 +79314,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L601",
+      "source_location": "L605",
       "weight": 1.0
     },
     {
@@ -79325,7 +79325,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L623",
+      "source_location": "L627",
       "weight": 1.0
     },
     {
@@ -81177,69 +81177,69 @@
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_media_base_rationale_20",
+      "source": "cli_src_photosphere_media_base_rationale_22",
       "target": "cli_src_photosphere_media_base_mediadecodeerror",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L20",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_media_base_rationale_24",
+      "source": "cli_src_photosphere_media_base_rationale_26",
       "target": "cli_src_photosphere_media_base_compute_sha1",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L24",
+      "source_location": "L26",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_media_base_rationale_33",
+      "source": "cli_src_photosphere_media_base_rationale_35",
       "target": "cli_src_photosphere_media_base_classify_media_type",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L33",
+      "source_location": "L35",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_media_base_rationale_44",
+      "source": "cli_src_photosphere_media_base_rationale_46",
       "target": "cli_src_photosphere_media_base_mediametadata",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L44",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_media_base_rationale_57",
+      "source": "cli_src_photosphere_media_base_rationale_59",
       "target": "cli_src_photosphere_media_base_mediametadata_created_at_timestamp",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L57",
+      "source_location": "L59",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_media_base_rationale_62",
+      "source": "cli_src_photosphere_media_base_rationale_64",
       "target": "cli_src_photosphere_media_base_mediametadata_geohash",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L62",
+      "source_location": "L64",
       "weight": 1.0
     },
     {
@@ -81694,36 +81694,36 @@
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_pipeline_ingest_rationale_413",
+      "source": "cli_src_photosphere_pipeline_ingest_rationale_417",
       "target": "cli_src_photosphere_pipeline_ingest_ingestpipeline_process_single_file",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L413",
+      "source_location": "L417",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_pipeline_ingest_rationale_589",
+      "source": "cli_src_photosphere_pipeline_ingest_rationale_593",
       "target": "cli_src_photosphere_pipeline_ingest_ingestpipeline_commit_databases",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L589",
+      "source_location": "L593",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_pipeline_ingest_rationale_635",
+      "source": "cli_src_photosphere_pipeline_ingest_rationale_639",
       "target": "cli_src_photosphere_pipeline_ingest_ingestpipeline_run",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L635",
+      "source_location": "L639",
       "weight": 1.0
     },
     {
@@ -87863,7 +87863,7 @@
       "confidence_score": 0.95,
       "context": "return_type",
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L32",
+      "source_location": "L34",
       "weight": 0.8
     },
     {
@@ -89277,7 +89277,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L47",
+      "source_location": "L49",
       "weight": 0.8
     },
     {
@@ -89596,7 +89596,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L303",
+      "source_location": "L307",
       "weight": 0.8
     },
     {
@@ -89607,7 +89607,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L550",
+      "source_location": "L554",
       "weight": 0.8
     },
     {
@@ -90256,7 +90256,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "cli/tests/media/test_base.py",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 0.8
     },
     {
@@ -90267,7 +90267,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "cli/tests/media/test_base.py",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 0.8
     },
     {
@@ -90278,7 +90278,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "cli/tests/media/test_base.py",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 0.8
     },
     {
@@ -91712,5 +91712,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "c9d1d7a6a0544dfcaf1f6824489fb9f8e89fc25b"
+  "built_at_commit": "d6318251eef28ce71f543db090bb7ba72e4cdc2d"
 }

@@ -138,9 +138,9 @@
     "semantic_hash": ""
   },
   "cli/src/photosphere/media/base.py": {
-    "mtime": 1795163643.1333501,
-    "seen": 1795531935.563253,
-    "ast_hash": "6184e39bbc219880d369747f4a3f921c",
+    "mtime": 1795876537.4653668,
+    "seen": 1795876557.5577137,
+    "ast_hash": "4a3b832b658a9f13081680e4d03c039f",
     "semantic_hash": ""
   },
   "cli/src/photosphere/media/gps.py": {
@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "cli/src/photosphere/pipeline/ingest.py": {
-    "mtime": 1795252630.1617775,
-    "seen": 1795531935.5632637,
-    "ast_hash": "fa83c42d3eaf1a55f5a902da5ec2756b",
+    "mtime": 1795876538.3603735,
+    "seen": 1795876557.5577307,
+    "ast_hash": "ecc320a10c4e0d5374a18385a96dd44f",
     "semantic_hash": ""
   },
   "cli/src/photosphere/progress.py": {
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "cli/tests/media/test_base.py": {
-    "mtime": 1795163643.135253,
-    "seen": 1795531935.5632932,
-    "ast_hash": "9c42ec05ce7faf64747cd3c6c71c230e",
+    "mtime": 1795876540.3010957,
+    "seen": 1795876557.5577676,
+    "ast_hash": "796e76dbe6a8513d90702e1cf6d7a3c8",
     "semantic_hash": ""
   },
   "cli/tests/media/test_gps.py": {
@@ -336,9 +336,9 @@
     "semantic_hash": ""
   },
   "cli/tests/media/test_video.py": {
-    "mtime": 1795163643.1354902,
-    "seen": 1795531935.563297,
-    "ast_hash": "8a965e02b65e1839dc93d5f2b7e70355",
+    "mtime": 1795876541.224394,
+    "seen": 1795876557.5577736,
+    "ast_hash": "6da2b9740f6959659b2fe29beb466b57",
     "semantic_hash": ""
   },
   "cli/tests/models/__init__.py": {
@@ -1002,9 +1002,9 @@
     "semantic_hash": ""
   },
   "ssr/server/services/media-cache.service.ts": {
-    "mtime": 1795807809.866872,
-    "seen": 1795849553.3833106,
-    "ast_hash": "bdd8459c53463cdb3989f7d68a3cc5c5",
+    "mtime": 1795876539.26738,
+    "seen": 1795876557.5579748,
+    "ast_hash": "c6e74ec59af4ba0b4c4ab7e271b366ea",
     "semantic_hash": ""
   },
   "ssr/server/types/auth/index.ts": {
