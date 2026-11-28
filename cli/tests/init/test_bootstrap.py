@@ -635,3 +635,29 @@ def test_provision_bucket_prompts_for_billing_and_retries(tmp_path: Path) -> Non
     )
     assert len(prompts) == 1
     assert "usage/details" in prompts[0][0]
+
+
+@pytest.mark.parametrize("status_code", [403, 404])
+def test_download_config_backup_returns_none_on_plaintext_allowed_error(
+    tmp_path: Path, status_code: int
+) -> None:
+    def _handler(_call: dict[str, Any]) -> _FakeResponse:
+        return _FakeResponse(
+            status_code,
+            "No such object: proj-dev-data/photosphere.config.json",
+        )
+
+    client = GoogleRestClient("proj-dev", session=_FakeSession(_handler))
+    provisioner = BootstrapProvisioner(
+        client, lambda _u, _s: None, templates_dir=_setup_infra(tmp_path)
+    )
+    assert provisioner.download_config_backup("proj-dev-data") is None
+
+
+def test_request_json_still_raises_on_invalid_json_for_2xx() -> None:
+    def _handler(_call: dict[str, Any]) -> _FakeResponse:
+        return _FakeResponse(200, "not valid json")
+
+    client = GoogleRestClient("proj-dev", session=_FakeSession(_handler))
+    with pytest.raises(json.JSONDecodeError):
+        client.request_json("GET", "https://example.com/resource")
