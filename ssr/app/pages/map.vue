@@ -26,7 +26,7 @@
         v-if="heatmapLoading"
         class="pointer-events-none absolute left-3 top-3 z-10 inline-flex items-center gap-2 rounded-lg border border-border bg-surface/90 px-2.5 py-1 text-xs text-muted-foreground shadow-sm backdrop-blur-sm"
       >
-        <span>Updating heatmap...</span>
+        <span>{{ t('map.updatingHeatmap') }}</span>
       </div>
 
       <MapInspectDrawer
@@ -90,15 +90,12 @@ import SearchFilterBar from '../components/organisms/SearchFilterBar.vue'
 import Skeleton from '../components/ui/Skeleton.vue'
 import { useAlbumPicker } from '../composables/useAlbumPicker'
 import { useGalleryFilters } from '../composables/useGalleryFilters'
-import {
-  computeDynamicHeatOptions,
-  computeInspectRadiusKm,
-  HEATMAP_SETTINGS_UPDATED_EVENT,
-  useMapSettings,
-} from '../composables/useMapSettings'
+import { computeDynamicHeatOptions, computeInspectRadiusKm } from '../composables/useMapSettings'
 import { useMediaLightbox } from '../composables/useMediaLightbox'
 import { usePhotosphereApi } from '../composables/usePhotosphereApi'
+import { useAppI18n } from '../i18n'
 import { useAuthStore } from '../stores/auth'
+import { useSettingsStore } from '../stores/settings'
 import type { BasemapStyle, MediaGridItem } from '../types'
 
 const HEATMAP_GRADIENT: Record<number, string> = {
@@ -112,8 +109,10 @@ const HEATMAP_GRADIENT: Record<number, string> = {
 const ESRI_ATTRIBUTION = 'Tiles &copy; Esri'
 
 const authStore = useAuthStore()
+const settingsStore = useSettingsStore()
+const { t } = useAppI18n()
 const { canEditAlbums, isAuthenticated } = storeToRefs(authStore)
-const { settings, reloadMapSettings } = useMapSettings()
+const { map: settings } = storeToRefs(settingsStore)
 const { filters } = useGalleryFilters()
 const { fetchHeatmapClusters, listFiles, updateDeleted } = usePhotosphereApi()
 
@@ -245,7 +244,7 @@ const fetchHeatmapForCurrentViewport = async () => {
     if (error instanceof DOMException && error.name === 'AbortError') {
       return
     }
-    heatmapError.value = error instanceof Error ? error.message : 'Failed to load heatmap data'
+    heatmapError.value = error instanceof Error ? error.message : t('errors.loadHeatmap')
   } finally {
     heatmapLoading.value = false
   }
@@ -316,7 +315,7 @@ const fetchInspectPage = async (page: number, append: boolean) => {
       return
     }
     if (inspectAbortController !== controller) return
-    inspectError.value = error instanceof Error ? error.message : 'Failed to inspect area'
+    inspectError.value = error instanceof Error ? error.message : t('errors.inspectArea')
   } finally {
     if (inspectAbortController === controller) {
       inspectLoading.value = false
@@ -430,17 +429,13 @@ const pinItemOnMap = (item: MediaGridItem) => {
   mapInstance.panTo([item.latitude, item.longitude], { animate: true })
 }
 
-const handleExternalSettingsEvent = () => {
-  reloadMapSettings()
-}
-
 let mapInitializing = false
 
 const initializeMap = async (containerEl: HTMLElement) => {
   if (!import.meta.client || mapInstance || mapInitializing) return
   mapInitializing = true
   try {
-    reloadMapSettings()
+    settingsStore.hydrateFromStorage()
 
     const leafletModule = await import('leaflet')
     L = (leafletModule.default ?? leafletModule) as typeof LeafletTypes
@@ -483,10 +478,9 @@ const initializeMap = async (containerEl: HTMLElement) => {
     })
     mapInstance.on('click', handleMapClick)
 
-    window.addEventListener(HEATMAP_SETTINGS_UPDATED_EVENT, handleExternalSettingsEvent)
     triggerHeatmapFetch(true)
   } catch (error) {
-    heatmapError.value = error instanceof Error ? error.message : 'Failed to initialize map'
+    heatmapError.value = error instanceof Error ? error.message : t('errors.initializeMap')
   } finally {
     mapInitializing = false
   }
@@ -555,9 +549,6 @@ watch(
 )
 
 onBeforeUnmount(() => {
-  if (typeof window !== 'undefined') {
-    window.removeEventListener(HEATMAP_SETTINGS_UPDATED_EVENT, handleExternalSettingsEvent)
-  }
   if (moveDebounceTimer) {
     clearTimeout(moveDebounceTimer)
   }

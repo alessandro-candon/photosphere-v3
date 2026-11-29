@@ -27,8 +27,8 @@
     <EmptyState
       v-if="!loading && items.length === 0 && !errorMessage"
       icon="search"
-      title="No matching photos or videos"
-      description="Try clearing or adjusting your active search and filter criteria."
+      :title="t('gallery.emptyTitle')"
+      :description="t('gallery.emptyDescription')"
     />
 
     <SelectionActionBar
@@ -84,9 +84,11 @@ import SelectionActionBar from '../components/organisms/SelectionActionBar.vue'
 import { useAlbumPicker } from '../composables/useAlbumPicker'
 import { useGalleryFilters } from '../composables/useGalleryFilters'
 import { useMediaFeed } from '../composables/useMediaFeed'
+import { useAppI18n } from '../i18n'
 import { useAuthStore } from '../stores/auth'
 import { useSelectionStore } from '../stores/selection'
 
+const { t } = useAppI18n()
 const authStore = useAuthStore()
 const selectionStore = useSelectionStore()
 const { canEditAlbums } = storeToRefs(authStore)

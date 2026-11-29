@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { navigateTo, useRoute } from '#imports'
 import { VALID_FILE_TYPES } from '#shared/constants'
 import { usePhotosphereApi } from '../composables/usePhotosphereApi'
+import { useAppI18n } from '../i18n'
 import type {
   GalleryFilters,
   LocationSearchResult,
@@ -107,6 +108,7 @@ export const queryHasFilterParams = (query: Record<string, unknown>): boolean =>
   Object.keys(parseFiltersFromQuery(query)).length > 0
 
 export const useFilterStore = defineStore('filters', () => {
+  const { t } = useAppI18n()
   const { fetchSearchSuggestions, searchLocations } = usePhotosphereApi()
 
   const filters = ref<GalleryFilters>({})
@@ -211,8 +213,7 @@ export const useFilterStore = defineStore('filters', () => {
     } catch (error) {
       if (seq === locationSeq) {
         locationResults.value = []
-        locationError.value =
-          error instanceof Error ? error.message : 'Failed to search location via OpenStreetMap'
+        locationError.value = error instanceof Error ? error.message : t('errors.searchLocation')
       }
     } finally {
       if (seq === locationSeq) {

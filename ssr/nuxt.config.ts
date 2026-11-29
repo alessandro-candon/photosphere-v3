@@ -12,7 +12,7 @@ import { normalizeAllowedEmails } from './shared/constants'
 const skipConfigLoad = isOfflineTestOrTypecheck() || isBuildWithoutConfig()
 const fileConfig: PhotosphereConfig | null = skipConfigLoad ? null : loadPhotosphereConfig()
 
-const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('photosphere_theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s?s==='dark':d){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){}})();`
+const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem('photosphere_settings');var parsed=raw?JSON.parse(raw):null;var s=parsed&&parsed.theme;var l=parsed&&parsed.locale;var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||s==='light'?s==='dark':d){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}document.documentElement.lang=(l==='it'||l==='en')?l:'en'}catch(e){}})();`
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',

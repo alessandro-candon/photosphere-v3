@@ -25,7 +25,7 @@
           <DialogClose as-child>
             <button
               type="button"
-              aria-label="Close dialog"
+              :aria-label="t('common.closeDialog')"
               class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <X class="h-4 w-4" />
@@ -52,7 +52,10 @@ import {
   DialogTitle,
 } from 'reka-ui'
 import { X } from 'lucide-vue-next'
+import { useAppI18n } from '../../i18n'
 import { cn } from '../../lib/utils'
+
+const { t } = useAppI18n()
 
 const props = withDefaults(
   defineProps<{

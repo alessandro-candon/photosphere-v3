@@ -34,10 +34,10 @@
       <div ref="sentinelRef" class="flex flex-col items-center justify-center py-4">
         <div v-if="loadingMore" class="flex items-center gap-2 text-xs text-muted-foreground">
           <Loader2 class="h-4 w-4 animate-spin" />
-          <span>Loading more...</span>
+          <span>{{ t('common.loadingMore') }}</span>
         </div>
         <Button v-else-if="hasMore" variant="outline" size="sm" @click="emit('load-more')">
-          Load more
+          {{ t('common.loadMore') }}
         </Button>
       </div>
     </div>
@@ -48,10 +48,13 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Calendar, Loader2 } from 'lucide-vue-next'
 import { formatTimelineDateGroup } from '#shared/date'
+import { useAppI18n } from '../../i18n'
 import MediaTile from '../common/MediaTile.vue'
 import Button from '../ui/Button.vue'
 import Skeleton from '../ui/Skeleton.vue'
 import type { MediaGridItem } from '../../types'
+
+const { t, locale } = useAppI18n()
 
 const props = withDefaults(
   defineProps<{
@@ -80,7 +83,7 @@ let observer: IntersectionObserver | null = null
 const groupedByDate = computed(() => {
   const groups = new Map<string, MediaGridItem[]>()
   for (const item of props.items) {
-    const label = formatTimelineDateGroup(item.createdAtTimestamp)
+    const label = formatTimelineDateGroup(item.createdAtTimestamp, locale.value)
     const bucket = groups.get(label)
     if (bucket) {
       bucket.push(item)

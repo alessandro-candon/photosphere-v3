@@ -1,10 +1,10 @@
 <template>
   <div>
-    <PageHeader title="Albums" hide-title-on-mobile>
+    <PageHeader :title="t('albums.title')" hide-title-on-mobile>
       <template #actions>
         <Button v-if="canEditAlbums" size="sm" @click="openCreateDialog">
           <Plus class="h-4 w-4" />
-          <span>New Album</span>
+          <span>{{ t('albums.newAlbum') }}</span>
         </Button>
       </template>
     </PageHeader>
@@ -29,19 +29,19 @@
 
     <div v-if="hasMore && !loading" class="mt-6 flex justify-center">
       <Button variant="outline" :disabled="loadingMore" @click="loadMore">
-        {{ loadingMore ? 'Loading...' : 'Load more albums' }}
+        {{ loadingMore ? t('common.loading') : t('albums.loadMoreAlbums') }}
       </Button>
     </div>
 
     <EmptyState
       v-if="!loading && albums.length === 0 && !errorMessage"
       icon="folder"
-      title="No albums yet"
-      description="Create an album to organize your favorite photos and videos."
+      :title="t('albums.emptyTitle')"
+      :description="t('albums.emptyDescription')"
     >
       <Button v-if="canEditAlbums" @click="openCreateDialog">
         <Plus class="h-4 w-4" />
-        <span>Create Album</span>
+        <span>{{ t('albums.createAlbum') }}</span>
       </Button>
     </EmptyState>
 
@@ -57,9 +57,9 @@
 
     <ConfirmDialog
       :open="deleteOpen"
-      title="Delete Album"
-      :description="`Delete album '${deleteTargetName}'? Photos and videos in your archive will not be deleted.`"
-      confirm-label="Delete"
+      :title="t('albums.deleteDialogTitle')"
+      :description="t('albums.deleteDialogDescription', { name: deleteTargetName })"
+      :confirm-label="t('common.delete')"
       destructive
       :submitting="deleteSubmitting"
       @confirm="confirmDelete"
@@ -81,9 +81,11 @@ import AlbumGrid from '../../components/organisms/AlbumGrid.vue'
 import PageHeader from '../../components/organisms/PageHeader.vue'
 import Button from '../../components/ui/Button.vue'
 import { PhotosphereApiError, usePhotosphereApi } from '../../composables/usePhotosphereApi'
+import { useAppI18n } from '../../i18n'
 import { useAuthStore } from '../../stores/auth'
 import type { AlbumSummary } from '../../types'
 
+const { t } = useAppI18n()
 const authStore = useAuthStore()
 const { initialized, isAuthenticated, canEditAlbums } = storeToRefs(authStore)
 const { listAlbums, createAlbum, updateAlbum, deleteAlbum } = usePhotosphereApi()
@@ -125,7 +127,7 @@ const loadAlbums = async (targetPage = 1) => {
     page.value = res.page
     hasMore.value = res.hasMore
   } catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : 'Failed to load albums'
+    errorMessage.value = error instanceof Error ? error.message : t('errors.loadAlbums')
     errorRequestId.value = error instanceof PhotosphereApiError ? error.requestId : undefined
   } finally {
     loading.value = false
@@ -165,7 +167,7 @@ const submitEditor = async (name: string) => {
     editorOpen.value = false
     await loadAlbums(1)
   } catch (error) {
-    editorError.value = error instanceof Error ? error.message : 'Failed to save album'
+    editorError.value = error instanceof Error ? error.message : t('errors.saveAlbum')
   } finally {
     editorSubmitting.value = false
   }
@@ -183,7 +185,7 @@ const confirmDelete = async () => {
     deleteOpen.value = false
     await loadAlbums(1)
   } catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : 'Failed to delete album'
+    errorMessage.value = error instanceof Error ? error.message : t('errors.deleteAlbum')
     deleteOpen.value = false
   } finally {
     deleteSubmitting.value = false

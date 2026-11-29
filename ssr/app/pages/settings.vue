@@ -1,34 +1,35 @@
 <template>
   <div>
     <PageHeader
-      title="Settings"
-      description="Manage appearance, AI dictionary language, and account session."
+      :title="t('settings.title')"
+      :description="t('settings.description')"
       hide-title-on-mobile
     />
 
     <div class="max-w-3xl space-y-4">
       <SettingsSectionCard
-        title="Appearance"
-        description="Switch between light and dark color themes."
+        :title="t('settings.appearance.title')"
+        :description="t('settings.appearance.description')"
       >
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="text-sm text-foreground">
-            Current theme: <strong class="capitalize">{{ theme }}</strong>
+            {{ t('settings.appearance.currentTheme') }}
+            <strong class="capitalize">{{ t(`common.themes.${theme}`) }}</strong>
           </div>
-          <ThemeToggle :theme="theme" show-label @toggle="authStore.toggleTheme" />
+          <ThemeToggle :theme="theme" show-label @toggle="settingsStore.toggleTheme" />
         </div>
       </SettingsSectionCard>
 
       <SettingsSectionCard
-        title="AI Labels & Captions Language"
-        description="Select the language dictionary used when searching and inspecting photo labels and captions."
+        :title="t('settings.language.title')"
+        :description="t('settings.language.description')"
       >
         <div class="max-w-xs">
           <LanguageSelector
             id="settings-lang-select"
-            :model-value="preferredLang"
+            :model-value="locale"
             :options="SUPPORTED_LANGUAGES"
-            @update:model-value="authStore.setPreferredLang"
+            @update:model-value="settingsStore.setLocale"
           />
         </div>
       </SettingsSectionCard>
@@ -36,23 +37,25 @@
       <MapSettingsCard />
 
       <SettingsSectionCard
-        title="Account"
-        description="Signed-in Google identity and repository access level."
+        :title="t('settings.account.title')"
+        :description="t('settings.account.description')"
       >
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="space-y-1">
-            <p class="text-sm font-medium text-foreground">{{ userEmail || 'Signed in' }}</p>
+            <p class="text-sm font-medium text-foreground">
+              {{ userEmail || t('auth.signedIn') }}
+            </p>
             <div class="flex flex-wrap items-center gap-1.5">
               <Badge :variant="isAdmin ? 'default' : 'secondary'">
-                {{ isAdmin ? 'Admin' : 'Allowlisted User' }}
+                {{ isAdmin ? t('auth.admin') : t('auth.allowlistedUser') }}
               </Badge>
-              <Badge v-if="canEditAlbums" variant="outline">Album Editor</Badge>
+              <Badge v-if="canEditAlbums" variant="outline">{{ t('auth.albumEditor') }}</Badge>
             </div>
           </div>
 
           <Button variant="outline" @click="logout">
             <LogOut class="h-4 w-4" />
-            <span>Sign out</span>
+            <span>{{ t('nav.signOut') }}</span>
           </Button>
         </div>
       </SettingsSectionCard>
@@ -85,11 +88,16 @@ import Button from '../components/ui/Button.vue'
 import { useFirebaseAuth } from '../composables/useFirebaseAuth'
 import { PhotosphereApiError, usePhotosphereApi } from '../composables/usePhotosphereApi'
 import { SUPPORTED_LANGUAGES } from '../constants'
+import { useAppI18n } from '../i18n'
 import { useAuthStore } from '../stores/auth'
+import { useSettingsStore } from '../stores/settings'
 import type { RefreshDatabaseResponse } from '../types'
 
 const authStore = useAuthStore()
-const { preferredLang, theme, isAdmin, canEditAlbums, userEmail } = storeToRefs(authStore)
+const settingsStore = useSettingsStore()
+const { t } = useAppI18n()
+const { isAdmin, canEditAlbums, userEmail } = storeToRefs(authStore)
+const { locale, theme } = storeToRefs(settingsStore)
 const { logout } = useFirebaseAuth()
 const { refreshDatabase } = usePhotosphereApi()
 
@@ -107,9 +115,13 @@ const handleRefresh = async () => {
   try {
     const res = await refreshDatabase()
     lastResult.value = res
-    statusMsg.value = `Refreshed ${res.totalRecords} media records and ${res.totalAlbums} albums (${res.lang}).`
+    statusMsg.value = t('settings.admin.refreshSuccess', {
+      records: res.totalRecords,
+      albums: res.totalAlbums,
+      lang: res.lang,
+    })
   } catch (error) {
-    errorMsg.value = error instanceof Error ? error.message : 'Failed to refresh remote database'
+    errorMsg.value = error instanceof Error ? error.message : t('errors.refreshDatabase')
     errorRequestId.value = error instanceof PhotosphereApiError ? error.requestId : undefined
   } finally {
     refreshing.value = false

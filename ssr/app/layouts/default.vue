@@ -5,7 +5,7 @@
     :current-path="route.path"
     :theme="theme"
     @logout="logout"
-    @toggle-theme="authStore.toggleTheme"
+    @toggle-theme="settingsStore.toggleTheme"
   >
     <slot />
   </AppShell>
@@ -16,10 +16,10 @@ import { storeToRefs } from 'pinia'
 import { useRoute } from '#imports'
 import AppShell from '../components/organisms/AppShell.vue'
 import { useFirebaseAuth } from '../composables/useFirebaseAuth'
-import { useAuthStore } from '../stores/auth'
+import { useSettingsStore } from '../stores/settings'
 
 const route = useRoute()
-const authStore = useAuthStore()
-const { theme } = storeToRefs(authStore)
+const settingsStore = useSettingsStore()
+const { theme } = storeToRefs(settingsStore)
 const { isAuthenticated, userEmail, logout } = useFirebaseAuth()
 </script>

@@ -6,7 +6,11 @@
     ]"
     role="button"
     tabindex="0"
-    :aria-label="selecting ? `Select ${item.fileName}` : `Open ${item.fileName}`"
+    :aria-label="
+      selecting
+        ? t('gallery.tile.selectItem', { name: item.fileName })
+        : t('gallery.tile.openItem', { name: item.fileName })
+    "
     @click="onMainClick"
     @pointerdown="onPointerDown"
     @pointermove="onPointerMove"
@@ -45,7 +49,7 @@
     <!-- Soft-delete gray overlay with trash icon -->
     <div
       v-if="item.markedForDeletion"
-      aria-label="Marked for deletion"
+      :aria-label="t('gallery.tile.markedForDeletion')"
       class="pointer-events-none absolute inset-0 flex items-center justify-center bg-zinc-900/55"
     >
       <span
@@ -59,7 +63,11 @@
     <button
       v-if="showSelectControl && selecting"
       type="button"
-      :aria-label="selected ? `Deselect ${item.fileName}` : `Select ${item.fileName}`"
+      :aria-label="
+        selected
+          ? t('gallery.tile.deselectItem', { name: item.fileName })
+          : t('gallery.tile.selectItem', { name: item.fileName })
+      "
       :aria-pressed="selected"
       class="absolute left-0 top-0 z-10 flex min-h-11 min-w-11 items-start justify-start p-2 opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       @click.stop="emit('toggle-select', item.hash)"
@@ -83,7 +91,9 @@
     >
       <Video v-if="item.fileType === 'VIDEO'" class="h-3 w-3" />
       <FileText v-else class="h-3 w-3" />
-      <span>{{ item.fileType === 'VIDEO' ? 'Video' : 'File' }}</span>
+      <span>
+        {{ item.fileType === 'VIDEO' ? t('gallery.tile.videoBadge') : t('gallery.tile.fileBadge') }}
+      </span>
     </div>
   </div>
 </template>
@@ -91,7 +101,10 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { Check, FileText, Film, ImageOff, Trash2, Video } from 'lucide-vue-next'
+import { useAppI18n } from '../../i18n'
 import type { MediaGridItem } from '../../types'
+
+const { t } = useAppI18n()
 
 const LONG_PRESS_MS = 500
 const MOVE_CANCEL_PX = 10

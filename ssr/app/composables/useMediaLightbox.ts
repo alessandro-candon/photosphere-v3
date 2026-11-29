@@ -1,6 +1,6 @@
 import { computed, ref, watch, type Ref } from 'vue'
 import { storeToRefs } from 'pinia'
-import { useAuthStore } from '../stores/auth'
+import { useSettingsStore } from '../stores/settings'
 import type { MediaDetail, MediaGridItem } from '../types'
 import { usePhotosphereApi } from './usePhotosphereApi'
 
@@ -11,8 +11,8 @@ export interface UseMediaLightboxOptions {
 }
 
 export const useMediaLightbox = (options: UseMediaLightboxOptions) => {
-  const authStore = useAuthStore()
-  const { preferredLang } = storeToRefs(authStore)
+  const settingsStore = useSettingsStore()
+  const { locale: preferredLang } = storeToRefs(settingsStore)
   const { getFileDetail } = usePhotosphereApi()
 
   const lightboxIndex = ref<number | null>(null)

@@ -1,42 +1,42 @@
 <template>
   <SettingsSectionCard
-    title="Map & Heatmap Settings"
-    description="Configure basemap style, spatial aggregation mode, heatmap rendering, and area inspector limits. Saved locally in your browser."
+    :title="t('settings.mapSettings.title')"
+    :description="t('settings.mapSettings.description')"
   >
-    <form class="space-y-5" @submit.prevent="handleSave">
+    <div class="space-y-5">
       <div class="grid gap-4 sm:grid-cols-2">
         <div class="space-y-1.5">
           <label for="map-basemap-select" class="block text-sm font-medium text-foreground">
-            Basemap Style
+            {{ t('settings.mapSettings.basemapLabel') }}
           </label>
           <Select
             id="map-basemap-select"
-            :model-value="draft.basemap"
+            :model-value="map.basemap"
             @update:model-value="onBasemapChange"
           >
-            <option value="dark">Dark (Esri Dark Gray)</option>
-            <option value="light">Light (Esri Light Gray)</option>
-            <option value="satellite">Satellite (Esri World Imagery)</option>
+            <option value="dark">{{ t('settings.mapSettings.basemapDark') }}</option>
+            <option value="light">{{ t('settings.mapSettings.basemapLight') }}</option>
+            <option value="satellite">{{ t('settings.mapSettings.basemapSatellite') }}</option>
           </Select>
           <p class="text-xs text-muted-foreground">
-            Dark and Light sync with the application appearance theme; Satellite stays independent.
+            {{ t('settings.mapSettings.basemapHelp') }}
           </p>
         </div>
 
         <div class="space-y-1.5">
           <label for="map-datamode-select" class="block text-sm font-medium text-foreground">
-            Data Mode
+            {{ t('settings.mapSettings.dataModeLabel') }}
           </label>
           <Select
             id="map-datamode-select"
-            :model-value="draft.dataMode"
+            :model-value="map.dataMode"
             @update:model-value="onDataModeChange"
           >
-            <option value="geohash">Geohash Aggregated (Recommended)</option>
-            <option value="raw">Raw Points (Auto-clusters above 5,000)</option>
+            <option value="geohash">{{ t('settings.mapSettings.dataModeGeohash') }}</option>
+            <option value="raw">{{ t('settings.mapSettings.dataModeRaw') }}</option>
           </Select>
           <p class="text-xs text-muted-foreground">
-            Geohash mode groups points by zoom precision for fast rendering across 100K+ items.
+            {{ t('settings.mapSettings.dataModeHelp') }}
           </p>
         </div>
       </div>
@@ -46,17 +46,18 @@
       >
         <div class="space-y-0.5">
           <label for="map-dynamic-radius" class="block text-sm font-medium text-foreground">
-            Dynamic Zoom Radius
+            {{ t('settings.mapSettings.dynamicRadiusLabel') }}
           </label>
           <p class="text-xs text-muted-foreground">
-            Automatically scale heatmap radius and blur proportionally as you zoom in or out.
+            {{ t('settings.mapSettings.dynamicRadiusHelp') }}
           </p>
         </div>
         <input
           id="map-dynamic-radius"
-          v-model="draft.dynamicRadius"
+          :checked="map.dynamicRadius"
           type="checkbox"
           class="h-4 w-4 accent-primary cursor-pointer"
+          @change="onDynamicRadiusChange"
         />
       </div>
 
@@ -64,62 +65,71 @@
         <div class="space-y-1.5">
           <div class="flex items-center justify-between text-sm">
             <label for="map-base-radius" class="font-medium text-foreground">
-              Base Heatmap Radius
+              {{ t('settings.mapSettings.baseRadiusLabel') }}
             </label>
-            <span class="font-mono text-xs text-muted-foreground">{{ draft.baseRadius }} px</span>
+            <span class="font-mono text-xs text-muted-foreground">
+              {{ t('settings.mapSettings.pxValue', { value: map.baseRadius }) }}
+            </span>
           </div>
           <input
             id="map-base-radius"
-            v-model.number="draft.baseRadius"
+            :value="map.baseRadius"
             type="range"
             min="5"
             max="45"
             step="1"
             class="w-full accent-primary cursor-pointer"
+            @input="onBaseRadiusInput"
           />
           <div class="flex justify-between text-[11px] text-muted-foreground">
-            <span>5 px</span>
-            <span>45 px</span>
+            <span>{{ t('settings.mapSettings.pxValue', { value: 5 }) }}</span>
+            <span>{{ t('settings.mapSettings.pxValue', { value: 45 }) }}</span>
           </div>
         </div>
 
         <div class="space-y-1.5">
           <div class="flex items-center justify-between text-sm">
-            <label for="map-blur" class="font-medium text-foreground">Blur</label>
-            <span class="font-mono text-xs text-muted-foreground">{{ draft.blur }} px</span>
+            <label for="map-blur" class="font-medium text-foreground">
+              {{ t('settings.mapSettings.blurLabel') }}
+            </label>
+            <span class="font-mono text-xs text-muted-foreground">
+              {{ t('settings.mapSettings.pxValue', { value: map.blur }) }}
+            </span>
           </div>
           <input
             id="map-blur"
-            v-model.number="draft.blur"
+            :value="map.blur"
             type="range"
             min="5"
             max="35"
             step="1"
             class="w-full accent-primary cursor-pointer"
+            @input="onBlurInput"
           />
           <div class="flex justify-between text-[11px] text-muted-foreground">
-            <span>5 px</span>
-            <span>35 px</span>
+            <span>{{ t('settings.mapSettings.pxValue', { value: 5 }) }}</span>
+            <span>{{ t('settings.mapSettings.pxValue', { value: 35 }) }}</span>
           </div>
         </div>
 
         <div class="space-y-1.5">
           <div class="flex items-center justify-between text-sm">
             <label for="map-max-intensity" class="font-medium text-foreground">
-              Max Intensity
+              {{ t('settings.mapSettings.maxIntensityLabel') }}
             </label>
             <span class="font-mono text-xs text-muted-foreground">
-              {{ draft.maxIntensity.toFixed(1) }}
+              {{ map.maxIntensity.toFixed(1) }}
             </span>
           </div>
           <input
             id="map-max-intensity"
-            v-model.number="draft.maxIntensity"
+            :value="map.maxIntensity"
             type="range"
             min="0.5"
             max="10"
             step="0.1"
             class="w-full accent-primary cursor-pointer"
+            @input="onMaxIntensityInput"
           />
           <div class="flex justify-between text-[11px] text-muted-foreground">
             <span>0.5</span>
@@ -129,11 +139,11 @@
 
         <div class="space-y-1.5">
           <label for="map-max-inspect" class="block text-sm font-medium text-foreground">
-            Inspector Page Limit (10–200)
+            {{ t('settings.mapSettings.maxInspectLabel') }}
           </label>
           <Input
             id="map-max-inspect"
-            :model-value="String(draft.maxInspectResults)"
+            :model-value="String(map.maxInspectResults)"
             type="number"
             min="10"
             max="200"
@@ -144,16 +154,10 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div class="flex flex-wrap items-center gap-2">
-          <Button type="submit" variant="default">
-            <Save class="h-4 w-4" />
-            <span>Save Settings</span>
-          </Button>
-          <Button type="button" variant="outline" @click="handleReset">
-            <RotateCcw class="h-4 w-4" />
-            <span>Reset Defaults</span>
-          </Button>
-        </div>
+        <Button type="button" variant="outline" @click="handleReset">
+          <RotateCcw class="h-4 w-4" />
+          <span>{{ t('settings.mapSettings.resetDefaults') }}</span>
+        </Button>
 
         <div
           v-if="toastMessage"
@@ -165,33 +169,28 @@
           <span>{{ toastMessage }}</span>
         </div>
       </div>
-    </form>
+    </div>
   </SettingsSectionCard>
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, reactive, ref, watch } from 'vue'
-import { Check, RotateCcw, Save } from 'lucide-vue-next'
+import { onBeforeUnmount, ref } from 'vue'
+import { storeToRefs } from 'pinia'
+import { Check, RotateCcw } from 'lucide-vue-next'
 import SettingsSectionCard from './SettingsSectionCard.vue'
 import Button from '../ui/Button.vue'
 import Input from '../ui/Input.vue'
 import Select from '../ui/Select.vue'
-import { useMapSettings } from '../../composables/useMapSettings'
-import type { BasemapStyle, HeatmapDataMode, WorldHeatmapSettings } from '../../types'
+import { useAppI18n } from '../../i18n'
+import { useSettingsStore } from '../../stores/settings'
+import type { BasemapStyle, HeatmapDataMode } from '../../types'
 
-const { settings, saveMapSettings, resetMapSettings } = useMapSettings()
+const settingsStore = useSettingsStore()
+const { map } = storeToRefs(settingsStore)
+const { t } = useAppI18n()
 
-const draft = reactive<WorldHeatmapSettings>({ ...settings.value })
 const toastMessage = ref('')
 let toastTimer: ReturnType<typeof setTimeout> | null = null
-
-watch(
-  settings,
-  (next) => {
-    Object.assign(draft, next)
-  },
-  { deep: true }
-)
 
 const showToast = (message: string) => {
   toastMessage.value = message
@@ -205,33 +204,57 @@ const showToast = (message: string) => {
 
 const onBasemapChange = (value: string) => {
   if (value === 'dark' || value === 'light' || value === 'satellite') {
-    draft.basemap = value as BasemapStyle
+    settingsStore.updateMapSettings({ basemap: value as BasemapStyle })
   }
 }
 
 const onDataModeChange = (value: string) => {
   if (value === 'geohash' || value === 'raw') {
-    draft.dataMode = value as HeatmapDataMode
+    settingsStore.updateMapSettings({ dataMode: value as HeatmapDataMode })
+  }
+}
+
+const onDynamicRadiusChange = (event: Event) => {
+  const target = event.target as HTMLInputElement | null
+  if (target) {
+    settingsStore.updateMapSettings({ dynamicRadius: target.checked })
+  }
+}
+
+const onBaseRadiusInput = (event: Event) => {
+  const target = event.target as HTMLInputElement | null
+  const num = Number(target?.value)
+  if (Number.isFinite(num)) {
+    settingsStore.updateMapSettings({ baseRadius: num })
+  }
+}
+
+const onBlurInput = (event: Event) => {
+  const target = event.target as HTMLInputElement | null
+  const num = Number(target?.value)
+  if (Number.isFinite(num)) {
+    settingsStore.updateMapSettings({ blur: num })
+  }
+}
+
+const onMaxIntensityInput = (event: Event) => {
+  const target = event.target as HTMLInputElement | null
+  const num = Number(target?.value)
+  if (Number.isFinite(num)) {
+    settingsStore.updateMapSettings({ maxIntensity: num })
   }
 }
 
 const onMaxInspectChange = (value: string | number) => {
   const num = Number(value)
   if (Number.isFinite(num)) {
-    draft.maxInspectResults = num
+    settingsStore.updateMapSettings({ maxInspectResults: num })
   }
 }
 
-const handleSave = () => {
-  const saved = saveMapSettings({ ...draft })
-  Object.assign(draft, saved)
-  showToast('Map settings saved.')
-}
-
 const handleReset = () => {
-  const defaults = resetMapSettings()
-  Object.assign(draft, defaults)
-  showToast('Map settings restored to defaults.')
+  settingsStore.resetMapSettings()
+  showToast(t('settings.mapSettings.resetToast'))
 }
 
 onBeforeUnmount(() => {

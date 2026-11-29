@@ -1,8 +1,10 @@
 import { ref } from 'vue'
+import { useAppI18n } from '../i18n'
 import type { LocationSearchResult, SearchFieldMode, SearchSuggestion } from '../types'
 import { usePhotosphereApi } from './usePhotosphereApi'
 
 export const useSearchAutocomplete = () => {
+  const { t } = useAppI18n()
   const { fetchSearchSuggestions, searchLocations } = usePhotosphereApi()
 
   const suggestions = ref<SearchSuggestion[]>([])
@@ -29,8 +31,7 @@ export const useSearchAutocomplete = () => {
       locationResults.value = await searchLocations(q)
     } catch (error) {
       locationResults.value = []
-      locationError.value =
-        error instanceof Error ? error.message : 'Failed to search location via OpenStreetMap'
+      locationError.value = error instanceof Error ? error.message : t('errors.searchLocation')
     } finally {
       locationLoading.value = false
     }

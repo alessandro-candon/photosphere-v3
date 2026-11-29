@@ -5,7 +5,7 @@
       class="fixed inset-0 z-50 flex flex-col bg-scrim text-white backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      :aria-label="`Viewing ${item.fileName}`"
+      :aria-label="t('lightbox.viewingAria', { name: item.fileName })"
     >
       <!-- Top Bar -->
       <header
@@ -15,7 +15,7 @@
           <div class="flex items-center gap-2">
             <p class="truncate text-sm font-medium text-white">{{ item.fileName }}</p>
             <Badge v-if="item.markedForDeletion" variant="destructive" class="shrink-0 text-[10px]">
-              Marked for deletion
+              {{ t('lightbox.markedForDeletion') }}
             </Badge>
           </div>
           <p v-if="formattedDate" class="truncate text-xs text-white/70">{{ formattedDate }}</p>
@@ -27,7 +27,9 @@
             variant="ghost"
             size="icon"
             class="text-white hover:bg-white/15 hover:text-white"
-            :aria-label="item.markedForDeletion ? 'Restore from deletion' : 'Mark for deletion'"
+            :aria-label="
+              item.markedForDeletion ? t('lightbox.restoreAria') : t('lightbox.markDeleteAria')
+            "
             @click="emit('toggle-delete', item.hash, !item.markedForDeletion)"
           >
             <RotateCcw v-if="item.markedForDeletion" class="h-5 w-5" />
@@ -39,7 +41,7 @@
             variant="ghost"
             size="icon"
             class="text-white hover:bg-white/15 hover:text-white"
-            aria-label="Add to album"
+            :aria-label="t('lightbox.addToAlbumAria')"
             @click="emit('add-to-album', item.hash)"
           >
             <FolderPlus class="h-5 w-5" />
@@ -48,7 +50,7 @@
           <a
             :href="item.sourceUrl"
             :download="item.fileName"
-            aria-label="Download original file"
+            :aria-label="t('lightbox.downloadOriginalAria')"
             class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-white hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Download class="h-5 w-5" />
@@ -62,7 +64,7 @@
                 ? 'text-white hover:bg-white/15 hover:text-white bg-white/20'
                 : 'text-white hover:bg-white/15 hover:text-white'
             "
-            aria-label="Toggle media info"
+            :aria-label="t('lightbox.toggleInfoAria')"
             :aria-expanded="showInfo"
             @click="showInfo = !showInfo"
           >
@@ -73,7 +75,7 @@
             variant="ghost"
             size="icon"
             class="text-white hover:bg-white/15 hover:text-white"
-            aria-label="Close viewer"
+            :aria-label="t('lightbox.closeViewerAria')"
             @click="emit('close')"
           >
             <X class="h-5 w-5" />
@@ -89,7 +91,7 @@
             variant="ghost"
             size="icon"
             class="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/50 text-white hover:bg-black/75 hover:text-white"
-            aria-label="Previous media item"
+            :aria-label="t('lightbox.prevAria')"
             @click="emit('prev')"
           >
             <ChevronLeft class="h-6 w-6" />
@@ -124,7 +126,7 @@
               class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
             >
               <Download class="h-4 w-4" />
-              Download File
+              {{ t('lightbox.downloadFile') }}
             </a>
           </div>
 
@@ -133,7 +135,7 @@
             variant="ghost"
             size="icon"
             class="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/50 text-white hover:bg-black/75 hover:text-white"
-            aria-label="Next media item"
+            :aria-label="t('lightbox.nextAria')"
             @click="emit('next')"
           >
             <ChevronRight class="h-6 w-6" />
@@ -145,7 +147,7 @@
           v-if="showInfo"
           class="max-h-[45vh] md:max-h-none md:w-80 lg:w-96 shrink-0 overflow-y-auto border-t md:border-t-0 md:border-l border-border bg-surface text-foreground p-4 space-y-4"
         >
-          <h3 class="text-base font-semibold tracking-tight">Details</h3>
+          <h3 class="text-base font-semibold tracking-tight">{{ t('lightbox.detailsTitle') }}</h3>
 
           <div v-if="detailLoading" class="space-y-3">
             <Skeleton class="h-4 w-3/4" />
@@ -155,22 +157,22 @@
 
           <div v-else class="space-y-4 text-sm">
             <div>
-              <p class="text-xs text-muted-foreground">Filename</p>
+              <p class="text-xs text-muted-foreground">{{ t('lightbox.filenameLabel') }}</p>
               <p class="mt-0.5 break-all font-medium">{{ item.fileName }}</p>
             </div>
 
             <div v-if="formattedDate">
-              <p class="text-xs text-muted-foreground">Captured</p>
+              <p class="text-xs text-muted-foreground">{{ t('lightbox.capturedLabel') }}</p>
               <p class="mt-0.5">{{ formattedDate }}</p>
             </div>
 
             <div v-if="detail?.caption">
-              <p class="text-xs text-muted-foreground">Caption</p>
+              <p class="text-xs text-muted-foreground">{{ t('lightbox.captionLabel') }}</p>
               <p class="mt-0.5 leading-relaxed">{{ detail.caption }}</p>
             </div>
 
             <div v-if="detail && detail.labels.length > 0">
-              <p class="text-xs text-muted-foreground">Labels</p>
+              <p class="text-xs text-muted-foreground">{{ t('lightbox.labelsLabel') }}</p>
               <div class="mt-1.5 flex flex-wrap gap-1.5">
                 <Badge v-for="label in detail.labels" :key="label" variant="secondary">
                   {{ label }}
@@ -179,14 +181,14 @@
             </div>
 
             <div v-if="detail && detail.latitude !== null && detail.longitude !== null">
-              <p class="text-xs text-muted-foreground">Location</p>
+              <p class="text-xs text-muted-foreground">{{ t('lightbox.locationLabel') }}</p>
               <p class="mt-0.5 font-mono text-xs text-muted-foreground">
                 {{ detail.latitude.toFixed(5) }}, {{ detail.longitude.toFixed(5) }}
               </p>
             </div>
 
             <div>
-              <p class="text-xs text-muted-foreground">SHA-1 Hash</p>
+              <p class="text-xs text-muted-foreground">{{ t('lightbox.hashLabel') }}</p>
               <p class="mt-0.5 break-all font-mono text-xs text-muted-foreground">
                 {{ item.hash }}
               </p>
@@ -212,10 +214,13 @@ import {
   X,
 } from 'lucide-vue-next'
 import { formatMediaDateTime } from '#shared/date'
+import { useAppI18n } from '../../i18n'
 import Badge from '../ui/Badge.vue'
 import Button from '../ui/Button.vue'
 import Skeleton from '../ui/Skeleton.vue'
 import type { MediaDetail, MediaGridItem } from '../../types'
+
+const { t, locale } = useAppI18n()
 
 const props = defineProps<{
   open: boolean
@@ -238,7 +243,7 @@ const emit = defineEmits<{
 const showInfo = ref(false)
 
 const formattedDate = computed(() =>
-  formatMediaDateTime(props.item?.createdAtTimestamp, props.item?.createdAt)
+  formatMediaDateTime(props.item?.createdAtTimestamp, props.item?.createdAt, locale.value)
 )
 
 const onKeyDown = (event: KeyboardEvent) => {

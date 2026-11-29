@@ -1,64 +1,64 @@
 # Graph Report - photosphere-v3  (2026-11-29)
 
 ## Corpus Check
-- 230 files · ~2,331,014 words
+- 236 files · ~2,334,578 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 16 file(s) not represented in the graph (top: (none) 7, .example 2, .toml 2)
 
 ## Summary
-- 2507 nodes · 5724 edges · 163 communities (133 shown, 30 thin omitted)
-- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 774 edges (avg confidence: 0.94)
+- 2568 nodes · 5923 edges · 163 communities (136 shown, 27 thin omitted)
+- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 770 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `beee9178`
+- Built from commit: `f0aec760`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- make_gcs
-- file-database-cache.ts
-- photosphere/media/__init__.py
+- PhotosphereSettings
+- map-heatmap.test.ts
+- compute_sha1
 - map.vue
 - settings.vue
 - VideoProcessor
-- database-contracts.test.ts
-- Button.vue
-- test_remote_provider_auth_and_transient_errors
+- nuxt-imports-stub.ts
+- i18n/index.ts
+- remote.py
 - main.py
-- database.py
+- Button.vue
 - Target Files to Create/Modify
 - BootstrapProvisioner
 - test_bootstrap.py
 - filters.ts
-- test_gcs_client.py
-- moondream2.py
+- test_gcs_upload_errors_wrap_in_storage_sync_error
+- protocol.py
 - test_moondream2.py
 - SearchFilterBar.vue
-- usePhotosphereApi.ts
+- types.ts
 - KeyValueStore
-- PerceptualHashIndex
-- IngestPipeline
+- find_similar_annotated_record
+- MediaMetadata
 - Target Files to Create/Modify
 - albums/index.vue
 - command.py
 - models.py
 - CheckpointStore
 - auth.service.ts
-- EasyNMTTranslator
-- request-parsers.ts
+- MediaRecord
+- file-database-cache.ts
 - ingest
 - [albumName].vue
 - dependencies
-- GoogleRestClient
-- StorageSyncError
-- composables-and-shared.test.ts
-- useMapSettings.ts
+- rest_client.py
+- GCSStorageClient
+- MediaLightbox.vue
+- settings.ts
 - FakeBlob
 - albums.schema.json
 - Photosphere v3 SSR Webapp — Feature-by-Feature Recreation Roadmap
 - Portable GCP/Firebase Bootstrap (`scripts/init/`) & Unified `photosphere.config.json`
-- video.py
+- MediaDecodeError
 - properties
 - components.json
 - tqdm_logger_factory
@@ -66,9 +66,9 @@
 - Photosphere
 - package.json
 - .require_runtime_config
-- usePhotosphereApi
+- usePhotosphereApi.ts
 - properties
-- doctor
+- Detailed Implementation
 - properties
 - FileType
 - test_main.py
@@ -78,16 +78,16 @@
 - cli
 - deleted.schema.json
 - translator.py
-- Path
+- EasyNMTTranslator
 - media_database.schema.json
 - 11. `./ssr/app/types/leaflet-heat.d.ts` (Create)
 - scripts
 - Marble Bust of Victor Hugo (S.00464)
 - properties
-- PhotosphereConfig
+- albums-cache.ts
 - Azov (151)
-- CLI Refactor Follow-ups (Post-Review Hardening)
-- CheckpointEntry
+- Target Files to Create/Modify
+- test_checkpoint.py
 - photosphere_config.schema.json
 - auth
 - Hawker Hurricane R4118
@@ -95,8 +95,8 @@
 - CLI-Only `--routing-mode`, Non-Destructive `--dry-run`, and Periodic GCS Commits
 - Avaceratops
 - Charioteer of Delphi (Aurige de Delphes)
-- Target Files to Create/Modify
-- Technical Plan (Architecture)
+- pages/index.vue
+- 4. CLI Package Design (`cli/`)
 - devDependencies
 - .prettierrc.json
 - Agate de l'Esterel
@@ -110,7 +110,7 @@
 - Afrovenator abakensis
 - latitude
 - longitude
-- Technical Plan (Architecture)
+- Target Files to Create/Modify
 - Russet Potato Cultivar
 - M. Nonius Balbus Equestrian Statue
 - Nipponosaurus
@@ -122,17 +122,17 @@
 - created_at_timestamp
 - file_type
 - thumbnail_bucket_uri
-- albums-cache.ts
-- MediaRecord
+- deleted-cache.ts
+- AnnotatePipeline
 - Photosphere V3 App Icon / Logo (gif.gif)
 - SkippedManager
 - properties
-- Common Workflows
+- file-filters.ts
 - Photosphere v3 Monorepo Scaffolding & Dual-Bucket JSON Architecture
 - Photosphere V3
 - photosphere_v3_icon.svg
 - leaflet-heat.d.ts
-- location-proxy.service.ts
+- image.py
 - Commands Reference
 - Non-Functional Requirements
 - Local Ingest Latency Reduction (macOS Metal & Cross-Platform PyTorch)
@@ -140,29 +140,29 @@
 - pnpm-workspace.yaml allowBuilds
 - Alternatives Considered
 - Alternatives Considered
-- .created_at_timestamp
+- cache/index.ts
 - CheckpointModeMismatchError
 - Target Files to Create/Modify
-- .geohash
+- video.py
 - Quick Start
 - Using the Web App
 - MediaTile.vue
 - contracts
 - Critical User Journeys (CUJs)
-- ingest.py
-- image.py
+- pathlib
+- .process_for_ingest
 - infra
 - Configuration, Cache & Environment Variables
 - Photosphere v3 SSR Webapp
 - 2026-11-15_DRIFT_REPORT.md
 - Docker Compose Services (fake-gcs-server, init, cli, ssr)
-- h3.d.ts
+- CheckpointEntry
 - MapSettingsCard.vue
-- test_end_to_end_ingest_no_ai_then_annotate_then_verify_db
-- initializeMap
+- Phased Vertical Slice Roadmap
+- cli
 - Critical User Journeys (CUJs)
 - Goal Description
-- Alternatives Considered
+- Non-Functional Requirements
 
 ## God Nodes (most connected - your core abstractions)
 1. `PhotosphereSettings` - 61 edges
@@ -171,10 +171,10 @@
 4. `IngestPipeline` - 46 edges
 5. `h3` - 42 edges
 6. `BootstrapProvisioner` - 41 edges
-7. `cli()` - 37 edges
-8. `StorageSyncError` - 36 edges
-9. `GCSStorageClient` - 36 edges
-10. `ingest()` - 35 edges
+7. `useAppI18n()` - 39 edges
+8. `cli()` - 37 edges
+9. `StorageSyncError` - 36 edges
+10. `GCSStorageClient` - 36 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Alternative C: Continuing to Maintain `vikhyatk/moondream2` for Local AI Labeling` --references--> `AIProvider`  [INFERRED]
@@ -191,23 +191,23 @@
 ## Import Cycles
 - None detected.
 
-## Communities (163 total, 30 thin omitted)
+## Communities (163 total, 27 thin omitted)
 
-### Community 0 - "make_gcs"
-Cohesion: 0.16
-Nodes (15): create_sample_jpeg(), FakeAIProvider, make_gcs(), test_annotate_pipeline_backfills_only_unannotated_records(), test_chronological_routing_prefixes_dated_media_with_result(), test_dry_run_is_read_only_and_previews_keys_and_collisions(), test_dry_run_preview_ai_populates_planned_upload_labels_and_caption(), test_ingest_caches_provider_uses_source_path_and_handles_retry_fallback() (+7 more)
+### Community 0 - "PhotosphereSettings"
+Cohesion: 0.09
+Nodes (21): PhotosphereSettings, IngestPipeline, create_sample_jpeg(), FakeAIProvider, make_gcs(), test_end_to_end_ingest_no_ai_then_annotate_then_verify_db(), test_annotate_pipeline_backfills_only_unannotated_records(), test_chronological_routing_prefixes_dated_media_with_result() (+13 more)
 
-### Community 1 - "file-database-cache.ts"
-Cohesion: 0.05
-Nodes (53): 20. `./ssr/test/server/map-heatmap.test.ts` (Create), 2. [`./ssr/server/types/cache/index.ts`](../../ssr/server/types/cache/index.ts) (Modify), 5. [`./ssr/server/utils/file-filters.ts`](../../ssr/server/utils/file-filters.ts) (Modify), ServeMediaInput, GeohashClusterBucket, LanguageDictionaries, MediaDatabaseSnapshot, buildDerivedMediaIndexes() (+45 more)
+### Community 1 - "map-heatmap.test.ts"
+Cohesion: 0.12
+Nodes (25): 20. `./ssr/test/server/map-heatmap.test.ts` (Create), 4. [`./ssr/server/utils/file-database-cache.ts`](../../ssr/server/utils/file-database-cache.ts) (Modify), 7. `./ssr/server/api/map/heatmap.get.ts` (Create), buildDerivedMediaIndexes(), sortMediaHashesDescending(), MediaFilterParams, encodeGeohash(), isValidCoordinatePair() (+17 more)
 
-### Community 2 - "photosphere/media/__init__.py"
-Cohesion: 0.15
-Nodes (9): cli, Host-Native Install & Diagnostics, Invariants, Package Boundary & Ownership, Verification, dms_to_decimal(), encode_geohash(), _narrow_interval() (+1 more)
+### Community 2 - "compute_sha1"
+Cohesion: 0.20
+Nodes (6): Package Boundary & Ownership, compute_sha1(), dms_to_decimal(), encode_geohash(), _narrow_interval(), test_gps_dms_to_decimal_and_geohash()
 
 ### Community 3 - "map.vue"
 Cohesion: 0.06
-Nodes (32): {
+Nodes (40): leaflet.heat, computeDynamicHeatOptions(), {
   activeItem,
   activeDetail,
   detailLoading,
@@ -218,135 +218,139 @@ Nodes (32): {
   prevItem,
   nextItem,
   setMarkedForDeletion,
-}, authStore, { canEditAlbums, isAuthenticated }, clearInspectOverlays(), closeInspector(), { fetchHeatmapClusters, listFiles, updateDeleted }, fetchHeatmapForCurrentViewport(), fetchInspectPage() (+24 more)
+}, applyBasemap(), applyHeatLayerOptions(), authStore, buildEsriBasemapLayer(), { canEditAlbums, isAuthenticated } (+32 more)
 
 ### Community 4 - "settings.vue"
-Cohesion: 0.08
-Nodes (21): class-variance-authority, vue, emit, hasMobileVisibleContent, props, slots, badgeVariants, classes (+13 more)
+Cohesion: 0.12
+Nodes (14): emit, { t, locale }, authStore, errorMsg, errorRequestId, { isAdmin, canEditAlbums, userEmail }, lastResult, { locale, theme } (+6 more)
 
 ### Community 5 - "VideoProcessor"
-Cohesion: 0.17
-Nodes (8): VideoProcessor, test_video_processor_handles_narrowed_metadata_and_frame_errors(), test_video_processor_propagates_unexpected_exceptions(), test_video_processor_raises_media_decode_error_on_corrupt_container(), test_video_processor_scales_first_frame_identically_to_images(), test_video_processor_supports_avi_and_mpg(), 10. `cli/tests/media/test_video.py` (Modify), 4. CLI Package Design (`cli/`)
+Cohesion: 0.21
+Nodes (6): VideoProcessor, test_video_processor_handles_narrowed_metadata_and_frame_errors(), test_video_processor_propagates_unexpected_exceptions(), test_video_processor_raises_media_decode_error_on_corrupt_container(), test_video_processor_scales_first_frame_identically_to_images(), test_video_processor_supports_avi_and_mpg()
 
-### Community 6 - "database-contracts.test.ts"
+### Community 6 - "nuxt-imports-stub.ts"
 Cohesion: 0.11
-Nodes (21): vitest, attachRequestLogger(), createRequestLogger(), invalidateAlbumsCache(), invalidateDeletedCache(), invalidateFileDatabaseCache(), currentConfig, mockNuxtApp (+13 more)
+Nodes (22): vitest, attachRequestLogger(), createRequestLogger(), invalidateAlbumsCache(), invalidateFileDatabaseCache(), currentConfig, mockNuxtApp, mockRoute (+14 more)
 
-### Community 7 - "Button.vue"
-Cohesion: 0.05
-Nodes (42): clsx, lucide-vue-next, reka-ui, tailwind-merge, emit, emit, emit, emit (+34 more)
+### Community 7 - "i18n/index.ts"
+Cohesion: 0.04
+Nodes (58): lucide-vue-next, reka-ui, vue, emit, { t }, iconComponent, iconMap, props (+50 more)
 
-### Community 8 - "test_remote_provider_auth_and_transient_errors"
-Cohesion: 0.17
+### Community 8 - "remote.py"
+Cohesion: 0.11
 Nodes (6): _FakeResponse, test_remote_provider_adds_moondream_auth_for_official_host(), fake_urlopen(), test_remote_provider_auth_and_transient_errors(), test_remote_provider_sends_x_api_key_and_normalizes(), fake_urlopen()
 
 ### Community 9 - "main.py"
-Cohesion: 0.08
-Nodes (18): PhotosphereSettings, MediaDatabase, commit_media_and_english_dbs(), load_remote_kv_store(), load_remote_media_db(), sync_target_language_dictionaries(), _deduplicate_preserving_order(), _parse_gs_uri() (+10 more)
+Cohesion: 0.05
+Nodes (22): profile_display_name(), AlbumRecord, DeletedDatabase, KeyValueDictionary, MediaDatabase, SkippedEntry, SkippedManifest, validate_against_contract() (+14 more)
 
-### Community 10 - "database.py"
-Cohesion: 0.10
-Nodes (12): AlbumRecord, DeletedDatabase, KeyValueDictionary, SkippedEntry, SkippedManifest, validate_against_contract(), _load(), test_fixtures_pass_json_schemas_and_pydantic_models() (+4 more)
+### Community 10 - "Button.vue"
+Cohesion: 0.08
+Nodes (26): class-variance-authority, clsx, tailwind-merge, emit, { t }, emit, localError, newAlbumName (+18 more)
 
 ### Community 11 - "Target Files to Create/Modify"
-Cohesion: 0.17
-Nodes (12): 11. `cli/README.md` (Modify), 12. `cli/tests/conftest.py`, `cli/tests/test_models_contracts.py`, and `cli/tests/test_ingest_pipeline.py` (Modify), 1. `contracts/photosphere_config.schema.json` (Modify), 2. `contracts/fixtures/valid_photosphere_config.json` and `photosphere.config.json` (Modify), 3. `scripts/init/models.py`, `scripts/init/cli.py`, and `scripts/init/provisioner.py` (Modify), 6. `cli/src/photosphere/main.py` (Modify), 7. `cli/src/photosphere/models/database.py` and `cli/src/photosphere/dedup/skipped.py` (Modify), 8. `cli/src/photosphere/storage/checkpoint.py` (Modify) (+4 more)
+Cohesion: 0.14
+Nodes (14): 11. `cli/README.md` (Modify), 12. `cli/tests/conftest.py`, `cli/tests/test_models_contracts.py`, and `cli/tests/test_ingest_pipeline.py` (Modify), 1. `contracts/photosphere_config.schema.json` (Modify), 2. `contracts/fixtures/valid_photosphere_config.json` and `photosphere.config.json` (Modify), 3. `scripts/init/models.py`, `scripts/init/cli.py`, and `scripts/init/provisioner.py` (Modify), 4. `ssr/server/utils/photosphere-config.ts` (Modify), 5. `cli/src/photosphere/config.py` (Modify), 6. `cli/src/photosphere/main.py` (Modify) (+6 more)
 
 ### Community 13 - "test_bootstrap.py"
 Cohesion: 0.11
 Nodes (17): _FakeSession, _sample_config(), _setup_infra(), test_download_config_backup_returns_none_on_plaintext_allowed_error(), test_fast_path_prints_existing_config_without_network(), test_google_rest_client_overrides_adc_quota_project_and_retries_propagation(), test_init_backup_upload_and_remote_recovery_flow(), run() (+9 more)
 
 ### Community 14 - "filters.ts"
-Cohesion: 0.30
-Nodes (11): 18. `./ssr/app/pages/map.vue` (Create), useGalleryFilters(), firstString(), hasActiveFilterKeys(), optionalNonNegativeInt(), optionalNumber(), parseFiltersFromQuery(), parseSearchField() (+3 more)
+Cohesion: 0.22
+Nodes (12): useSearchAutocomplete(), firstString(), hasActiveFilterKeys(), optionalNonNegativeInt(), optionalNumber(), parseFiltersFromQuery(), parseSearchField(), queryHasFilterParams() (+4 more)
 
-### Community 15 - "test_gcs_client.py"
-Cohesion: 0.13
-Nodes (4): test_gcs_delete_blob_handles_existing_missing_and_api_error(), test_gcs_storage_client_enforces_bucket_classes_and_aborts_on_missing_db(), test_gcs_upload_errors_wrap_in_storage_sync_error(), test_resolve_credentials_source_precedence()
+### Community 15 - "test_gcs_upload_errors_wrap_in_storage_sync_error"
+Cohesion: 0.14
+Nodes (3): test_gcs_delete_blob_handles_existing_missing_and_api_error(), test_gcs_upload_errors_wrap_in_storage_sync_error(), test_resolve_credentials_source_precedence()
 
-### Community 16 - "moondream2.py"
-Cohesion: 0.04
-Nodes (31): moondream2_snapshot_dir(), moondream2_tokenizer_snapshot_dir(), Moondream2Provider, normalize_caption(), normalize_tags(), parse_tags_response(), AIInferenceError, analyze_with_retry() (+23 more)
+### Community 16 - "protocol.py"
+Cohesion: 0.05
+Nodes (38): Moondream2Provider, normalize_caption(), normalize_tags(), parse_tags_response(), AIInferenceError, AINotConfiguredError, AIProvider, analyze_with_retry() (+30 more)
 
 ### Community 17 - "test_moondream2.py"
-Cohesion: 0.11
-Nodes (7): _install_fake_torch_and_transformers(), test_moondream2_analyze_image_skips_disk_decode_and_logs_stage_timings(), test_moondream2_offline_uses_local_tokenizer_snapshot(), test_moondream2_provider_cpu_matches_bfloat16_vision_crops(), test_moondream2_provider_pins_revisions_and_normalizes(), test_moondream2_provider_raises_inference_error_on_runtime_failure(), create_sample_rgba_png()
+Cohesion: 0.10
+Nodes (8): moondream2_snapshot_dir(), moondream2_tokenizer_snapshot_dir(), _install_fake_torch_and_transformers(), test_moondream2_analyze_image_skips_disk_decode_and_logs_stage_timings(), test_moondream2_offline_uses_local_tokenizer_snapshot(), test_moondream2_provider_cpu_matches_bfloat16_vision_crops(), test_moondream2_provider_pins_revisions_and_normalizes(), test_moondream2_provider_raises_inference_error_on_runtime_failure()
 
 ### Community 18 - "SearchFilterBar.vue"
 Cohesion: 0.07
 Nodes (30): activeFilterCount, activeScopeLabel, applyDraftFilters(), clearAllFilters(), clearDebounceTimer(), clearQuery(), draftDateFrom, draftDateTo (+22 more)
 
-### Community 19 - "usePhotosphereApi.ts"
-Cohesion: 0.09
-Nodes (31): Phase 0 — Platform Foundations, Middleware Fixes & Auth Session, Phase 1 — Media Proxy, Derived Indexes & Read-Only Gallery + Lightbox (`/`), Phase 2 — Unified Search, Suggestions & OSM Location Search, Phase 3 — "On This Day" Memories (`/memories`), Phase 5 — Settings & Admin Operations (`/settings`), Target Files to Create, Modify, or Delete, Verification & Test Files, 10. [`./ssr/app/types/media.ts`](../../ssr/app/types/media.ts) (Modify) (+23 more)
+### Community 19 - "types.ts"
+Cohesion: 0.15
+Nodes (27): Phase 1 — Media Proxy, Derived Indexes & Read-Only Gallery + Lightbox (`/`), 10. [`./ssr/app/types/media.ts`](../../ssr/app/types/media.ts) (Modify), 17. `./ssr/app/components/organisms/MapInspectDrawer.vue` (Create), BasemapStyle, DATE_ONLY_REGEX, HeatmapDataMode, HeatmapPointTuple, LANG_REGEX (+19 more)
 
 ### Community 20 - "KeyValueStore"
 Cohesion: 0.13
 Nodes (7): KeyValueStore, test_key_value_store_index_consistency_across_all_mutations(), test_key_value_store_o1_index_from_mapping_and_load_file(), 3. `cli/src/photosphere/ai/translator.py` (Modify), 3. `KeyValueStore` Mutation Encapsulation (`cli/src/photosphere/ai/translator.py`), 9. `cli/tests/ai/test_translator.py` (Modify), [MODIFY] [translator.py](file:///home/ubuntu/dev/photosphere-v3/cli/src/photosphere/ai/translator.py)
 
-### Community 21 - "PerceptualHashIndex"
-Cohesion: 0.12
-Nodes (14): _decode_hash_bits(), find_similar_annotated_record(), hamming_distance_percentage(), PerceptualHashIndex, _similarity_from_decoded(), test_find_similar_annotated_record_predecoded_and_malformed_candidates(), test_hamming_and_find_similar_share_similarity_behavior(), test_hamming_distance_percentage_hex_binary_and_edge_cases() (+6 more)
+### Community 21 - "find_similar_annotated_record"
+Cohesion: 0.15
+Nodes (12): _decode_hash_bits(), find_similar_annotated_record(), hamming_distance_percentage(), _similarity_from_decoded(), test_find_similar_annotated_record_predecoded_and_malformed_candidates(), test_hamming_and_find_similar_share_similarity_behavior(), test_hamming_distance_percentage_hex_binary_and_edge_cases(), test_perceptual_hash_index_incremental_add() (+4 more)
 
-### Community 22 - "IngestPipeline"
+### Community 22 - "MediaMetadata"
 Cohesion: 0.12
-Nodes (11): MediaMetadata, _build_record_from_checkpoint(), _build_remote_object_key(), IngestPipeline, IngestSummary, PlannedUpload, 10. `cli/src/photosphere/pipeline/ingest.py` (Modify), 1. CLI-Only `--routing-mode` & Config Schema Removal (+3 more)
+Nodes (10): MediaMetadata, _build_record_from_checkpoint(), _build_remote_object_key(), IngestSummary, PlannedUpload, 10. `cli/src/photosphere/pipeline/ingest.py` (Modify), 1. CLI-Only `--routing-mode` & Config Schema Removal, 3. Read-Only `--dry-run` Output Contract (+2 more)
 
 ### Community 23 - "Target Files to Create/Modify"
-Cohesion: 0.06
-Nodes (44): 4. `ssr/server/utils/photosphere-config.ts` (Modify), 11. `./scripts/init/test_bootstrap.py` (Create), 12. `./cli/src/photosphere/config.py` (Modify), 14. `./cli/src/photosphere/pipeline/ingest.py` (Modify), 16. `./cli/tests/test_models_contracts.py` (Modify), 18. `./ssr/server/utils/photosphere-config.ts` (Create), 19. `./ssr/server/plugins/00.photosphere-config.ts` (Create), 1. `./contracts/photosphere_config.schema.json` (Create) (+36 more)
+Cohesion: 0.05
+Nodes (47): 11. `./scripts/init/test_bootstrap.py` (Create), 12. `./cli/src/photosphere/config.py` (Modify), 13. `./cli/src/photosphere/storage/gcs_client.py` (Modify), 14. `./cli/src/photosphere/pipeline/ingest.py` (Modify), 16. `./cli/tests/test_models_contracts.py` (Modify), 18. `./ssr/server/utils/photosphere-config.ts` (Create), 19. `./ssr/server/plugins/00.photosphere-config.ts` (Create), 1. `./contracts/photosphere_config.schema.json` (Create) (+39 more)
 
 ### Community 24 - "albums/index.vue"
 Cohesion: 0.08
-Nodes (22): albums, authStore, confirmDelete(), deleteOpen, deleteSubmitting, deleteTargetName, editorError, editorMode (+14 more)
+Nodes (23): albums, authStore, confirmDelete(), deleteOpen, deleteSubmitting, deleteTargetName, editorError, editorMode (+15 more)
 
 ### Community 25 - "command.py"
 Cohesion: 0.10
-Nodes (13): _build_options(), init_command(), _parse_emails(), _prompt_if_missing(), _resolve_storage_classes(), _resolve_templates_dir(), BootstrapConfigError, load_and_validate_config() (+5 more)
+Nodes (15): normalize_profile_name(), _build_options(), init_command(), _parse_emails(), _prompt_if_missing(), _resolve_storage_classes(), _resolve_templates_dir(), BootstrapConfigError (+7 more)
 
 ### Community 26 - "models.py"
 Cohesion: 0.13
 Nodes (8): AuthConfig, build_config_metadata(), ConfigMetadata, FirebaseConfig, GcpConfig, PipelineConfig, StorageConfig, 7. `./scripts/init/models.py` (Create)
 
+### Community 27 - "CheckpointStore"
+Cohesion: 0.20
+Nodes (3): CheckpointStore, [MODIFY] [checkpoint.py](file:///home/ubuntu/dev/photosphere-v3/cli/src/photosphere/storage/checkpoint.py), Phase 3: Storage, Checkpoint Resilience & CLI Cleanup (`src/photosphere/storage/`, `main.py`)
+
 ### Community 28 - "auth.service.ts"
-Cohesion: 0.21
-Nodes (15): firebase-admin, authenticateApiRequest(), createMediaSessionCookieValue(), diskSecretCache, extractBearerToken(), extractCookieValue(), FALLBACK_SESSION_SECRET, MEDIA_COOKIE_NAME (+7 more)
-
-### Community 29 - "EasyNMTTranslator"
-Cohesion: 0.08
-Nodes (19): AINotConfiguredError, load_optional_ai_provider(), resolve_device(), resolve_dtype(), RemoteMoondreamProvider, EasyNMTTranslator, test_load_optional_ai_provider_cpu_logs_10min_warning(), test_load_optional_ai_provider_remote_and_missing_extras() (+11 more)
-
-### Community 30 - "request-parsers.ts"
 Cohesion: 0.14
-Nodes (26): 4. [`./ssr/server/utils/file-database-cache.ts`](../../ssr/server/utils/file-database-cache.ts) (Modify), Snapshot Index Extensions (`ssr/server/utils/file-database-cache.ts` & `ssr/server/utils/geohash.ts`), h3, SearchSuggestionItem, assertAdminUser(), getEventLogger(), logger, getLanguageDictionaries() (+18 more)
+Nodes (21): Phase 0 — Platform Foundations, Middleware Fixes & Auth Session, firebase-admin, pino, authenticateApiRequest(), assertAdminUser(), createMediaSessionCookieValue(), diskSecretCache, extractBearerToken() (+13 more)
+
+### Community 29 - "MediaRecord"
+Cohesion: 0.11
+Nodes (10): PerceptualHashIndex, MediaRecord, 10. Unit & Pipeline Test Suite (Modify), 1. `cli/src/photosphere/config.py` (Modify), 3. `cli/src/photosphere/ai/moondream2.py` (Modify), 4. `cli/src/photosphere/ai/remote.py` (Modify), 6. `cli/src/photosphere/media/image.py` (Modify), 7. `cli/src/photosphere/dedup/hashing.py` & `cli/src/photosphere/dedup/__init__.py` (Modify) (+2 more)
+
+### Community 30 - "file-database-cache.ts"
+Cohesion: 0.13
+Nodes (27): h3, SearchSuggestionItem, invalidateDeletedCache(), dbSingleFlight, dictSingleFlight, getLanguageDictionaries(), getMediaDatabase(), languageDictCache (+19 more)
 
 ### Community 31 - "ingest"
-Cohesion: 0.13
-Nodes (20): _ai_runtime_options(), annotate(), _build_ai_overrides(), _build_gcs_client(), ingest(), _inspect_cached_models(), prefetch_models(), reconcile_deletions() (+12 more)
+Cohesion: 0.11
+Nodes (23): _ai_runtime_options(), annotate(), _build_ai_overrides(), _build_gcs_client(), ingest(), _inspect_cached_models(), prefetch_models(), reconcile_deletions() (+15 more)
 
 ### Community 32 - "[albumName].vue"
-Cohesion: 0.05
-Nodes (31): iconComponent, iconMap, props, emit, useAlbumPicker(), actionError, albumName, authStore (+23 more)
+Cohesion: 0.07
+Nodes (20): emit, { t }, actionError, albumName, authStore, bannerError, { canEditAlbums }, deleteOpen (+12 more)
 
 ### Community 33 - "dependencies"
-Cohesion: 0.11
-Nodes (18): dependencies, class-variance-authority, clsx, firebase, firebase-admin, h3, leaflet, leaflet.heat (+10 more)
+Cohesion: 0.10
+Nodes (20): dependencies, class-variance-authority, clsx, firebase, firebase-admin, h3, leaflet, leaflet.heat (+12 more)
 
-### Community 34 - "GoogleRestClient"
-Cohesion: 0.14
+### Community 34 - "rest_client.py"
+Cohesion: 0.11
 Nodes (3): GoogleRestClient, _parse_error_details(), RestApiError
 
-### Community 35 - "StorageSyncError"
+### Community 35 - "GCSStorageClient"
+Cohesion: 0.11
+Nodes (14): BucketClassError, GCSStorageClient, StorageConflictError, StorageSyncError, 1. `cli/src/photosphere/storage/gcs_client.py` (Modify), 1. GCS Precondition Conflict Handling (`cli/src/photosphere/storage/gcs_client.py`), 7. `cli/tests/storage/test_gcs_client.py` (Modify), Alternative A: Raise `StorageSyncError` Directly Without a Subclass (+6 more)
+
+### Community 36 - "MediaLightbox.vue"
+Cohesion: 0.14
+Nodes (20): emit, formattedDate, onKeyDown(), props, showInfo, { t, locale }, emit, groupedByDate (+12 more)
+
+### Community 37 - "settings.ts"
 Cohesion: 0.13
-Nodes (14): BucketClassError, StorageConflictError, StorageSyncError, 1. `cli/src/photosphere/storage/gcs_client.py` (Modify), 1. GCS Precondition Conflict Handling (`cli/src/photosphere/storage/gcs_client.py`), 6. `cli/tests/<pkg>/__init__.py` (Create — 7 files), 7. `cli/tests/storage/test_gcs_client.py` (Modify), Alternative A: Raise `StorageSyncError` Directly Without a Subclass (+6 more)
-
-### Community 36 - "composables-and-shared.test.ts"
-Cohesion: 0.08
-Nodes (20): emit, emit, formattedDate, onKeyDown(), props, showInfo, emit, groupedByDate (+12 more)
-
-### Community 37 - "useMapSettings.ts"
-Cohesion: 0.16
-Nodes (19): 16. [`./ssr/app/pages/settings.vue`](../../ssr/app/pages/settings.vue) (Modify), 21. `./ssr/test/app/use-map-settings.test.ts` (Create), clamp(), computeDynamicHeatOptions(), computeInspectRadiusKm(), DEFAULT_WORLD_HEATMAP_SETTINGS, HEATMAP_SETTINGS_UPDATED_EVENT, parseClampedNumber() (+11 more)
+Nodes (28): 21. `./ssr/test/app/use-map-settings.test.ts` (Create), clamp(), computeInspectRadiusKm(), DEFAULT_WORLD_HEATMAP_SETTINGS, parseClampedNumber(), ThemeMode, VALID_BASEMAPS, VALID_DATA_MODES (+20 more)
 
 ### Community 38 - "FakeBlob"
 Cohesion: 0.14
@@ -361,12 +365,12 @@ Cohesion: 0.09
 Nodes (22): Additional Resources, Alternative A: Client-Side `fetch()` + `URL.createObjectURL()` for Authenticated Media, Alternative B: Switching `media_bucket` from `ARCHIVE` to `STANDARD` GCS Storage Class, Alternative C: Client-Measured Justified-Row Masonry Grid, Alternative D: Porting v2's `hashList` / `excludeHashList` Query Params and Precision-5 Geohash Filter, Alternative E: Single Monolithic Design Document, Alternatives Considered, Critical User Journeys (CUJs) (+14 more)
 
 ### Community 41 - "Portable GCP/Firebase Bootstrap (`scripts/init/`) & Unified `photosphere.config.json`"
-Cohesion: 0.14
-Nodes (13): 1. Architecture & Provisioning Data Flow, 2. Unified Configuration Schema & Precedence, 3. REST API Provisioning Sequence & Interactive Console Fallback, Detailed Implementation Plan, Goals, Non-Functional Requirements, Non-Goals, Open Questions (+5 more)
+Cohesion: 0.17
+Nodes (11): 1. Architecture & Provisioning Data Flow, 2. Unified Configuration Schema & Precedence, 3. REST API Provisioning Sequence & Interactive Console Fallback, Goals, Non-Functional Requirements, Non-Goals, Open Questions, Overview (+3 more)
 
-### Community 42 - "video.py"
-Cohesion: 0.11
-Nodes (17): MediaDecodeError, _apply_frame_rotation(), _build_collage(), _compute_video_hash(), _extract_first_frame_jpeg(), _extract_video_metadata(), _first_frame_from_container(), _metadata_from_container() (+9 more)
+### Community 42 - "MediaDecodeError"
+Cohesion: 0.14
+Nodes (13): MediaDecodeError, _apply_frame_rotation(), _build_collage(), _compute_video_hash(), _extract_first_frame_jpeg(), _extract_video_metadata(), _first_frame_from_container(), _sample_video_frames() (+5 more)
 
 ### Community 43 - "properties"
 Cohesion: 0.10
@@ -381,40 +385,40 @@ Cohesion: 0.15
 Nodes (6): _configure_logging(), tqdm_logger_factory(), _factory(), TqdmPrintLogger, test_tqdm_print_logger_writes_via_tqdm(), test_translator_progress_tracks_only_missing_entries()
 
 ### Community 46 - "media-cache.service.ts"
-Cohesion: 0.17
-Nodes (17): applyCommonMediaHeaders(), CacheDirState, cacheStateByDir, evictIfNeeded(), EXTENSION_MIME_MAP, getCacheState(), hydrationSingleFlight, inferMediaContentType() (+9 more)
+Cohesion: 0.09
+Nodes (30): CacheRecord, locationCache, LocationSearchOptions, LocationSearchResultDto, resetLocationProxyForTests(), runWithRateLimit(), searchNominatimLocations(), withRateLimitMutex (+22 more)
 
 ### Community 47 - "Photosphere"
-Cohesion: 0.22
-Nodes (7): Photosphere, Prerequisites, Run the CLI via Docker, Run the Web App via Docker, Table of Contents, Troubleshooting, Using Docker (Last-Resort Alternative)
+Cohesion: 0.18
+Nodes (11): Common Workflows, Fast Upload Now, AI Tag Later, Fully Offline AI & Translation, Photosphere, Prerequisites, Run the CLI via Docker, Run the Web App via Docker, Table of Contents (+3 more)
 
 ### Community 48 - "package.json"
-Cohesion: 0.13
-Nodes (14): nuxt, @nuxt/kit, @pinia/nuxt, pino-pretty, prettier, tailwindcss, @types/leaflet, typescript (+6 more)
+Cohesion: 0.12
+Nodes (16): nuxt, @nuxt/kit, @pinia/nuxt, pinia-plugin-persistedstate, pino-pretty, prettier, tailwindcss, @types/leaflet (+8 more)
 
 ### Community 49 - ".require_runtime_config"
-Cohesion: 0.08
-Nodes (11): default_models_dir(), _extract_settings_from_json(), normalize_profile_name(), profile_root_dir(), test_default_cache_dir_uses_home_photosphere_cache(), test_profile_isolation_shared_models_and_emulator_safety(), test_require_runtime_config_missing_and_invalid(), test_require_runtime_config_reads_explicit_and_home_fallback() (+3 more)
+Cohesion: 0.10
+Nodes (12): ConfigFileError, default_models_dir(), _extract_settings_from_json(), _PhotosphereJsonSource, profile_root_dir(), resolve_photosphere_config_path(), doctor(), test_default_cache_dir_uses_home_photosphere_cache() (+4 more)
 
-### Community 50 - "usePhotosphereApi"
+### Community 50 - "usePhotosphereApi.ts"
 Cohesion: 0.07
-Nodes (40): Phase 0: Platform Foundations & Operational Fixes, Phase 1: Media Proxy & Read-Only Gallery + Lightbox (`/`), Phase 2: Unified Search, Suggestions & OSM Location Search, Phase 3: "On This Day" Memories (`/memories`), Phase 4: Writable Albums (`/albums`, `/albums/[albumName]`), Phase 4 — Writable Albums (`/albums`, `/albums/[albumName]`), Phase 5: Settings & Admin Operations (`/settings`), Phased Vertical Slice Roadmap (+32 more)
+Nodes (31): Phase 2 — Unified Search, Suggestions & OSM Location Search, Phase 3 — "On This Day" Memories (`/memories`), Phase 4 — Writable Albums (`/albums`, `/albums/[albumName]`), Phase 5 — Settings & Admin Operations (`/settings`), Shared Contracts & State Boundaries, Target Files to Create, Modify, or Delete, Verification & Test Files, firebase (+23 more)
 
 ### Community 51 - "properties"
 Cohesion: 0.15
 Nodes (13): minLength, type, enum, type, minLength, type, enum, type (+5 more)
 
-### Community 52 - "doctor"
-Cohesion: 0.10
-Nodes (16): ConfigFileError, _PhotosphereJsonSource, resolve_photosphere_config_path(), doctor(), _build_storage_client(), resolve_credentials_source(), Alternatives Considered, Architecture Overview (+8 more)
+### Community 52 - "Detailed Implementation"
+Cohesion: 0.16
+Nodes (11): _build_storage_client(), resolve_credentials_source(), Alternatives Considered, Architecture Overview, Detailed Implementation, Goals, Host-Native CLI Packaging and Cross-Platform Distribution, Non-Goals (+3 more)
 
 ### Community 53 - "properties"
 Cohesion: 0.14
 Nodes (14): additionalProperties, type, minLength, type, properties, metadata, profile, storage (+6 more)
 
 ### Community 54 - "FileType"
-Cohesion: 0.16
-Nodes (6): classify_media_type(), compute_sha1(), FileType, test_skipped_manager_moves_collision_safely_and_logs_manifest(), test_compute_sha1_and_classify_media_type(), test_media_metadata_properties_and_decode_error()
+Cohesion: 0.20
+Nodes (4): classify_media_type(), FileType, test_compute_sha1_and_classify_media_type(), test_media_metadata_properties_and_decode_error()
 
 ### Community 55 - "test_main.py"
 Cohesion: 0.27
@@ -441,12 +445,12 @@ Cohesion: 0.22
 Nodes (8): description, $id, items, pattern, type, $schema, title, type
 
 ### Community 61 - "translator.py"
-Cohesion: 0.10
-Nodes (11): _normalize_whitespace(), _should_drop_parenthetical(), _strip_meta_parenthetical_notes(), _replace(), _strip_trailing_meta_note(), translate_text(), tqdm_progress(), truncate_label() (+3 more)
+Cohesion: 0.17
+Nodes (8): _normalize_whitespace(), _should_drop_parenthetical(), _strip_meta_parenthetical_notes(), _replace(), _strip_trailing_meta_note(), translate_text(), test_translate_text_cleans_meta_notes(), test_translator_offline_flag_and_error_wrapping()
 
-### Community 62 - "Path"
-Cohesion: 0.25
-Nodes (3): cli_settings(), create_sample_mp4(), fake_translator()
+### Community 62 - "EasyNMTTranslator"
+Cohesion: 0.11
+Nodes (8): EasyNMTTranslator, cli_settings(), create_sample_mp4(), fake_translator(), AI Image Tagging, Captioning & Backfill (Moondream2), Alternatives Weighed, Overview, 9. `./cli/tests/` (Create)
 
 ### Community 63 - "media_database.schema.json"
 Cohesion: 0.20
@@ -468,17 +472,21 @@ Nodes (8): Auguste Rodin, Expressive Open-Mouthed Face, Musée Rodin, Paris, The
 Cohesion: 0.22
 Nodes (9): type, pattern, type, properties, geohash, hash, source_bucket_uri, pattern (+1 more)
 
+### Community 68 - "albums-cache.ts"
+Cohesion: 0.25
+Nodes (14): AlbumMutationResult, albumsSingleFlight, AlbumSummaryDto, createAlbum(), deleteAlbum(), findAlbumIndexByName(), getAlbums(), normalizeHashes() (+6 more)
+
 ### Community 69 - "Azov (151)"
 Cohesion: 0.25
 Nodes (7): Azov (151), Coastal Cityscape, Forward Gun Turret, Hull Number 151, Mast Radome, Project 775M, Russian Navy Ensign
 
-### Community 70 - "CLI Refactor Follow-ups (Post-Review Hardening)"
-Cohesion: 0.12
-Nodes (13): 5. `cli/src/photosphere/main.py` (Modify), 5. Shared Dictionary Loading in `main.py` (`cli/src/photosphere/main.py`), 6. Test Packaging & Unit Tests (`cli/tests/`), CLI Refactor Follow-ups (Post-Review Hardening), Detailed Implementation Plan, Goals, Non-Functional Requirements, Non-Goals (+5 more)
+### Community 70 - "Target Files to Create/Modify"
+Cohesion: 0.13
+Nodes (14): 10. `cli/tests/media/test_video.py` (Modify), 6. `cli/tests/<pkg>/__init__.py` (Create — 7 files), 6. Test Packaging & Unit Tests (`cli/tests/`), CLI Refactor Follow-ups (Post-Review Hardening), Detailed Implementation Plan, Goals, Non-Functional Requirements, Non-Goals (+6 more)
 
-### Community 71 - "CheckpointEntry"
-Cohesion: 0.29
-Nodes (5): CheckpointEntry, test_checkpoint_store_fails_fast_on_mid_file_corruption(), test_checkpoint_store_survives_trailing_truncated_line(), test_checkpoint_store_validates_routing_mode_and_clears(), Non-Goals
+### Community 71 - "test_checkpoint.py"
+Cohesion: 0.47
+Nodes (3): test_checkpoint_store_fails_fast_on_mid_file_corruption(), test_checkpoint_store_survives_trailing_truncated_line(), test_checkpoint_store_validates_routing_mode_and_clears()
 
 ### Community 72 - "photosphere_config.schema.json"
 Cohesion: 0.25
@@ -508,13 +516,43 @@ Nodes (5): Avaceratops, Beak and Brow Horns, Ceratopsian Dinosaur, Solid Neck Fr
 Cohesion: 0.33
 Nodes (5): Bronze Reins, Ancient Greek Bronze Sculpture, Charioteer of Delphi (Aurige de Delphes), Delphi Archaeological Museum, Greece, Long Pleated Tunic (Xystis)
 
-### Community 79 - "Target Files to Create/Modify"
-Cohesion: 0.17
-Nodes (12): 12. `./ssr/app/composables/useMapSettings.ts` (Create), 13. [`./ssr/app/composables/useGalleryFilters.ts`](../../ssr/app/composables/useGalleryFilters.ts) (Modify), 14. [`./ssr/app/composables/usePhotosphereApi.ts`](../../ssr/app/composables/usePhotosphereApi.ts) (Modify), 17. `./ssr/app/components/organisms/MapInspectDrawer.vue` (Create), 19. [`./ssr/app/components/organisms/AppShell.vue`](../../ssr/app/components/organisms/AppShell.vue) (Modify), 1. [`./ssr/package.json`](../../ssr/package.json) (Modify), 3. `./ssr/server/utils/geohash.ts` (Create), 7. `./ssr/server/api/map/heatmap.get.ts` (Create) (+4 more)
+### Community 79 - "pages/index.vue"
+Cohesion: 0.13
+Nodes (11): 18. `./ssr/app/pages/map.vue` (Create), useGalleryFilters(), authStore, { canEditAlbums }, deleteSubmitting, { filters }, {
+  items,
+  hasMore,
+  loading,
+  loadingMore,
+  errorMessage,
+  errorRequestId,
+  activeItem,
+  activeDetail,
+  detailLoading,
+  hasPrev,
+  hasNext,
+  loadInitial,
+  loadMore,
+  openLightbox,
+  closeLightbox,
+  prevItem,
+  nextItem,
+  setDeletedStatus,
+}, {
+  pickerOpen,
+  targetHashes,
+  albums,
+  albumsLoading,
+  submitting: pickerSubmitting,
+  pickerError,
+  openPicker,
+  closePicker,
+  addToExistingAlbum,
+  createAlbumWithSelection,
+} (+3 more)
 
-### Community 80 - "Technical Plan (Architecture)"
-Cohesion: 0.33
-Nodes (6): 1. Monorepo Boundaries & Root `Makefile`, 2. End-to-End Architecture & Data Flow, 3. Shared Data Contracts (`contracts/`) & Dual-Bucket Layout, 5. Nuxt SSR Application Design (`ssr/`), 6. Disposable Migration Script (`scripts/migrate_v2_to_v3.py`) & Cloud Infra (`infra/`), Technical Plan (Architecture)
+### Community 80 - "4. CLI Package Design (`cli/`)"
+Cohesion: 0.29
+Nodes (7): 1. Monorepo Boundaries & Root `Makefile`, 2. End-to-End Architecture & Data Flow, 3. Shared Data Contracts (`contracts/`) & Dual-Bucket Layout, 4. CLI Package Design (`cli/`), 5. Nuxt SSR Application Design (`ssr/`), 6. Disposable Migration Script (`scripts/migrate_v2_to_v3.py`) & Cloud Infra (`infra/`), Technical Plan (Architecture)
 
 ### Community 81 - "devDependencies"
 Cohesion: 0.20
@@ -568,9 +606,9 @@ Nodes (4): maximum, minimum, type, latitude
 Cohesion: 0.50
 Nodes (4): maximum, minimum, type, longitude
 
-### Community 94 - "Technical Plan (Architecture)"
-Cohesion: 0.22
-Nodes (9): 1. High-Level System Architecture & Data Flow, 2. In-Memory Spatial Indexing & Two-Tier Aggregation, 4. Frontend Map Engine, Click-to-Inspect & Component Hierarchy, 5. Settings Persistence & Theme Synchronization (`useMapSettings.ts` & `MapSettingsCard.vue`), Antimeridian & `worldCopyJump` Viewport Bounds Normalization, Click-to-Inspect Area & Non-Modal `MapInspectDrawer.vue`, SSR-Safe Leaflet & `Leaflet.heat` Initialization (`ssr/app/pages/map.vue`), Technical Plan (Architecture) (+1 more)
+### Community 94 - "Target Files to Create/Modify"
+Cohesion: 0.07
+Nodes (31): 4. `./contracts/media_database.schema.json`, `./contracts/kv_dictionary.schema.json`, `./contracts/albums.schema.json` & `./contracts/fixtures/*.json` (Create), 7. `./cli/mise.toml`, `./cli/.python-version`, `./cli/pyproject.toml`, `./cli/ruff.toml`, `./cli/pyrightconfig.json`, `./cli/Dockerfile`, `./cli/.env.example` & `./cli/README.md` (Create), 12. `./ssr/app/composables/useMapSettings.ts` (Create), 13. [`./ssr/app/composables/useGalleryFilters.ts`](../../ssr/app/composables/useGalleryFilters.ts) (Modify), 14. [`./ssr/app/composables/usePhotosphereApi.ts`](../../ssr/app/composables/usePhotosphereApi.ts) (Modify), 15. `./ssr/app/components/organisms/MapSettingsCard.vue` (Create), 16. [`./ssr/app/pages/settings.vue`](../../ssr/app/pages/settings.vue) (Modify), 19. [`./ssr/app/components/organisms/AppShell.vue`](../../ssr/app/components/organisms/AppShell.vue) (Modify) (+23 more)
 
 ### Community 95 - "Russet Potato Cultivar"
 Cohesion: 0.83
@@ -585,8 +623,8 @@ Cohesion: 0.50
 Nodes (3): Hadrosaurid Dinosaur, Nipponosaurus, Yellow-Brown Striped Coloration
 
 ### Community 98 - "World Map Heatmap & Spatial Inspector"
-Cohesion: 0.20
-Nodes (9): Critical User Journeys (CUJs), CUJ 1: Global-to-Street Heatmap Exploration with Active Filters, CUJ 2: Click-to-Inspect Area, Pin on Map, and Full-Screen Lightbox Preview, CUJ 3: Configuring Map Preferences and Synchronizing Basemap Theme, Goals, Non-Goals, Open Questions, Overview (+1 more)
+Cohesion: 0.12
+Nodes (16): Alternative A: Standalone Vanilla JavaScript Modules (`map-heatmap.js` & `map-settings.js`), Alternative B: Embedded In-Memory SQLite Database (`better-sqlite3` / `sql.js`), Alternative C: Unbounded `raw` Coordinate Mode at All Zoom Levels, Alternative D: Single Geohash Prefix Filtering for Click-to-Inspect (`geohash.startsWith(clickedPrefix)`), Alternatives Considered, Critical User Journeys (CUJs), CUJ 1: Global-to-Street Heatmap Exploration with Active Filters, CUJ 2: Click-to-Inspect Area, Pin on Map, and Full-Screen Lightbox Preview (+8 more)
 
 ### Community 99 - "_FakeResponse"
 Cohesion: 0.18
@@ -616,13 +654,13 @@ Nodes (3): enum, type, file_type
 Cohesion: 0.67
 Nodes (3): thumbnail_bucket_uri, pattern, type
 
-### Community 106 - "albums-cache.ts"
-Cohesion: 0.09
-Nodes (41): AlbumMutationResult, albumsSingleFlight, AlbumSummaryDto, createAlbum(), deleteAlbum(), findAlbumIndexByName(), getAlbums(), normalizeHashes() (+33 more)
+### Community 106 - "deleted-cache.ts"
+Cohesion: 0.12
+Nodes (27): ServeMediaInput, DeletedMutationResult, deletedSingleFlight, getDeletedHashes(), persistDeletedWriteThrough(), updateDeletedHashes(), validateDeletedPayload(), withDeletedWriteLock (+19 more)
 
-### Community 107 - "MediaRecord"
-Cohesion: 0.10
-Nodes (9): AIProvider, MediaRecord, AnnotatePipeline, AnnotateSummary, _needs_annotation(), _parse_gs_uri(), create_ai_provider(), 5. `cli/src/photosphere/pipeline/common.py` (Modify) (+1 more)
+### Community 107 - "AnnotatePipeline"
+Cohesion: 0.14
+Nodes (7): AnnotatePipeline, AnnotateSummary, _needs_annotation(), _parse_gs_uri(), create_ai_provider(), test_create_ai_provider_passes_settings_to_loader(), 5. `cli/src/photosphere/pipeline/common.py` (Modify)
 
 ### Community 108 - "Photosphere V3 App Icon / Logo (gif.gif)"
 Cohesion: 0.67
@@ -632,17 +670,17 @@ Nodes (3): Camera Lens / Sphere Motif, Photosphere V3 App Icon / Logo (gif.gif),
 Cohesion: 0.20
 Nodes (10): minLength, type, minLength, type, properties, cli_version, hostname, updated_at (+2 more)
 
-### Community 114 - "Common Workflows"
-Cohesion: 0.50
-Nodes (4): Common Workflows, Fast Upload Now, AI Tag Later, Fully Offline AI & Translation, Using a Remote AI Server
+### Community 114 - "file-filters.ts"
+Cohesion: 0.18
+Nodes (9): extractFileName(), filterMediaHashes(), haversineDistanceKm(), MediaDetailDto, narrowHashesWithIndex(), parseDateBoundMs(), sortMediaHashesByDistance(), toMediaDetail() (+1 more)
 
 ### Community 115 - "Photosphere v3 Monorepo Scaffolding & Dual-Bucket JSON Architecture"
-Cohesion: 0.18
-Nodes (11): Additional Resources, Detailed Implementation Plan, Future Improvements, Goals, Non-Functional Requirements, Non-Goals, Open Questions, Overview (+3 more)
+Cohesion: 0.20
+Nodes (8): Detailed Implementation Plan, Goals, Non-Goals, Open Questions, Overview, Photosphere v3 Monorepo Scaffolding & Dual-Bucket JSON Architecture, The Problem, Verification Plan
 
-### Community 126 - "location-proxy.service.ts"
-Cohesion: 0.17
-Nodes (12): CacheRecord, locationCache, LocationSearchOptions, LocationSearchResultDto, resetLocationProxyForTests(), runWithRateLimit(), searchNominatimLocations(), withRateLimitMutex (+4 more)
+### Community 126 - "image.py"
+Cohesion: 0.21
+Nodes (6): ImageProcessor, create_sample_rgba_png(), test_image_processor_handles_animated_gif(), test_image_processor_raises_media_decode_error_on_corrupt_file(), test_image_processor_scales_thumbnails_transposes_exif_and_preserves_rgba(), test_process_for_ingest_single_pass_cascade_and_skip_thumbnail()
 
 ### Community 127 - "Commands Reference"
 Cohesion: 0.22
@@ -664,17 +702,17 @@ Nodes (8): Alternative A: Concurrent `ThreadPoolExecutor` for `caption()` and `q
 Cohesion: 0.25
 Nodes (8): Alternative A: Retaining Protobuf (`photosphere_database_cloud.pb`), Alternative B: Keeping TinyDB (`{"_default": {"1": ...}}`) or Permanent Migration Logic Inside `cli/`, Alternative C: Continuing to Maintain `vikhyatk/moondream2` for Local AI Labeling, Alternative D: Moving `thumbnails/` from Archive GCS to Standard GCS, Alternative E: Switching SSR to GCS IAM V4 Signed URLs Instead of Firebase Token Proxy, Alternative F: Keying `photosphere_database_cloud.json` on `average_hash` and Auto-Skipping Visual Collisions, Alternative G: Evolving `../photosphere-v2` In Place Instead of Greenfield `photosphere-v3`, Alternatives Considered
 
-### Community 134 - ".created_at_timestamp"
-Cohesion: 0.22
-Nodes (7): 4. `./contracts/media_database.schema.json`, `./contracts/kv_dictionary.schema.json`, `./contracts/albums.schema.json` & `./contracts/fixtures/*.json` (Create), 3. API Contracts, 8. [`./ssr/server/api/files/index.get.ts`](../../ssr/server/api/files/index.get.ts) (Modify), Extended `GET /api/files` (`ssr/server/api/files/index.get.ts` & `ssr/server/utils/file-filters.ts`), `GET /api/map/heatmap` (`ssr/server/api/map/heatmap.get.ts`), Non-Functional Requirements, MediaGridItemDto
+### Community 134 - "cache/index.ts"
+Cohesion: 0.19
+Nodes (7): 2. [`./ssr/server/types/cache/index.ts`](../../ssr/server/types/cache/index.ts) (Modify), GeohashClusterBucket, LanguageDictionaries, MediaDatabaseSnapshot, HeatmapApiResponse, GeohashPrecision, KeyValueDictionary
 
 ### Community 136 - "Target Files to Create/Modify"
 Cohesion: 0.22
 Nodes (9): 10. `./ssr/` Package Config, Env & Container (Create), 11. `./ssr/server/` API, Auth, Dual-Bucket Proxy & Cache Modules (Create), 12. `./ssr/app/` & `./ssr/test/` Frontend Pages, Composables & Tests (Create), 1. `./Makefile` (Create), 2. `./.gitignore` & `./docker-compose.yml` (Create), 3. `./README.md` (Modify), 5. `./infra/firebase.json`, `./infra/storage.rules`, `./infra/cors.json` & `./infra/README.md` (Create), 6. `./scripts/migrate_v2_to_v3.py` & `./scripts/test_migrate_v2_to_v3.py` (Create — Disposable) (+1 more)
 
-### Community 137 - ".geohash"
-Cohesion: 0.33
-Nodes (4): 7. `./cli/mise.toml`, `./cli/.python-version`, `./cli/pyproject.toml`, `./cli/ruff.toml`, `./cli/pyrightconfig.json`, `./cli/Dockerfile`, `./cli/.env.example` & `./cli/README.md` (Create), 15. `./ssr/app/components/organisms/MapSettingsCard.vue` (Create), 6. `./ssr/server/utils/map-aggregation.ts` (Create), The Problem
+### Community 137 - "video.py"
+Cohesion: 0.25
+Nodes (3): _metadata_from_container(), _parse_iso6709_location(), _parse_timestamp()
 
 ### Community 138 - "Quick Start"
 Cohesion: 0.33
@@ -685,8 +723,8 @@ Cohesion: 0.33
 Nodes (6): Albums, Media Viewer (Lightbox), Memories, Photos & Search, Settings & Admin Refresh, Using the Web App
 
 ### Community 140 - "MediaTile.vue"
-Cohesion: 0.33
-Nodes (7): cancelLongPress(), emit, imgFailed, onMainClick(), onPointerDown(), onPointerMove(), props
+Cohesion: 0.29
+Nodes (8): cancelLongPress(), emit, imgFailed, onMainClick(), onPointerDown(), onPointerMove(), props, { t }
 
 ### Community 141 - "contracts"
 Cohesion: 0.40
@@ -696,9 +734,13 @@ Nodes (4): contracts, Invariants, Package Boundary & Ownership, Verification
 Cohesion: 0.40
 Nodes (5): Critical User Journeys (CUJs), CUJ 1: Unified Root Makefile Development & Verification, CUJ 2: Local Media Ingestion, Deduplication & Dual-Bucket Sync via CLI, CUJ 3: One-Time Disposable v2-to-v3 Database Migration, CUJ 4: Authenticated SSR Browsing, Search & Album Updates
 
-### Community 144 - "image.py"
-Cohesion: 0.13
-Nodes (10): create_jpeg_thumbnail_from_pil(), _extract_exif_metadata(), _extract_gps_pair(), ImageProcessor, _parse_exif_datetime(), test_exif_datetime_and_gps_parsers(), test_image_processor_handles_animated_gif(), test_image_processor_raises_media_decode_error_on_corrupt_file() (+2 more)
+### Community 143 - "pathlib"
+Cohesion: 0.08
+Nodes (6): test_skipped_manager_moves_collision_safely_and_logs_manifest(), _load(), test_fixtures_pass_json_schemas_and_pydantic_models(), test_photosphere_config_fixture_matches_schema_and_model(), test_schema_and_models_reject_tinydb_wrapper_and_local_file_path(), test_gcs_storage_client_enforces_bucket_classes_and_aborts_on_missing_db()
+
+### Community 144 - ".process_for_ingest"
+Cohesion: 0.23
+Nodes (5): create_jpeg_thumbnail_from_pil(), _extract_exif_metadata(), _extract_gps_pair(), _parse_exif_datetime(), test_exif_datetime_and_gps_parsers()
 
 ### Community 145 - "infra"
 Cohesion: 0.50
@@ -712,44 +754,44 @@ Nodes (5): Configuration, Cache & Environment Variables, Shared vs. Profile-Scop
 Cohesion: 0.50
 Nodes (3): Architecture, Commands, Photosphere v3 SSR Webapp
 
-### Community 156 - "h3.d.ts"
-Cohesion: 0.47
-Nodes (4): pino, AuthUser, h3, H3EventContext
-
 ### Community 157 - "MapSettingsCard.vue"
-Cohesion: 0.20
-Nodes (6): draft, handleReset(), handleSave(), { settings, saveMapSettings, resetMapSettings }, showToast(), toastMessage
+Cohesion: 0.10
+Nodes (11): emit, { t }, handleReset(), { map }, settingsStore, showToast(), { t }, toastMessage (+3 more)
 
-### Community 159 - "initializeMap"
+### Community 158 - "Phased Vertical Slice Roadmap"
+Cohesion: 0.20
+Nodes (10): Phase 0: Platform Foundations & Operational Fixes, Phase 1: Media Proxy & Read-Only Gallery + Lightbox (`/`), Phase 2: Unified Search, Suggestions & OSM Location Search, Phase 3: "On This Day" Memories (`/memories`), Phase 4: Writable Albums (`/albums`, `/albums/[albumName]`), Phase 5: Settings & Admin Operations (`/settings`), Phased Vertical Slice Roadmap, System Architecture & Data Flows (+2 more)
+
+### Community 159 - "cli"
 Cohesion: 0.40
-Nodes (5): leaflet.heat, applyBasemap(), buildEsriBasemapLayer(), handleExternalSettingsEvent(), initializeMap()
+Nodes (4): cli, Host-Native Install & Diagnostics, Invariants, Verification
 
 ### Community 160 - "Critical User Journeys (CUJs)"
 Cohesion: 0.50
 Nodes (4): Critical User Journeys (CUJs), CUJ 1: First-Time Dev Project Bootstrap from Scratch, CUJ 2: Idempotent Config Check When Already Provisioned, CUJ 3: Fail-Fast Build and Startup Enforcement vs. Offline Automated Testing
 
 ### Community 161 - "Goal Description"
-Cohesion: 0.15
-Nodes (12): Automated Tests, [DELETE] Legacy flat test files, Goal Description, Implementation Plan: CLI Clean-Code Refactoring, Optimization, Resilience & Mirrored Test Suite, Manual Verification, [NEW] 1:1 Mirrored test modules (keeping `conftest.py`, `test_config.py`, `test_main.py`, `test_progress.py` at `cli/tests/` root), [NEW] [common.py](file:///home/ubuntu/dev/photosphere-v3/cli/src/photosphere/pipeline/common.py), Phase 1: DRY Pipeline & Database Sync Layer (`src/photosphere/pipeline/`) (+4 more)
+Cohesion: 0.13
+Nodes (13): Automated Tests, [DELETE] Legacy flat test files, Goal Description, Implementation Plan: CLI Clean-Code Refactoring, Optimization, Resilience & Mirrored Test Suite, Manual Verification, [MODIFY] [ingest.py](file:///home/ubuntu/dev/photosphere-v3/cli/src/photosphere/pipeline/ingest.py) & [annotate.py](file:///home/ubuntu/dev/photosphere-v3/cli/src/photosphere/pipeline/annotate.py), [NEW] 1:1 Mirrored test modules (keeping `conftest.py`, `test_config.py`, `test_main.py`, `test_progress.py` at `cli/tests/` root), [NEW] [common.py](file:///home/ubuntu/dev/photosphere-v3/cli/src/photosphere/pipeline/common.py) (+5 more)
 
-### Community 163 - "Alternatives Considered"
-Cohesion: 0.40
-Nodes (5): Alternative A: Standalone Vanilla JavaScript Modules (`map-heatmap.js` & `map-settings.js`), Alternative B: Embedded In-Memory SQLite Database (`better-sqlite3` / `sql.js`), Alternative C: Unbounded `raw` Coordinate Mode at All Zoom Levels, Alternative D: Single Geohash Prefix Filtering for Click-to-Inspect (`geohash.startsWith(clickedPrefix)`), Alternatives Considered
+### Community 162 - "Non-Functional Requirements"
+Cohesion: 0.67
+Nodes (3): Additional Resources, Future Improvements, Non-Functional Requirements
 
 ## Knowledge Gaps
-- **636 isolated node(s):** `photosphere`, `$schema`, `$id`, `title`, `description` (+631 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1140 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **30 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **671 isolated node(s):** `photosphere`, `$schema`, `$id`, `title`, `description` (+666 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1179 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `MediaRecord` connect `MediaRecord` to `make_gcs`, `.created_at_timestamp`, `main.py`, `database.py`, `ingest.py`, `usePhotosphereApi`, `usePhotosphereApi.ts`, `PerceptualHashIndex`, `IngestPipeline`, `EasyNMTTranslator`?**
-  _High betweenness centrality (0.206) - this node is a cross-community bridge._
-- **Why does `Phase 1 — Media Proxy, Derived Indexes & Read-Only Gallery + Lightbox (`/`)` connect `usePhotosphereApi.ts` to `usePhotosphereApi`, `MediaRecord`?**
-  _High betweenness centrality (0.153) - this node is a cross-community bridge._
-- **Why does `MediaGridItem` connect `usePhotosphereApi.ts` to `file-database-cache.ts`, `map.vue`, `composables-and-shared.test.ts`, `.created_at_timestamp`, `MediaTile.vue`, `Target Files to Create/Modify`, `usePhotosphereApi`?**
-  _High betweenness centrality (0.077) - this node is a cross-community bridge._
+- **Why does `MediaRecord` connect `MediaRecord` to `PhotosphereSettings`, `Goal Description`, `main.py`, `AnnotatePipeline`, `usePhotosphereApi.ts`, `types.ts`, `find_similar_annotated_record`, `MediaMetadata`, `Phased Vertical Slice Roadmap`, `Target Files to Create/Modify`, `ingest`?**
+  _High betweenness centrality (0.221) - this node is a cross-community bridge._
+- **Why does `Phase 1 — Media Proxy, Derived Indexes & Read-Only Gallery + Lightbox (`/`)` connect `types.ts` to `usePhotosphereApi.ts`, `MediaRecord`?**
+  _High betweenness centrality (0.154) - this node is a cross-community bridge._
+- **Why does `useMediaFeed()` connect `usePhotosphereApi.ts` to `[albumName].vue`, `settings.ts`, `i18n/index.ts`, `pages/index.vue`, `types.ts`, `Phased Vertical Slice Roadmap`?**
+  _High betweenness centrality (0.092) - this node is a cross-community bridge._
 - **Are the 44 inferred relationships involving `PhotosphereSettings` (e.g. with `_build_gcs_client()` and `doctor()`) actually correct?**
   _`PhotosphereSettings` has 44 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 24 inferred relationships involving `KeyValueStore` (e.g. with `Package Boundary & Ownership` and `KeyValueDictionary`) actually correct?**

@@ -5,13 +5,13 @@
       <Select
         id="search-field-select"
         :model-value="selectedField"
-        aria-label="Search scope"
+        :aria-label="t('search.scopeAria')"
         class="w-26 sm:w-30 shrink-0 px-2 text-xs sm:text-sm"
         @update:model-value="onFieldChange"
       >
-        <option value="labels">Tags</option>
-        <option value="captions">Captions</option>
-        <option value="filename">Filename</option>
+        <option value="labels">{{ t('search.scopes.labels.scope') }}</option>
+        <option value="captions">{{ t('search.scopes.captions.scope') }}</option>
+        <option value="filename">{{ t('search.scopes.filename.scope') }}</option>
       </Select>
 
       <!-- Search box + autocomplete suggestions -->
@@ -32,7 +32,7 @@
         <button
           v-if="searchText"
           type="button"
-          aria-label="Clear search query"
+          :aria-label="t('search.clearQueryAria')"
           class="absolute right-1 top-1/2 flex min-h-9 min-w-9 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
           @click="clearQuery"
         >
@@ -53,7 +53,13 @@
             @click="pickSuggestion(item)"
           >
             <span class="truncate text-foreground">{{ item.text }}</span>
-            <Badge variant="outline">{{ item.kind === 'label' ? 'tag' : 'caption' }}</Badge>
+            <Badge variant="outline">
+              {{
+                item.kind === 'label'
+                  ? t('search.suggestionKind.label')
+                  : t('search.suggestionKind.caption')
+              }}
+            </Badge>
           </button>
         </div>
       </div>
@@ -62,7 +68,7 @@
         variant="outline"
         size="icon"
         class="relative shrink-0"
-        aria-label="Filters"
+        :aria-label="t('search.filtersAria')"
         @click="openFilterSheet"
       >
         <SlidersHorizontal class="h-4 w-4" />
@@ -92,7 +98,7 @@
         </span>
         <button
           type="button"
-          aria-label="Remove search query filter"
+          :aria-label="t('search.chips.removeQueryAria')"
           class="rounded-full p-0.5 hover:bg-background/60"
           @click="removeFilter('q')"
         >
@@ -101,10 +107,10 @@
       </Badge>
 
       <Badge v-if="filters.fileType" variant="secondary" class="gap-1.5 py-1 pl-2.5 pr-1.5">
-        <span>Type: {{ filters.fileType }}</span>
+        <span>{{ t('search.chips.type', { type: filters.fileType }) }}</span>
         <button
           type="button"
-          aria-label="Remove media type filter"
+          :aria-label="t('search.chips.removeFileTypeAria')"
           class="rounded-full p-0.5 hover:bg-background/60"
           @click="removeFilter('fileType')"
         >
@@ -117,10 +123,17 @@
         variant="secondary"
         class="gap-1.5 py-1 pl-2.5 pr-1.5"
       >
-        <span>Dates: {{ filters.dateFrom || '...' }} to {{ filters.dateTo || '...' }}</span>
+        <span>
+          {{
+            t('search.chips.dates', {
+              from: filters.dateFrom || '...',
+              to: filters.dateTo || '...',
+            })
+          }}
+        </span>
         <button
           type="button"
-          aria-label="Remove date range filter"
+          :aria-label="t('search.chips.removeDatesAria')"
           class="rounded-full p-0.5 hover:bg-background/60"
           @click="removeFilter('dates')"
         >
@@ -140,7 +153,7 @@
         </span>
         <button
           type="button"
-          aria-label="Remove location filter"
+          :aria-label="t('search.chips.removeLocationAria')"
           class="rounded-full p-0.5 hover:bg-background/60"
           @click="removeFilter('location')"
         >
@@ -149,10 +162,10 @@
       </Badge>
 
       <Badge v-if="filters.notInAlbum" variant="secondary" class="gap-1.5 py-1 pl-2.5 pr-1.5">
-        <span>Not in any album</span>
+        <span>{{ t('search.chips.notInAlbum') }}</span>
         <button
           type="button"
-          aria-label="Remove not-in-album filter"
+          :aria-label="t('search.chips.removeNotInAlbumAria')"
           class="rounded-full p-0.5 hover:bg-background/60"
           @click="removeFilter('notInAlbum')"
         >
@@ -161,10 +174,10 @@
       </Badge>
 
       <Badge v-if="filters.onlyDeleted" variant="secondary" class="gap-1.5 py-1 pl-2.5 pr-1.5">
-        <span>Marked for deletion</span>
+        <span>{{ t('search.chips.onlyDeleted') }}</span>
         <button
           type="button"
-          aria-label="Remove marked-for-deletion filter"
+          :aria-label="t('search.chips.removeOnlyDeletedAria')"
           class="rounded-full p-0.5 hover:bg-background/60"
           @click="removeFilter('onlyDeleted')"
         >
@@ -172,39 +185,39 @@
         </button>
       </Badge>
 
-      <Button variant="ghost" size="sm" @click="clearAllFilters">Clear all</Button>
+      <Button variant="ghost" size="sm" @click="clearAllFilters">{{ t('search.clearAll') }}</Button>
     </div>
 
     <!-- Filter Sheet -->
     <Sheet
       :open="sheetOpen"
-      title="Filter Media"
-      description="Filter by media type, date range, album membership, or OpenStreetMap place."
+      :title="t('search.sheet.title')"
+      :description="t('search.sheet.description')"
       @close="sheetOpen = false"
     >
       <div class="space-y-5">
         <div class="space-y-1.5">
           <label for="filter-file-type" class="text-xs font-medium text-muted-foreground">
-            Media Type
+            {{ t('search.sheet.mediaTypeLabel') }}
           </label>
           <Select id="filter-file-type" v-model="draftFileType">
-            <option value="">All types</option>
-            <option value="IMAGE">Images</option>
-            <option value="VIDEO">Videos</option>
-            <option value="FILE">Files</option>
+            <option value="">{{ t('search.sheet.allTypes') }}</option>
+            <option value="IMAGE">{{ t('search.sheet.images') }}</option>
+            <option value="VIDEO">{{ t('search.sheet.videos') }}</option>
+            <option value="FILE">{{ t('search.sheet.files') }}</option>
           </Select>
         </div>
 
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div class="space-y-1.5">
             <label for="filter-date-from" class="text-xs font-medium text-muted-foreground">
-              From date
+              {{ t('search.sheet.fromDate') }}
             </label>
             <Input id="filter-date-from" v-model="draftDateFrom" type="date" />
           </div>
           <div class="space-y-1.5">
             <label for="filter-date-to" class="text-xs font-medium text-muted-foreground">
-              To date
+              {{ t('search.sheet.toDate') }}
             </label>
             <Input id="filter-date-to" v-model="draftDateTo" type="date" />
           </div>
@@ -216,7 +229,7 @@
             type="checkbox"
             class="h-4 w-4 rounded border-border accent-primary"
           />
-          <span>Only show items not in any album</span>
+          <span>{{ t('search.sheet.onlyNotInAlbum') }}</span>
         </label>
 
         <label class="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm">
@@ -225,14 +238,14 @@
             type="checkbox"
             class="h-4 w-4 rounded border-border accent-primary"
           />
-          <span>Only show items marked for deletion</span>
+          <span>{{ t('search.sheet.onlyDeleted') }}</span>
         </label>
 
         <!-- OSM Location Search -->
         <div class="space-y-2.5 rounded-xl border border-border bg-surface p-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Location (OpenStreetMap)
+              {{ t('search.sheet.locationTitle') }}
             </span>
             <Button
               v-if="draftLat !== undefined"
@@ -240,15 +253,15 @@
               size="sm"
               @click="clearDraftLocation"
             >
-              Clear place
+              {{ t('search.sheet.clearPlace') }}
             </Button>
           </div>
 
           <div class="flex gap-2">
             <Input
               v-model="placeInput"
-              placeholder="Search city or landmark..."
-              aria-label="Search place with OpenStreetMap"
+              :placeholder="t('search.sheet.placePlaceholder')"
+              :aria-label="t('search.sheet.placeAria')"
               @keydown.enter.prevent="triggerLocationSearch"
             />
             <Button
@@ -256,7 +269,7 @@
               :disabled="locationLoading || placeInput.trim().length < 2"
               @click="triggerLocationSearch"
             >
-              {{ locationLoading ? 'Searching...' : 'Find' }}
+              {{ locationLoading ? t('search.sheet.searching') : t('search.sheet.find') }}
             </Button>
           </div>
 
@@ -277,26 +290,28 @@
 
           <div v-if="draftLat !== undefined && draftLng !== undefined" class="space-y-2">
             <p class="text-xs text-foreground">
-              Selected:
+              {{ t('search.sheet.selectedPlace') }}
               <strong>{{ draftPlace || `${draftLat.toFixed(3)}, ${draftLng.toFixed(3)}` }}</strong>
             </p>
             <div class="space-y-1">
-              <label for="filter-radius" class="text-xs text-muted-foreground">Radius</label>
+              <label for="filter-radius" class="text-xs text-muted-foreground">
+                {{ t('search.sheet.radius') }}
+              </label>
               <Select id="filter-radius" v-model="draftRadiusStr">
-                <option value="1">1 km</option>
-                <option value="5">5 km</option>
-                <option value="10">10 km</option>
-                <option value="25">25 km</option>
-                <option value="50">50 km</option>
-                <option value="100">100 km</option>
+                <option value="1">{{ t('search.sheet.radiusKmOption', { km: 1 }) }}</option>
+                <option value="5">{{ t('search.sheet.radiusKmOption', { km: 5 }) }}</option>
+                <option value="10">{{ t('search.sheet.radiusKmOption', { km: 10 }) }}</option>
+                <option value="25">{{ t('search.sheet.radiusKmOption', { km: 25 }) }}</option>
+                <option value="50">{{ t('search.sheet.radiusKmOption', { km: 50 }) }}</option>
+                <option value="100">{{ t('search.sheet.radiusKmOption', { km: 100 }) }}</option>
               </Select>
             </div>
           </div>
         </div>
 
         <div class="flex flex-wrap justify-end gap-2 border-t border-border pt-3">
-          <Button variant="outline" @click="sheetOpen = false">Cancel</Button>
-          <Button @click="applyDraftFilters">Apply Filters</Button>
+          <Button variant="outline" @click="sheetOpen = false">{{ t('common.cancel') }}</Button>
+          <Button @click="applyDraftFilters">{{ t('search.sheet.applyFilters') }}</Button>
         </div>
       </div>
     </Sheet>
@@ -307,6 +322,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { MapPin, Search, SlidersHorizontal, X } from 'lucide-vue-next'
+import { useAppI18n } from '../../i18n'
 import { useFilterStore } from '../../stores/filters'
 import ErrorBanner from '../common/ErrorBanner.vue'
 import Badge from '../ui/Badge.vue'
@@ -325,6 +341,7 @@ import type {
 const SEARCH_DEBOUNCE_MS = 500
 const MIN_AUTO_SEARCH_CHARS = 2
 
+const { t } = useAppI18n()
 const filterStore = useFilterStore()
 const { filters, suggestions, locationResults, locationLoading, locationError } =
   storeToRefs(filterStore)
@@ -381,23 +398,17 @@ watch(
   { deep: true }
 )
 
-const SEARCH_FIELD_LABELS: Record<SearchFieldMode, { scope: string; aria: string; placeholder: string }> = {
-  labels: { scope: 'Tags', aria: 'Search tags', placeholder: 'Search tags...' },
-  captions: { scope: 'Captions', aria: 'Search captions', placeholder: 'Search captions...' },
-  filename: { scope: 'Filename', aria: 'Search filenames', placeholder: 'Search filenames...' },
-}
-
-const searchPlaceholder = computed(() => SEARCH_FIELD_LABELS[selectedField.value].placeholder)
-const searchAriaLabel = computed(() => SEARCH_FIELD_LABELS[selectedField.value].aria)
+const searchPlaceholder = computed(() => t(`search.scopes.${selectedField.value}.placeholder`))
+const searchAriaLabel = computed(() => t(`search.scopes.${selectedField.value}.aria`))
 
 const activeScopeLabel = computed(() => {
   if (filters.value.searchField) {
-    return SEARCH_FIELD_LABELS[filters.value.searchField].scope
+    return t(`search.scopes.${filters.value.searchField}.scope`)
   }
   if (filters.value.captionIndex !== undefined) {
-    return SEARCH_FIELD_LABELS.captions.scope
+    return t('search.scopes.captions.scope')
   }
-  return SEARCH_FIELD_LABELS.labels.scope
+  return t('search.scopes.labels.scope')
 })
 
 const activeFilterCount = computed(() => {

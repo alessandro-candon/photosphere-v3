@@ -6,11 +6,11 @@
           v-if="canEditAlbums"
           variant="outline"
           size="sm"
-          aria-label="Rename album"
+          :aria-label="t('albums.renameAlbumAria')"
           @click="openRename"
         >
           <Pencil class="h-4 w-4" />
-          <span class="hidden sm:inline">Rename</span>
+          <span class="hidden sm:inline">{{ t('common.rename') }}</span>
         </Button>
 
         <Button
@@ -18,11 +18,11 @@
           variant="outline"
           size="sm"
           class="text-destructive hover:text-destructive"
-          aria-label="Delete album"
+          :aria-label="t('albums.deleteAlbumAria')"
           @click="deleteOpen = true"
         >
           <Trash2 class="h-4 w-4" />
-          <span class="hidden sm:inline">Delete</span>
+          <span class="hidden sm:inline">{{ t('common.delete') }}</span>
         </Button>
       </template>
     </PageHeader>
@@ -52,8 +52,8 @@
     <EmptyState
       v-if="!loading && items.length === 0 && !bannerError"
       icon="folder"
-      title="This album is empty"
-      description="Select photos in your Photos timeline and add them to this album."
+      :title="t('albums.albumEmptyTitle')"
+      :description="t('albums.albumEmptyDescription')"
     />
 
     <SelectionActionBar
@@ -106,9 +106,9 @@
 
     <ConfirmDialog
       :open="deleteOpen"
-      title="Delete Album"
-      :description="`Delete album '${albumName}'? Photos and videos in your archive will not be deleted.`"
-      confirm-label="Delete"
+      :title="t('albums.deleteDialogTitle')"
+      :description="t('albums.deleteDialogDescription', { name: albumName })"
+      :confirm-label="t('common.delete')"
       destructive
       :submitting="deleteSubmitting"
       @confirm="confirmDelete"
@@ -135,10 +135,12 @@ import Button from '../../components/ui/Button.vue'
 import { useAlbumPicker } from '../../composables/useAlbumPicker'
 import { useMediaFeed } from '../../composables/useMediaFeed'
 import { usePhotosphereApi } from '../../composables/usePhotosphereApi'
+import { useAppI18n } from '../../i18n'
 import { useAuthStore } from '../../stores/auth'
 import { useSelectionStore } from '../../stores/selection'
 
 const route = useRoute()
+const { t } = useAppI18n()
 const authStore = useAuthStore()
 const selectionStore = useSelectionStore()
 const { canEditAlbums } = storeToRefs(authStore)
@@ -212,7 +214,7 @@ const handleRemoveSelected = async () => {
     selectionStore.clearSelection()
     await loadInitial()
   } catch (error) {
-    actionError.value = error instanceof Error ? error.message : 'Failed to remove items from album'
+    actionError.value = error instanceof Error ? error.message : t('errors.removeFromAlbum')
   } finally {
     mutating.value = false
   }
@@ -223,8 +225,7 @@ const handleToggleDelete = async (hash: string, mark: boolean) => {
   try {
     await setDeletedStatus([hash], mark)
   } catch (error) {
-    actionError.value =
-      error instanceof Error ? error.message : 'Failed to update deletion status'
+    actionError.value = error instanceof Error ? error.message : t('errors.updateDeletedStatus')
   }
 }
 
@@ -236,8 +237,7 @@ const handleBatchDelete = async (mark: boolean) => {
     await setDeletedStatus(selectedList.value, mark)
     selectionStore.clearSelection()
   } catch (error) {
-    actionError.value =
-      error instanceof Error ? error.message : 'Failed to update deletion status'
+    actionError.value = error instanceof Error ? error.message : t('errors.updateDeletedStatus')
   } finally {
     mutating.value = false
   }
@@ -256,7 +256,7 @@ const submitRename = async (newName: string) => {
     renameOpen.value = false
     await navigateTo(`/albums/${encodeURIComponent(res.album.name)}`)
   } catch (error) {
-    renameError.value = error instanceof Error ? error.message : 'Failed to rename album'
+    renameError.value = error instanceof Error ? error.message : t('errors.renameAlbum')
   } finally {
     renameSubmitting.value = false
   }
@@ -269,7 +269,7 @@ const confirmDelete = async () => {
     deleteOpen.value = false
     await navigateTo('/albums')
   } catch (error) {
-    actionError.value = error instanceof Error ? error.message : 'Failed to delete album'
+    actionError.value = error instanceof Error ? error.message : t('errors.deleteAlbum')
     deleteOpen.value = false
   } finally {
     deleteSubmitting.value = false

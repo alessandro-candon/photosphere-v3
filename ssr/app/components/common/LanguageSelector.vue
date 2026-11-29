@@ -3,7 +3,7 @@
     :id="id"
     :model-value="modelValue"
     :disabled="disabled"
-    aria-label="AI labels and captions language"
+    :aria-label="t('common.languageSelectorAria')"
     @update:model-value="emit('update:modelValue', $event)"
   >
     <option v-for="entry in options" :key="entry.code" :value="entry.code">
@@ -13,7 +13,10 @@
 </template>
 
 <script setup lang="ts">
+import { useAppI18n } from '../../i18n'
 import Select from '../ui/Select.vue'
+
+const { t } = useAppI18n()
 
 withDefaults(
   defineProps<{
