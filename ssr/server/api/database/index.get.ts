@@ -2,6 +2,7 @@ import { defineEventHandler, getQuery } from 'h3'
 import { useRuntimeConfig } from '#imports'
 import { assertAdminUser } from '../../services/auth.service'
 import { getAlbums } from '../../utils/albums-cache'
+import { getDeletedHashes } from '../../utils/deleted-cache'
 import {
   getLanguageDictionaries,
   getMediaDatabase,
@@ -20,7 +21,7 @@ export default defineEventHandler(async (event) => {
   const query = getQuery(event)
   const lang = normalizeLanguageCode(query.lang, cfg.public?.defaultLang || 'en')
 
-  const [snapshot, dicts, albums] = await Promise.all([
+  const [snapshot, dicts, albums, deleted] = await Promise.all([
     getMediaDatabase(idToken, { ...storageOpts, dbFileName: dbNames.dbFileName }),
     getLanguageDictionaries(lang, idToken, {
       ...storageOpts,
@@ -28,6 +29,10 @@ export default defineEventHandler(async (event) => {
       captionsSuffix: dbNames.captionsSuffix,
     }),
     getAlbums(idToken, { ...storageOpts, albumsFileName: dbNames.albumsFileName }),
+    getDeletedHashes(idToken, {
+      ...storageOpts,
+      deletedFileName: dbNames.deletedFileName,
+    }).catch(() => [] as string[]),
   ])
 
   return {
@@ -53,6 +58,11 @@ export default defineEventHandler(async (event) => {
         fileName: dbNames.albumsFileName,
         count: albums.length,
         data: albums,
+      },
+      deleted: {
+        fileName: dbNames.deletedFileName,
+        count: deleted.length,
+        data: deleted,
       },
     },
   }

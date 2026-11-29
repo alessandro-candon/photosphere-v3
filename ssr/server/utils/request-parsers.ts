@@ -8,6 +8,7 @@ import {
 } from '#shared/index'
 import type { AlbumRecord, LanguageDictionaries, MediaDatabaseSnapshot } from '../types/cache'
 import { getAlbums } from './albums-cache'
+import { getDeletedHashes } from './deleted-cache'
 import { getLanguageDictionaries, getMediaDatabase } from './file-database-cache'
 import type { MediaFilterParams } from './file-filters'
 import type { StorageOptions } from './storage-download'
@@ -17,6 +18,7 @@ export interface RuntimeDatabaseNames {
   labelsSuffix: string
   captionsSuffix: string
   albumsFileName: string
+  deletedFileName: string
 }
 
 export const getRuntimeDatabaseNames = (event: H3Event): RuntimeDatabaseNames => {
@@ -28,6 +30,7 @@ export const getRuntimeDatabaseNames = (event: H3Event): RuntimeDatabaseNames =>
     captionsSuffix:
       cfg.database?.captionsJsonFileName || 'photosphere_image_caption_database_cloud.json',
     albumsFileName: cfg.database?.albumsJsonFileName || 'photosphere_albums.json',
+    deletedFileName: cfg.database?.deletedJsonFileName || 'photosphere_deleted.json',
   }
 }
 
@@ -122,6 +125,7 @@ export const parseMediaFilterQuery = (
   const memoryDate = typeof query.memoryDate === 'string' ? query.memoryDate.trim() : undefined
   const album = typeof query.album === 'string' ? query.album.trim() : undefined
   const notInAlbum = query.notInAlbum === 'true' || query.notInAlbum === '1'
+  const onlyDeleted = query.onlyDeleted === 'true' || query.onlyDeleted === '1'
 
   const base: MediaFilterParams = {
     q,
@@ -134,6 +138,7 @@ export const parseMediaFilterQuery = (
     memoryDate,
     album,
     notInAlbum,
+    onlyDeleted,
   }
 
   if (options.includeSpatial) {
@@ -154,8 +159,9 @@ export const loadFilterDependencies = async (
   snapshot: MediaDatabaseSnapshot
   dicts: LanguageDictionaries | undefined
   albums: AlbumRecord[] | undefined
+  deletedHashes: Set<string>
 }> => {
-  const [snapshot, dicts, albums] = await Promise.all([
+  const [snapshot, dicts, albums, deletedList] = await Promise.all([
     getMediaDatabase(idToken, { ...storageOpts, dbFileName: dbNames.dbFileName }),
     options.needDicts
       ? getLanguageDictionaries(options.lang, idToken, {
@@ -167,6 +173,10 @@ export const loadFilterDependencies = async (
     options.needAlbums
       ? getAlbums(idToken, { ...storageOpts, albumsFileName: dbNames.albumsFileName })
       : Promise.resolve(undefined),
+    getDeletedHashes(idToken, {
+      ...storageOpts,
+      deletedFileName: dbNames.deletedFileName,
+    }).catch(() => [] as string[]),
   ])
-  return { snapshot, dicts, albums }
+  return { snapshot, dicts, albums, deletedHashes: new Set(deletedList) }
 }

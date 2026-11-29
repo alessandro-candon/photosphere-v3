@@ -29,6 +29,7 @@ export interface MediaFilterParams {
   memoryDate?: string
   album?: string
   notInAlbum?: boolean
+  onlyDeleted?: boolean
   lat?: number
   lng?: number
   radiusKm?: number
@@ -86,7 +87,12 @@ const narrowHashesWithIndex = (
 export const filterMediaHashes = (
   snapshot: MediaDatabaseSnapshot,
   filters: MediaFilterParams,
-  options: { dicts?: LanguageDictionaries; albums?: AlbumRecord[]; baseHashes?: string[] } = {}
+  options: {
+    dicts?: LanguageDictionaries
+    albums?: AlbumRecord[]
+    deletedHashes?: Set<string>
+    baseHashes?: string[]
+  } = {}
 ): string[] => {
   let baseHashes = options.baseHashes ?? snapshot.sortedHashes
   let isDefaultSortedBase = !options.baseHashes
@@ -180,6 +186,10 @@ export const filterMediaHashes = (
     }
 
     if (excludedAlbumSet && excludedAlbumSet.has(hash)) {
+      continue
+    }
+
+    if (filters.onlyDeleted && (!options.deletedHashes || !options.deletedHashes.has(hash))) {
       continue
     }
 
@@ -308,7 +318,8 @@ export const sortMediaHashesByDistance = (
 
 export const toMediaGridItem = (
   rec: RawMediaRecord,
-  distanceKm?: number | null
+  distanceKm?: number | null,
+  markedForDeletion = false
 ): MediaGridItemDto => {
   const hasThumbnail = rec.thumbnail_bucket_uri !== null || rec.file_type === 'IMAGE'
   return {
@@ -323,11 +334,16 @@ export const toMediaGridItem = (
     latitude: rec.latitude,
     longitude: rec.longitude,
     geohash: rec.geohash,
+    markedForDeletion,
     ...(distanceKm !== undefined ? { distanceKm } : {}),
   }
 }
 
-export const toMediaDetail = (rec: RawMediaRecord, dicts: LanguageDictionaries): MediaDetailDto => {
+export const toMediaDetail = (
+  rec: RawMediaRecord,
+  dicts: LanguageDictionaries,
+  markedForDeletion = false
+): MediaDetailDto => {
   const labels: string[] = []
   for (const labelIndex of rec.label_indexes) {
     const label = dicts.labels[String(labelIndex)]
@@ -339,7 +355,7 @@ export const toMediaDetail = (rec: RawMediaRecord, dicts: LanguageDictionaries):
     rec.caption_index !== null ? (dicts.captions[String(rec.caption_index)] ?? null) : null
 
   return {
-    ...toMediaGridItem(rec),
+    ...toMediaGridItem(rec, undefined, markedForDeletion),
     labels,
     caption,
   }

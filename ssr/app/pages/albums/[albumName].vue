@@ -62,6 +62,8 @@
       mode="album"
       :submitting="mutating"
       @remove-from-album="handleRemoveSelected"
+      @mark-delete="handleBatchDelete(true)"
+      @unmark-delete="handleBatchDelete(false)"
       @clear="selectionStore.clearSelection"
     />
 
@@ -77,6 +79,7 @@
       @prev="prevItem"
       @next="nextItem"
       @add-to-album="openPicker([$event])"
+      @toggle-delete="handleToggleDelete"
     />
 
     <AlbumPickerSheet
@@ -177,6 +180,7 @@ const {
   closeLightbox,
   prevItem,
   nextItem,
+  setDeletedStatus,
 } = useMediaFeed(() => ({ album: albumName.value }))
 
 const {
@@ -209,6 +213,31 @@ const handleRemoveSelected = async () => {
     await loadInitial()
   } catch (error) {
     actionError.value = error instanceof Error ? error.message : 'Failed to remove items from album'
+  } finally {
+    mutating.value = false
+  }
+}
+
+const handleToggleDelete = async (hash: string, mark: boolean) => {
+  actionError.value = ''
+  try {
+    await setDeletedStatus([hash], mark)
+  } catch (error) {
+    actionError.value =
+      error instanceof Error ? error.message : 'Failed to update deletion status'
+  }
+}
+
+const handleBatchDelete = async (mark: boolean) => {
+  if (selectedList.value.length === 0) return
+  mutating.value = true
+  actionError.value = ''
+  try {
+    await setDeletedStatus(selectedList.value, mark)
+    selectionStore.clearSelection()
+  } catch (error) {
+    actionError.value =
+      error instanceof Error ? error.message : 'Failed to update deletion status'
   } finally {
     mutating.value = false
   }

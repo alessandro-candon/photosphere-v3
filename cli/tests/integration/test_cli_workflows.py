@@ -71,6 +71,7 @@ def test_end_to_end_ingest_no_ai_then_annotate_then_verify_db(
     assert en_counts["media_count"] == 1
     assert en_counts["labels_count"] == 2
     assert en_counts["captions_count"] == 1
+    assert en_counts["deleted_count"] == 0
 
     res_it = runner.invoke(cli, ["verify-db", "--lang", "it"])
     assert res_it.exit_code == 0, res_it.output

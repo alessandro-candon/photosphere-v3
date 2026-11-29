@@ -1,5 +1,6 @@
 import { createError, defineEventHandler, getQuery } from 'h3'
 import { useRuntimeConfig } from '#imports'
+import { getDeletedHashes } from '../../utils/deleted-cache'
 import {
   getLanguageDictionaries,
   getMediaDatabase,
@@ -18,7 +19,7 @@ export default defineEventHandler(async (event) => {
   const query = getQuery(event)
   const lang = normalizeLanguageCode(query.lang, cfg.public?.defaultLang || 'en')
 
-  const [snapshot, dicts] = await Promise.all([
+  const [snapshot, dicts, deletedList] = await Promise.all([
     getMediaDatabase(idToken, {
       ...storageOpts,
       dbFileName: dbNames.dbFileName,
@@ -28,6 +29,10 @@ export default defineEventHandler(async (event) => {
       labelsSuffix: dbNames.labelsSuffix,
       captionsSuffix: dbNames.captionsSuffix,
     }),
+    getDeletedHashes(idToken, {
+      ...storageOpts,
+      deletedFileName: dbNames.deletedFileName,
+    }).catch(() => [] as string[]),
   ])
 
   const record = snapshot.recordsByHash[hash]
@@ -38,5 +43,5 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  return toMediaDetail(record, dicts)
+  return toMediaDetail(record, dicts, deletedList.includes(record.hash))
 })

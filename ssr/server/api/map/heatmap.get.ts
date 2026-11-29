@@ -38,15 +38,20 @@ export default defineEventHandler(async (event) => {
   const filters = parseMediaFilterQuery(query, { includeSpatial: false })
   const lang = normalizeLanguageCode(query.lang, cfg.public?.defaultLang || 'en')
 
-  const { snapshot, dicts, albums } = await loadFilterDependencies(idToken, storageOpts, dbNames, {
-    lang,
-    needDicts: Boolean(filters.q) && filters.searchField !== 'filename',
-    needAlbums: Boolean(filters.album || filters.notInAlbum),
-  })
+  const { snapshot, dicts, albums, deletedHashes } = await loadFilterDependencies(
+    idToken,
+    storageOpts,
+    dbNames,
+    {
+      lang,
+      needDicts: Boolean(filters.q) && filters.searchField !== 'filename',
+      needAlbums: Boolean(filters.album || filters.notInAlbum),
+    }
+  )
 
   return aggregateViewportHeatmap(
     snapshot,
     { north, south, east, west, zoom, mode, filters },
-    { dicts, albums }
+    { dicts, albums, deletedHashes }
   )
 })

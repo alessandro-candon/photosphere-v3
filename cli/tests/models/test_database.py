@@ -12,6 +12,7 @@ from pydantic import ValidationError
 from photosphere.init.models import PhotosphereConfig
 from photosphere.models.database import (
     AlbumRecord,
+    DeletedDatabase,
     KeyValueDictionary,
     MediaDatabase,
     validate_against_contract,
@@ -28,16 +29,19 @@ def test_fixtures_pass_json_schemas_and_pydantic_models() -> None:
     labels_fixture = _load("fixtures/valid_en_labels.json")
     captions_fixture = _load("fixtures/valid_en_captions.json")
     albums_fixture = _load("fixtures/valid_albums.json")
+    deleted_fixture = _load("fixtures/valid_deleted.json")
 
     jsonschema.validate(media_fixture, _load("media_database.schema.json"))
     jsonschema.validate(labels_fixture, _load("kv_dictionary.schema.json"))
     jsonschema.validate(captions_fixture, _load("kv_dictionary.schema.json"))
     jsonschema.validate(albums_fixture, _load("albums.schema.json"))
+    jsonschema.validate(deleted_fixture, _load("deleted.schema.json"))
 
     validate_against_contract(media_fixture, "media")
     validate_against_contract(labels_fixture, "kv")
     validate_against_contract(captions_fixture, "kv")
     validate_against_contract(albums_fixture, "albums")
+    validate_against_contract(deleted_fixture, "deleted")
 
 
 def test_schema_and_models_reject_tinydb_wrapper_and_local_file_path() -> None:
@@ -71,6 +75,9 @@ def test_models_reject_mismatched_key_or_invalid_dictionary_index() -> None:
 
     with pytest.raises(ValidationError):
         AlbumRecord.model_validate({"name": "Trips", "hashes": ["bad-hash"]})
+
+    with pytest.raises(ValidationError):
+        DeletedDatabase.model_validate(["bad-hash"])
 
 
 def test_photosphere_config_fixture_matches_schema_and_model() -> None:

@@ -126,3 +126,46 @@ def test_resolve_credentials_source_precedence(
     )
     assert source_no_emu == "gcloud_adc"
     assert seen_scopes == [custom_scopes]
+
+
+def test_gcs_delete_blob_handles_existing_missing_and_api_error(
+    tmp_path: Path,
+) -> None:
+    from google.api_core.exceptions import ServiceUnavailable
+
+    gcs, media_bkt, _ = make_gcs(media_class="ARCHIVE", data_class="STANDARD")
+    sample = tmp_path / "pic.jpg"
+    sample.write_bytes(b"img")
+    gcs.upload_blob("test-media-archive", sample, "photos/pic.jpg")
+    assert "photos/pic.jpg" in media_bkt.objects
+
+    assert (
+        gcs.delete_blob("test-media-archive", "photos/pic.jpg", ignore_missing=True)
+        is True
+    )
+    assert "photos/pic.jpg" not in media_bkt.objects
+    assert (
+        gcs.delete_blob("test-media-archive", "photos/pic.jpg", ignore_missing=True)
+        is False
+    )
+
+    with pytest.raises(StorageSyncError, match="not found"):
+        gcs.delete_blob("test-media-archive", "photos/pic.jpg", ignore_missing=False)
+
+    class FailingBlob:
+        def delete(self) -> None:
+            raise ServiceUnavailable("backend down")
+
+    class FailingBucket:
+        def blob(self, name: str) -> FailingBlob:
+            _ = name
+            return FailingBlob()
+
+    class FailingClient:
+        def bucket(self, name: str) -> FailingBucket:
+            _ = name
+            return FailingBucket()
+
+    err_gcs = GCSStorageClient(client=FailingClient())  # type: ignore[arg-type]
+    with pytest.raises(StorageSyncError, match="Failed to delete gs://bkt/x.jpg"):
+        err_gcs.delete_blob("bkt", "x.jpg")

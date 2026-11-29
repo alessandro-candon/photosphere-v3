@@ -46,6 +46,7 @@
       @prev="prevItem"
       @next="nextItem"
       @add-to-album="openPicker([$event])"
+      @toggle-delete="handleToggleDelete"
     />
 
     <AlbumPickerSheet
@@ -125,7 +126,12 @@ const {
   closeLightbox,
   prevItem,
   nextItem,
+  setDeletedStatus,
 } = useMediaFeed(() => ({ memoryDate: activeMonthDay.value }))
+
+const handleToggleDelete = async (hash: string, mark: boolean) => {
+  await setDeletedStatus([hash], mark)
+}
 
 const {
   pickerOpen,

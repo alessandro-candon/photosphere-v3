@@ -131,6 +131,19 @@ class AlbumRecord(BaseModel):
         return values
 
 
+class DeletedDatabase(RootModel[list[str]]):
+    """Soft-deleted media SHA-1 digest list stored in photosphere_deleted.json."""
+
+    @model_validator(mode="after")
+    def _verify_hashes(self) -> DeletedDatabase:
+        for digest in self.root:
+            if not SHA1_HEX_RE.match(digest):
+                raise ValueError(
+                    f"Deleted hash must be 40 lowercase hex chars: {digest!r}"
+                )
+        return self
+
+
 class SkippedEntry(BaseModel):
     """Audit entry recorded when moving a file into skipped/."""
 
@@ -158,13 +171,15 @@ class SkippedManifest(BaseModel):
 
 
 def validate_against_contract(
-    payload: object, kind: Literal["media", "kv", "albums"]
+    payload: object, kind: Literal["media", "kv", "albums", "deleted"]
 ) -> None:
     """Validate an already-parsed JSON object against strict v3 Pydantic models."""
     if kind == "media":
         MediaDatabase.model_validate(payload)
     elif kind == "kv":
         KeyValueDictionary.model_validate(payload)
+    elif kind == "deleted":
+        DeletedDatabase.model_validate(payload)
     else:
         for item in payload if isinstance(payload, list) else [payload]:
             AlbumRecord.model_validate(item)

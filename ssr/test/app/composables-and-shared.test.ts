@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useGalleryFilters } from '../../app/composables/useGalleryFilters'
 import { useMediaFeed } from '../../app/composables/useMediaFeed'
 import { useMediaLightbox } from '../../app/composables/useMediaLightbox'
+import { appendGalleryFilterParams } from '../../app/composables/usePhotosphereApi'
 import { useAuthStore } from '../../app/stores/auth'
 import { useFilterStore } from '../../app/stores/filters'
 import { useSelectionStore } from '../../app/stores/selection'
@@ -244,6 +245,16 @@ describe('useFilterStore & useGalleryFilters', () => {
     const third = scope3.run(() => useGalleryFilters())!
     expect(third.filters.value).toEqual({ q: 'IMG_001', searchField: 'filename' })
     scope3.stop()
+
+    // onlyDeleted filter round-trips through route query and appends to API URLSearchParams
+    setMockRoute({ path: '/', query: { onlyDeleted: 'true' } })
+    const scope4 = effectScope()
+    const fourth = scope4.run(() => useGalleryFilters())!
+    expect(fourth.filters.value).toEqual({ onlyDeleted: true })
+    const params = new URLSearchParams()
+    appendGalleryFilterParams(params, fourth.filters.value, { includeSpatial: true })
+    expect(params.get('onlyDeleted')).toBe('true')
+    scope4.stop()
   })
 
   it('manages search suggestions and location search state including errors', async () => {

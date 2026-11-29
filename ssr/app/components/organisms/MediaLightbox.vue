@@ -12,11 +12,28 @@
         class="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-black/50 px-3 sm:px-4"
       >
         <div class="min-w-0 flex-1">
-          <p class="truncate text-sm font-medium text-white">{{ item.fileName }}</p>
+          <div class="flex items-center gap-2">
+            <p class="truncate text-sm font-medium text-white">{{ item.fileName }}</p>
+            <Badge v-if="item.markedForDeletion" variant="destructive" class="shrink-0 text-[10px]">
+              Marked for deletion
+            </Badge>
+          </div>
           <p v-if="formattedDate" class="truncate text-xs text-white/70">{{ formattedDate }}</p>
         </div>
 
         <div class="flex items-center gap-1">
+          <Button
+            v-if="canEditAlbums"
+            variant="ghost"
+            size="icon"
+            class="text-white hover:bg-white/15 hover:text-white"
+            :aria-label="item.markedForDeletion ? 'Restore from deletion' : 'Mark for deletion'"
+            @click="emit('toggle-delete', item.hash, !item.markedForDeletion)"
+          >
+            <RotateCcw v-if="item.markedForDeletion" class="h-5 w-5" />
+            <Trash2 v-else class="h-5 w-5" />
+          </Button>
+
           <Button
             v-if="canEditAlbums"
             variant="ghost"
@@ -183,7 +200,17 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { ChevronLeft, ChevronRight, Download, FileText, FolderPlus, Info, X } from 'lucide-vue-next'
+import {
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  FileText,
+  FolderPlus,
+  Info,
+  RotateCcw,
+  Trash2,
+  X,
+} from 'lucide-vue-next'
 import { formatMediaDateTime } from '#shared/date'
 import Badge from '../ui/Badge.vue'
 import Button from '../ui/Button.vue'
@@ -205,6 +232,7 @@ const emit = defineEmits<{
   prev: []
   next: []
   'add-to-album': [hash: string]
+  'toggle-delete': [hash: string, mark: boolean]
 }>()
 
 const showInfo = ref(false)

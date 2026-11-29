@@ -8,6 +8,11 @@ import {
   validateAlbumsPayload,
 } from '../../server/utils/albums-cache'
 import {
+  getDeletedHashes,
+  invalidateDeletedCache,
+  validateDeletedPayload,
+} from '../../server/utils/deleted-cache'
+import {
   applyConfigToProcessEnv,
   loadPhotosphereConfig,
   resolvePhotosphereConfigPath,
@@ -33,6 +38,7 @@ describe('v3 JSON Database Contract Parity', () => {
   afterEach(() => {
     invalidateFileDatabaseCache()
     invalidateAlbumsCache()
+    invalidateDeletedCache()
     for (const dir of tempDirs.splice(0)) {
       rmSync(dir, { recursive: true, force: true })
     }
@@ -80,6 +86,10 @@ describe('v3 JSON Database Contract Parity', () => {
       resolve(CONTRACTS_FIXTURES_DIR, 'valid_albums.json'),
       'utf-8'
     )
+    const validDeletedRaw = readFileSync(
+      resolve(CONTRACTS_FIXTURES_DIR, 'valid_deleted.json'),
+      'utf-8'
+    )
 
     const fetchMock = vi.fn(async (url: string | URL | Request) => {
       const target = String(url)
@@ -95,6 +105,9 @@ describe('v3 JSON Database Contract Parity', () => {
       }
       if (target.includes('albums')) {
         return new Response(validAlbumsRaw, { status: 200 })
+      }
+      if (target.includes('deleted')) {
+        return new Response(validDeletedRaw, { status: 200 })
       }
       return new Response(validDbRaw, { status: 200 })
     }) as unknown as typeof fetch
@@ -121,9 +134,17 @@ describe('v3 JSON Database Contract Parity', () => {
     })
     expect(albums.length).toBeGreaterThan(0)
 
-    // Remote 404 on dictionaries and albums safely yields empty structures
+    const deleted = await getDeletedHashes('tok-123', {
+      dataBucket: 'test-data-standard',
+      mountedVolumePath: vol,
+      fetchImpl: fetchMock,
+    })
+    expect(deleted).toEqual(['a1b2c3d4e5f60718293a4b5c6d7e8f9012345678'])
+
+    // Remote 404 on dictionaries, albums, and deleted safely yields empty structures
     invalidateFileDatabaseCache()
     invalidateAlbumsCache()
+    invalidateDeletedCache()
     const volEmpty = mkdtempSync(resolve(tmpdir(), 'ps-db-empty-'))
     tempDirs.push(volEmpty)
     const fetch404 = vi.fn(
@@ -145,7 +166,15 @@ describe('v3 JSON Database Contract Parity', () => {
     })
     expect(emptyAlbums).toEqual([])
 
+    const emptyDeleted = await getDeletedHashes('tok-123', {
+      dataBucket: 'test-data-standard',
+      mountedVolumePath: volEmpty,
+      fetchImpl: fetch404,
+    })
+    expect(emptyDeleted).toEqual([])
+
     expect(() => validateAlbumsPayload('not-an-array')).toThrowError(/expected array/)
+    expect(() => validateDeletedPayload('not-an-array')).toThrowError(/expected array/)
     expect(() => validateMediaDatabasePayload(['not-an-object'])).toThrowError(/flat SHA-1/)
     expect(() => validateMediaDatabasePayload({ badkey: {} })).toThrowError(
       /40-char lowercase SHA-1/

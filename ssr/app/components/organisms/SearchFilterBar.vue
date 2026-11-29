@@ -160,6 +160,18 @@
         </button>
       </Badge>
 
+      <Badge v-if="filters.onlyDeleted" variant="secondary" class="gap-1.5 py-1 pl-2.5 pr-1.5">
+        <span>Marked for deletion</span>
+        <button
+          type="button"
+          aria-label="Remove marked-for-deletion filter"
+          class="rounded-full p-0.5 hover:bg-background/60"
+          @click="removeFilter('onlyDeleted')"
+        >
+          <X class="h-3 w-3" />
+        </button>
+      </Badge>
+
       <Button variant="ghost" size="sm" @click="clearAllFilters">Clear all</Button>
     </div>
 
@@ -205,6 +217,15 @@
             class="h-4 w-4 rounded border-border accent-primary"
           />
           <span>Only show items not in any album</span>
+        </label>
+
+        <label class="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm">
+          <input
+            v-model="draftOnlyDeleted"
+            type="checkbox"
+            class="h-4 w-4 rounded border-border accent-primary"
+          />
+          <span>Only show items marked for deletion</span>
         </label>
 
         <!-- OSM Location Search -->
@@ -317,6 +338,7 @@ const draftFileType = ref<string>(filters.value.fileType || '')
 const draftDateFrom = ref(filters.value.dateFrom || '')
 const draftDateTo = ref(filters.value.dateTo || '')
 const draftNotInAlbum = ref(Boolean(filters.value.notInAlbum))
+const draftOnlyDeleted = ref(Boolean(filters.value.onlyDeleted))
 const placeInput = ref(filters.value.place || '')
 const draftLat = ref<number | undefined>(filters.value.lat)
 const draftLng = ref<number | undefined>(filters.value.lng)
@@ -349,6 +371,7 @@ watch(
     draftDateFrom.value = next.dateFrom || ''
     draftDateTo.value = next.dateTo || ''
     draftNotInAlbum.value = Boolean(next.notInAlbum)
+    draftOnlyDeleted.value = Boolean(next.onlyDeleted)
     draftLat.value = next.lat
     draftLng.value = next.lng
     draftPlace.value = next.place
@@ -383,6 +406,7 @@ const activeFilterCount = computed(() => {
   if (filters.value.dateFrom || filters.value.dateTo) count += 1
   if (filters.value.lat !== undefined && filters.value.lng !== undefined) count += 1
   if (filters.value.notInAlbum) count += 1
+  if (filters.value.onlyDeleted) count += 1
   return count
 })
 
@@ -552,6 +576,7 @@ const applyDraftFilters = () => {
     dateFrom: draftDateFrom.value || undefined,
     dateTo: draftDateTo.value || undefined,
     notInAlbum: draftNotInAlbum.value || undefined,
+    onlyDeleted: draftOnlyDeleted.value || undefined,
     lat: draftLat.value,
     lng: draftLng.value,
     place: draftPlace.value,
@@ -562,7 +587,9 @@ const applyDraftFilters = () => {
   })
 }
 
-const removeFilter = (key: 'q' | 'fileType' | 'dates' | 'location' | 'notInAlbum') => {
+const removeFilter = (
+  key: 'q' | 'fileType' | 'dates' | 'location' | 'notInAlbum' | 'onlyDeleted'
+) => {
   const next: GalleryFilters = { ...filters.value }
   if (key === 'q') {
     next.q = undefined
@@ -581,6 +608,7 @@ const removeFilter = (key: 'q' | 'fileType' | 'dates' | 'location' | 'notInAlbum
     next.place = undefined
   }
   if (key === 'notInAlbum') next.notInAlbum = undefined
+  if (key === 'onlyDeleted') next.onlyDeleted = undefined
   void filterStore.applyFilters(next)
 }
 

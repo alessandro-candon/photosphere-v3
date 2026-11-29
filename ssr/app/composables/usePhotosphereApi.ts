@@ -47,6 +47,7 @@ export const appendGalleryFilterParams = (
   if (filters.memoryDate) params.set('memoryDate', filters.memoryDate)
   if (filters.album) params.set('album', filters.album)
   if (filters.notInAlbum) params.set('notInAlbum', 'true')
+  if (filters.onlyDeleted) params.set('onlyDeleted', 'true')
   if (options.includeSpatial && filters.lat !== undefined && filters.lng !== undefined) {
     params.set('lat', String(filters.lat))
     params.set('lng', String(filters.lng))
@@ -269,6 +270,21 @@ export const usePhotosphereApi = () => {
     )
   }
 
+  const getDeleted = async (): Promise<{ hashes: string[]; totalCount: number }> => {
+    return await requestJson<{ hashes: string[]; totalCount: number }>(API_ENDPOINTS.deleted)
+  }
+
+  const updateDeleted = async (patch: {
+    addHashes?: string[]
+    removeHashes?: string[]
+  }): Promise<{ hashes: string[]; totalCount: number }> => {
+    return await requestJson<{ hashes: string[]; totalCount: number }>(API_ENDPOINTS.deleted, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+    })
+  }
+
   const fetchDatabase = async (): Promise<DatabaseSnapshotResponse> => {
     const params = new URLSearchParams({ lang: preferredLang.value })
     return await requestJson<DatabaseSnapshotResponse>(`${API_ENDPOINTS.database}?${params}`)
@@ -300,6 +316,8 @@ export const usePhotosphereApi = () => {
     createAlbum,
     updateAlbum,
     deleteAlbum,
+    getDeleted,
+    updateDeleted,
     fetchDatabase,
     refreshDatabase,
   }

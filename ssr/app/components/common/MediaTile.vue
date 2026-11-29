@@ -22,18 +22,37 @@
       :src="item.thumbnailUrl"
       :alt="item.fileName"
       loading="lazy"
-      class="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+      :class="[
+        'h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]',
+        item.markedForDeletion ? 'grayscale opacity-75' : '',
+      ]"
       @error="imgFailed = true"
     />
 
     <div
       v-else
-      class="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-muted p-2 text-muted-foreground"
+      :class="[
+        'flex h-full w-full flex-col items-center justify-center gap-1.5 bg-muted p-2 text-muted-foreground',
+        item.markedForDeletion ? 'grayscale opacity-75' : '',
+      ]"
     >
       <Film v-if="item.fileType === 'VIDEO'" class="h-7 w-7" />
       <FileText v-else-if="item.fileType === 'FILE'" class="h-7 w-7" />
       <ImageOff v-else class="h-7 w-7" />
       <span class="max-w-full truncate px-1 text-[11px]">{{ item.fileName }}</span>
+    </div>
+
+    <!-- Soft-delete gray overlay with trash icon -->
+    <div
+      v-if="item.markedForDeletion"
+      aria-label="Marked for deletion"
+      class="pointer-events-none absolute inset-0 flex items-center justify-center bg-zinc-900/55"
+    >
+      <span
+        class="flex h-10 w-10 items-center justify-center rounded-full bg-zinc-800/90 text-white shadow-md ring-1 ring-white/25"
+      >
+        <Trash2 class="h-5 w-5" />
+      </span>
     </div>
 
     <!-- Selection checkbox (44x44 touch target, visible only during active selection) -->
@@ -71,7 +90,7 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, ref, watch } from 'vue'
-import { Check, FileText, Film, ImageOff, Video } from 'lucide-vue-next'
+import { Check, FileText, Film, ImageOff, Trash2, Video } from 'lucide-vue-next'
 import type { MediaGridItem } from '../../types'
 
 const LONG_PRESS_MS = 500

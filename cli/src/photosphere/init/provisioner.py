@@ -25,6 +25,7 @@ from photosphere.init.rest_client import GoogleRestClient, RestApiError
 from photosphere.pipeline.common import (
     ALBUMS_DB_FILENAME,
     CAPTIONS_DB_SUFFIX,
+    DELETED_DB_FILENAME,
     LABELS_DB_SUFFIX,
     MEDIA_DB_FILENAME,
 )
@@ -225,6 +226,7 @@ class BootstrapProvisioner:
             f"en_{LABELS_DB_SUFFIX}": b"{}",
             f"en_{CAPTIONS_DB_SUFFIX}": b"{}",
             ALBUMS_DB_FILENAME: b"[]",
+            DELETED_DB_FILENAME: b"[]",
         }
         if target_lang != "en":
             objects[f"{target_lang}_{LABELS_DB_SUFFIX}"] = b"{}"

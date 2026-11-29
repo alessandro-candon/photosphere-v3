@@ -82,6 +82,21 @@ export const useMediaLightbox = (options: UseMediaLightboxOptions) => {
     }
   }
 
+  const setMarkedForDeletion = (hashes: string[], marked: boolean) => {
+    const targetSet = new Set(hashes)
+    options.items.value = options.items.value.map((entry) =>
+      targetSet.has(entry.hash) ? { ...entry, markedForDeletion: marked } : entry
+    )
+    const nextCache = { ...detailCache.value }
+    for (const h of hashes) {
+      const cached = nextCache[h]
+      if (cached) {
+        nextCache[h] = { ...cached, markedForDeletion: marked }
+      }
+    }
+    detailCache.value = nextCache
+  }
+
   watch(preferredLang, () => {
     detailCache.value = {}
     const current = activeItem.value
@@ -101,5 +116,6 @@ export const useMediaLightbox = (options: UseMediaLightboxOptions) => {
     closeLightbox,
     prevItem,
     nextItem,
+    setMarkedForDeletion,
   }
 }
