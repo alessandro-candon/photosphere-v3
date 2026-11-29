@@ -120,8 +120,8 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser and sign
 
 | Type | Supported Extensions |
 | :--- | :--- |
-| **Images** | `.jpg`, `.jpeg`, `.png`, `.heic`, `.webp`, `.tif`, `.tiff` |
-| **Videos** | `.mp4`, `.m4v`, `.mov`, `.avi`, `.mpg` |
+| **Images** | `.jpg`, `.jpeg`, `.png`, `.heic`, `.webp`, `.tif`, `.tiff`, `.gif` |
+| **Videos** | `.mp4`, `.m4v`, `.mov`, `.avi`, `.mpg`, `.3gp` |
 
 - **Duplicates & unsupported files are never lost:** Exact duplicate files, unsupported file types, and filename collisions are moved safely into `./skipped/` and logged in `./skipped/skipped_manifest.json`.
 - **Near-duplicate photos** automatically reuse existing AI tags and captions to save time.

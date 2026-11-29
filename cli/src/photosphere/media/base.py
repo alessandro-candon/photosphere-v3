@@ -11,7 +11,7 @@ from photosphere.media.gps import encode_geohash
 from photosphere.models.database import FileType
 
 IMAGE_EXTENSIONS: frozenset[str] = frozenset(
-    {".png", ".jpg", ".jpeg", ".tiff", ".tif", ".heic", ".webp"}
+    {".png", ".jpg", ".jpeg", ".tiff", ".tif", ".heic", ".webp", ".gif"}
 )
 VIDEO_EXTENSIONS: frozenset[str] = frozenset(
     {".mp4", ".m4v", ".mov", ".avi", ".mpg", ".3gp"}
