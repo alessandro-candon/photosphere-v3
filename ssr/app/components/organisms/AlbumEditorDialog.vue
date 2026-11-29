@@ -1,21 +1,23 @@
 <template>
   <Dialog
     :open="open"
-    :title="mode === 'create' ? 'Create Album' : 'Rename Album'"
+    :title="mode === 'create' ? t('albums.editor.createTitle') : t('albums.editor.renameTitle')"
     :description="
-      mode === 'create' ? 'Enter a unique album name.' : 'Choose a new unique name for this album.'
+      mode === 'create'
+        ? t('albums.editor.createDescription')
+        : t('albums.editor.renameDescription')
     "
     @close="emit('close')"
   >
     <form class="space-y-4" @submit.prevent="onSubmit">
       <div class="space-y-1.5">
         <label for="album-name-input" class="text-xs font-medium text-muted-foreground">
-          Album name
+          {{ t('albums.editor.nameLabel') }}
         </label>
         <Input
           id="album-name-input"
           v-model="nameInput"
-          placeholder="e.g. Summer Trip 2026"
+          :placeholder="t('albums.editor.namePlaceholder')"
           :disabled="submitting"
         />
         <p v-if="validationError" class="text-xs text-destructive">
@@ -26,9 +28,17 @@
       <ErrorBanner v-if="error" :message="error" />
 
       <div class="flex flex-wrap justify-end gap-2">
-        <Button variant="outline" :disabled="submitting" @click="emit('close')"> Cancel </Button>
+        <Button variant="outline" :disabled="submitting" @click="emit('close')">
+          {{ t('common.cancel') }}
+        </Button>
         <Button type="submit" :disabled="submitting">
-          {{ submitting ? 'Saving...' : mode === 'create' ? 'Create' : 'Save Name' }}
+          {{
+            submitting
+              ? t('albums.editor.saving')
+              : mode === 'create'
+                ? t('common.create')
+                : t('albums.editor.saveName')
+          }}
         </Button>
       </div>
     </form>
@@ -37,10 +47,13 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { useAppI18n } from '../../i18n'
 import ErrorBanner from '../common/ErrorBanner.vue'
 import Button from '../ui/Button.vue'
 import Dialog from '../ui/Dialog.vue'
 import Input from '../ui/Input.vue'
+
+const { t } = useAppI18n()
 
 const props = withDefaults(
   defineProps<{
@@ -74,15 +87,15 @@ watch(
 const onSubmit = () => {
   const clean = nameInput.value.trim()
   if (!clean) {
-    validationError.value = 'Album name cannot be empty.'
+    validationError.value = t('albums.editor.emptyNameError')
     return
   }
   if (clean.length > 120) {
-    validationError.value = 'Album name must be 120 characters or fewer.'
+    validationError.value = t('albums.editor.maxLengthError')
     return
   }
   if (clean.includes('/') || clean.includes('\\')) {
-    validationError.value = 'Album name cannot contain slashes.'
+    validationError.value = t('albums.editor.slashError')
     return
   }
   validationError.value = ''

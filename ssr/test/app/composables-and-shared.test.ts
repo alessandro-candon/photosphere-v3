@@ -5,9 +5,13 @@ import { useGalleryFilters } from '../../app/composables/useGalleryFilters'
 import { useMediaFeed } from '../../app/composables/useMediaFeed'
 import { useMediaLightbox } from '../../app/composables/useMediaLightbox'
 import { appendGalleryFilterParams } from '../../app/composables/usePhotosphereApi'
+import { useAppI18n } from '../../app/i18n'
+import { en } from '../../app/i18n/locales/en'
+import { it as itMessages } from '../../app/i18n/locales/it'
 import { useAuthStore } from '../../app/stores/auth'
 import { useFilterStore } from '../../app/stores/filters'
 import { useSelectionStore } from '../../app/stores/selection'
+import { useSettingsStore } from '../../app/stores/settings'
 import type { GalleryFilters, MediaGridItem } from '../../app/types'
 import {
   formatCompactDate,
@@ -46,14 +50,18 @@ describe('Shared Date Helpers, useMediaFeed Race Cancellation & useMediaLightbox
     globalThis.fetch = originalFetch
   })
 
-  it('formats timestamps consistently across timeline, lightbox, and inspector modes', () => {
+  it('formats timestamps consistently across timeline, lightbox, and inspector modes in en and it', () => {
     expect(toEpochMilliseconds(1715248800)).toBe(1715248800000)
     expect(toEpochMilliseconds(1715248800000)).toBe(1715248800000)
     expect(formatUtcMonthDay(1715248800)).toBe('05-09')
     expect(formatTimelineDateGroup(null)).toBe('Undated')
+    expect(formatTimelineDateGroup(null, 'it')).toBe('Senza data')
     expect(formatMediaDateTime(null, null)).toBe('')
     expect(formatMediaDateTime(null, '2024-05-09')).toBe('2024-05-09')
     expect(formatCompactDate(null)).toBe('Unknown date')
+    expect(formatCompactDate(null, 'it')).toBe('Data sconosciuta')
+    expect(formatTimelineDateGroup(1715248800, 'it')).not.toBe('')
+    expect(formatCompactDate('2024-05-09T10:00:00Z', 'it')).toContain('2024')
   })
 
   it('cancels stale loadInitial requests via AbortController without clobbering loading state', async () => {
@@ -151,10 +159,48 @@ describe('Shared Date Helpers, useMediaFeed Race Cancellation & useMediaLightbox
     expect(detailFetchMock).toHaveBeenCalledTimes(2)
 
     // Changing language clears detailCache and re-fetches active item
-    authStore.setPreferredLang('it')
+    useSettingsStore().setLocale('it')
     await new Promise((r) => setTimeout(r, 10))
     expect(lightbox.activeDetail.value?.labels).toEqual(['cane'])
     expect(detailFetchMock).toHaveBeenCalledTimes(3)
+  })
+})
+
+const collectKeyPaths = (obj: Record<string, unknown>, prefix = ''): string[] => {
+  const keys: string[] = []
+  for (const [k, v] of Object.entries(obj)) {
+    const path = prefix ? `${prefix}.${k}` : k
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      keys.push(...collectKeyPaths(v as Record<string, unknown>, path))
+    } else {
+      keys.push(path)
+    }
+  }
+  return keys.sort()
+}
+
+describe('i18n catalogs & reactive locale switching', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+
+  it('maintains 100% key parity between en and it dictionaries and updates translations reactively', () => {
+    expect(collectKeyPaths(en)).toEqual(collectKeyPaths(itMessages))
+
+    const settingsStore = useSettingsStore()
+    const { t, locale } = useAppI18n()
+
+    expect(locale.value).toBe('en')
+    expect(t('nav.photos')).toBe('Photos')
+    expect(t('albums.itemCount', { count: 1 }, 1)).toBe('1 item')
+    expect(t('albums.itemCount', { count: 3 }, 3)).toBe('3 items')
+
+    settingsStore.setLocale('it')
+    expect(locale.value).toBe('it')
+    expect(t('nav.photos')).toBe('Foto')
+    expect(t('settings.title')).toBe('Impostazioni')
+    expect(t('albums.itemCount', { count: 1 }, 1)).toBe('1 elemento')
+    expect(t('albums.itemCount', { count: 3 }, 3)).toBe('3 elementi')
   })
 })
 

@@ -4,7 +4,9 @@
     class="fixed inset-x-3 bottom-20 z-40 mx-auto flex max-w-xl items-center justify-between gap-2 rounded-xl border border-border bg-surface-elevated px-4 py-2.5 shadow-lg md:bottom-5"
   >
     <div class="flex items-center gap-2">
-      <Badge variant="default">{{ selectedCount }} selected</Badge>
+      <Badge variant="default">
+        {{ t('gallery.selection.selectedCount', { count: selectedCount }) }}
+      </Badge>
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
@@ -15,7 +17,7 @@
         @click="emit('add-to-album')"
       >
         <FolderPlus class="h-4 w-4" />
-        <span>Add to Album</span>
+        <span>{{ t('gallery.selection.addToAlbum') }}</span>
       </Button>
 
       <Button
@@ -26,32 +28,22 @@
         @click="emit('remove-from-album')"
       >
         <Trash2 class="h-4 w-4" />
-        <span>Remove from Album</span>
+        <span>{{ t('gallery.selection.removeFromAlbum') }}</span>
       </Button>
 
-      <Button
-        variant="destructive"
-        size="sm"
-        :disabled="submitting"
-        @click="emit('mark-delete')"
-      >
+      <Button variant="destructive" size="sm" :disabled="submitting" @click="emit('mark-delete')">
         <Trash2 class="h-4 w-4" />
-        <span>Mark for Deletion</span>
+        <span>{{ t('gallery.selection.markForDeletion') }}</span>
       </Button>
 
-      <Button
-        variant="outline"
-        size="sm"
-        :disabled="submitting"
-        @click="emit('unmark-delete')"
-      >
+      <Button variant="outline" size="sm" :disabled="submitting" @click="emit('unmark-delete')">
         <RotateCcw class="h-4 w-4" />
-        <span>Restore</span>
+        <span>{{ t('gallery.selection.restore') }}</span>
       </Button>
 
       <Button variant="ghost" size="sm" :disabled="submitting" @click="emit('clear')">
         <X class="h-4 w-4" />
-        <span>Clear</span>
+        <span>{{ t('gallery.selection.clear') }}</span>
       </Button>
     </div>
   </div>
@@ -59,8 +51,11 @@
 
 <script setup lang="ts">
 import { FolderPlus, RotateCcw, Trash2, X } from 'lucide-vue-next'
+import { useAppI18n } from '../../i18n'
 import Badge from '../ui/Badge.vue'
 import Button from '../ui/Button.vue'
+
+const { t } = useAppI18n()
 
 withDefaults(
   defineProps<{

@@ -7,9 +7,9 @@
         <Camera class="h-6 w-6" />
       </div>
 
-      <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">Photosphere</h1>
+      <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">{{ t('common.appName') }}</h1>
       <p class="mt-1.5 text-sm text-muted-foreground">
-        Sign in with an allowlisted Google account to browse your photo archive.
+        {{ t('auth.loginPrompt') }}
       </p>
 
       <div v-if="error" class="mt-4 text-left">
@@ -17,7 +17,7 @@
       </div>
 
       <Button class="mt-6 w-full" size="lg" :disabled="loading" @click="emit('sign-in')">
-        {{ loading ? 'Signing in...' : 'Sign in with Google' }}
+        {{ loading ? t('auth.signingIn') : t('auth.signInWithGoogle') }}
       </Button>
     </Card>
   </div>
@@ -25,9 +25,12 @@
 
 <script setup lang="ts">
 import { Camera } from 'lucide-vue-next'
+import { useAppI18n } from '../../i18n'
 import ErrorBanner from '../common/ErrorBanner.vue'
 import Button from '../ui/Button.vue'
 import Card from '../ui/Card.vue'
+
+const { t } = useAppI18n()
 
 defineProps<{
   loading: boolean

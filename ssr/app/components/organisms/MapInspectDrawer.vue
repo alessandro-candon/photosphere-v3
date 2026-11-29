@@ -1,25 +1,27 @@
 <template>
   <aside
-    aria-label="Area media inspector"
+    :aria-label="t('map.inspector.aria')"
     class="pointer-events-auto absolute inset-x-2 bottom-2 z-10 flex max-h-[58%] flex-col overflow-hidden rounded-xl border border-border bg-surface/95 shadow-xl backdrop-blur-md md:inset-x-auto md:inset-y-3 md:right-3 md:max-h-none md:w-96"
   >
     <!-- Header -->
     <div class="flex items-start justify-between gap-2 border-b border-border px-3.5 py-3">
       <div class="min-w-0 space-y-0.5">
         <div class="flex items-center gap-2">
-          <h2 class="text-sm font-semibold text-foreground">Area Inspector</h2>
-          <Badge variant="secondary">{{ totalCount }} found</Badge>
+          <h2 class="text-sm font-semibold text-foreground">{{ t('map.inspector.title') }}</h2>
+          <Badge variant="secondary">
+            {{ t('map.inspector.foundCount', { count: totalCount }) }}
+          </Badge>
         </div>
         <p class="truncate text-xs text-muted-foreground">
           {{ centerLat.toFixed(4) }}, {{ centerLng.toFixed(4) }} ·
-          {{ formatRadius(radiusKm) }} radius
+          {{ t('map.inspector.radiusSummary', { radius: formatRadius(radiusKm) }) }}
         </p>
       </div>
 
       <Button
         variant="ghost"
         size="icon"
-        aria-label="Close area inspector"
+        :aria-label="t('map.inspector.closeAria')"
         class="h-8 w-8 shrink-0"
         @click="emit('close')"
       >
@@ -52,9 +54,9 @@
         class="flex flex-col items-center justify-center py-8 text-center"
       >
         <MapPinOff class="mb-2 h-8 w-8 text-muted-foreground" />
-        <p class="text-sm font-medium text-foreground">No media in this area</p>
+        <p class="text-sm font-medium text-foreground">{{ t('map.inspector.emptyTitle') }}</p>
         <p class="mt-1 text-xs text-muted-foreground">
-          Click another hotspot or zoom out to widen the search radius.
+          {{ t('map.inspector.emptyDescription') }}
         </p>
       </div>
 
@@ -72,7 +74,7 @@
           <button
             type="button"
             class="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            :aria-label="`Open ${item.fileName}`"
+            :aria-label="t('gallery.tile.openItem', { name: item.fileName })"
             @click="emit('open-lightbox', index)"
           >
             <img
@@ -105,7 +107,7 @@
               v-if="item.fileType === 'VIDEO'"
               class="absolute bottom-1 right-1 rounded bg-black/70 px-1 py-0.5 text-[9px] font-semibold text-white"
             >
-              VID
+              {{ t('map.inspector.videoShort') }}
             </span>
           </button>
 
@@ -118,7 +120,7 @@
               {{ item.fileName }}
             </button>
             <p class="truncate text-[11px] text-muted-foreground">
-              {{ formatCompactDate(item.createdAt) }}
+              {{ formatCompactDate(item.createdAt, locale) }}
             </p>
             <div class="flex flex-wrap items-center gap-1">
               <Badge
@@ -132,7 +134,7 @@
                 {{ item.geohash.slice(0, 6) }}
               </Badge>
               <Badge v-if="item.markedForDeletion" variant="destructive" class="text-[10px]">
-                Pending delete
+                {{ t('map.inspector.pendingDelete') }}
               </Badge>
             </div>
           </div>
@@ -140,7 +142,7 @@
           <Button
             variant="ghost"
             size="icon"
-            :aria-label="`Pin ${item.fileName} on map`"
+            :aria-label="t('map.inspector.pinAria', { name: item.fileName })"
             :class="
               pinnedHash === item.hash
                 ? 'h-8 w-8 shrink-0 text-primary bg-primary/15'
@@ -161,7 +163,11 @@
             :disabled="loadingMore"
             @click="emit('load-more')"
           >
-            {{ loadingMore ? 'Loading more...' : `Load more (${items.length} / ${totalCount})` }}
+            {{
+              loadingMore
+                ? t('common.loadingMore')
+                : t('map.inspector.loadMore', { loaded: items.length, total: totalCount })
+            }}
           </Button>
         </div>
       </div>
@@ -172,11 +178,14 @@
 <script setup lang="ts">
 import { FileText, Film, MapPin, MapPinOff, Trash2, X } from 'lucide-vue-next'
 import { formatCompactDate } from '#shared/date'
+import { useAppI18n } from '../../i18n'
 import ErrorBanner from '../common/ErrorBanner.vue'
 import Badge from '../ui/Badge.vue'
 import Button from '../ui/Button.vue'
 import Skeleton from '../ui/Skeleton.vue'
 import type { MediaGridItem } from '../../types'
+
+const { t, locale } = useAppI18n()
 
 defineProps<{
   items: MediaGridItem[]

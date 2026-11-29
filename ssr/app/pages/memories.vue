@@ -1,8 +1,8 @@
 <template>
   <div>
     <PageHeader
-      title="Memories"
-      :subtitle="`On This Day · ${formattedDateLabel}`"
+      :title="t('memories.title')"
+      :subtitle="t('memories.subtitle', { date: formattedDateLabel })"
       hide-title-on-mobile
     />
 
@@ -30,8 +30,8 @@
     <EmptyState
       v-if="!loading && items.length === 0 && !errorMessage"
       icon="heart"
-      title="No memories for this day"
-      :description="`No photos or videos were captured on ${formattedDateLabel} in previous years.`"
+      :title="t('memories.emptyTitle')"
+      :description="t('memories.emptyDescription', { date: formattedDateLabel })"
     />
 
     <MediaLightbox
@@ -76,11 +76,16 @@ import MediaTimelineGrid from '../components/organisms/MediaTimelineGrid.vue'
 import PageHeader from '../components/organisms/PageHeader.vue'
 import { useAlbumPicker } from '../composables/useAlbumPicker'
 import { useMediaFeed } from '../composables/useMediaFeed'
+import { useAppI18n } from '../i18n'
 import { useAuthStore } from '../stores/auth'
+import { useSettingsStore } from '../stores/settings'
 
 const route = useRoute()
 const authStore = useAuthStore()
+const settingsStore = useSettingsStore()
+const { t } = useAppI18n()
 const { canEditAlbums } = storeToRefs(authStore)
+const { locale } = storeToRefs(settingsStore)
 
 const emptySelection = new Set<string>()
 
@@ -101,7 +106,7 @@ const formattedDateLabel = computed(() => {
   if (Number.isNaN(date.getTime())) {
     return activeMonthDay.value
   }
-  return date.toLocaleDateString(undefined, {
+  return date.toLocaleDateString(locale.value === 'it' ? 'it-IT' : 'en-US', {
     month: 'long',
     day: 'numeric',
     timeZone: 'UTC',

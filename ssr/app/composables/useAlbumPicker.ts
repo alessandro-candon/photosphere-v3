@@ -1,8 +1,10 @@
 import { ref } from 'vue'
+import { useAppI18n } from '../i18n'
 import type { AlbumSummary } from '../types'
 import { usePhotosphereApi } from './usePhotosphereApi'
 
 export const useAlbumPicker = () => {
+  const { t } = useAppI18n()
   const { listAlbums, createAlbum, updateAlbum } = usePhotosphereApi()
 
   const pickerOpen = ref(false)
@@ -22,7 +24,7 @@ export const useAlbumPicker = () => {
       const response = await listAlbums(1, 100)
       albums.value = response.items
     } catch (error) {
-      pickerError.value = error instanceof Error ? error.message : 'Failed to load albums'
+      pickerError.value = error instanceof Error ? error.message : t('errors.loadAlbums')
     } finally {
       albumsLoading.value = false
     }
@@ -42,7 +44,7 @@ export const useAlbumPicker = () => {
       closePicker()
       onSuccess?.()
     } catch (error) {
-      pickerError.value = error instanceof Error ? error.message : 'Failed to update album'
+      pickerError.value = error instanceof Error ? error.message : t('errors.updateAlbum')
     } finally {
       submitting.value = false
     }
@@ -56,7 +58,7 @@ export const useAlbumPicker = () => {
       closePicker()
       onSuccess?.()
     } catch (error) {
-      pickerError.value = error instanceof Error ? error.message : 'Failed to create album'
+      pickerError.value = error instanceof Error ? error.message : t('errors.createAlbum')
     } finally {
       submitting.value = false
     }

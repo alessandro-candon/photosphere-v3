@@ -1,6 +1,8 @@
 import { getCurrentScope, onScopeDispose, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
+import { useAppI18n } from '../i18n'
 import { useAuthStore } from '../stores/auth'
+import { useSettingsStore } from '../stores/settings'
 import type { GalleryFilters, MediaGridItem } from '../types'
 import { useMediaLightbox } from './useMediaLightbox'
 import { PhotosphereApiError, usePhotosphereApi } from './usePhotosphereApi'
@@ -10,7 +12,10 @@ const isAbortError = (error: unknown): boolean =>
 
 export const useMediaFeed = (getFilters: () => GalleryFilters, pageSize = 50) => {
   const authStore = useAuthStore()
-  const { initialized, isAuthenticated, preferredLang } = storeToRefs(authStore)
+  const settingsStore = useSettingsStore()
+  const { t } = useAppI18n()
+  const { initialized, isAuthenticated } = storeToRefs(authStore)
+  const { locale: preferredLang } = storeToRefs(settingsStore)
   const { listFiles, updateDeleted } = usePhotosphereApi()
 
   const items = ref<MediaGridItem[]>([])
@@ -58,7 +63,7 @@ export const useMediaFeed = (getFilters: () => GalleryFilters, pageSize = 50) =>
     } catch (error) {
       if (isAbortError(error)) return
       if (activeInitialController !== controller) return
-      errorMessage.value = error instanceof Error ? error.message : 'Failed to load media'
+      errorMessage.value = error instanceof Error ? error.message : t('errors.loadMedia')
       errorRequestId.value = error instanceof PhotosphereApiError ? error.requestId : undefined
     } finally {
       if (activeInitialController === controller) {
@@ -89,7 +94,7 @@ export const useMediaFeed = (getFilters: () => GalleryFilters, pageSize = 50) =>
     } catch (error) {
       if (isAbortError(error)) return
       if (activeMoreController !== controller) return
-      errorMessage.value = error instanceof Error ? error.message : 'Failed to load more media'
+      errorMessage.value = error instanceof Error ? error.message : t('errors.loadMoreMedia')
       errorRequestId.value = error instanceof PhotosphereApiError ? error.requestId : undefined
     } finally {
       if (activeMoreController === controller) {

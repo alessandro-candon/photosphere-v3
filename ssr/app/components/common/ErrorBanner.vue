@@ -8,17 +8,22 @@
       <div class="min-w-0">
         <p class="font-medium">{{ message }}</p>
         <p v-if="requestId" class="mt-0.5 font-mono text-xs opacity-80">
-          Request ID: {{ requestId }}
+          {{ t('common.requestId', { id: requestId }) }}
         </p>
       </div>
     </div>
-    <Button v-if="retryable" variant="outline" size="sm" @click="emit('retry')"> Retry </Button>
+    <Button v-if="retryable" variant="outline" size="sm" @click="emit('retry')">
+      {{ t('common.retry') }}
+    </Button>
   </div>
 </template>
 
 <script setup lang="ts">
 import { AlertCircle } from 'lucide-vue-next'
+import { useAppI18n } from '../../i18n'
 import Button from '../ui/Button.vue'
+
+const { t } = useAppI18n()
 
 withDefaults(
   defineProps<{

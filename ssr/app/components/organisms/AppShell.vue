@@ -4,7 +4,7 @@
       <!-- Desktop left navigation rail -->
       <aside
         class="hidden md:fixed md:inset-y-0 md:left-0 md:z-30 md:flex md:w-20 lg:w-56 md:flex-col border-r border-border bg-surface"
-        aria-label="Primary navigation"
+        :aria-label="t('nav.primaryAria')"
       >
         <div class="flex h-16 items-center gap-2.5 border-b border-border px-4">
           <NuxtLink
@@ -16,7 +16,9 @@
             >
               <Camera class="h-5 w-5" />
             </span>
-            <span class="hidden lg:inline text-base font-semibold tracking-tight">Photosphere</span>
+            <span class="hidden lg:inline text-base font-semibold tracking-tight">
+              {{ t('common.appName') }}
+            </span>
           </NuxtLink>
         </div>
 
@@ -43,7 +45,12 @@
           </div>
           <div class="flex flex-col lg:flex-row items-center justify-between gap-1.5">
             <ThemeToggle :theme="theme" @toggle="emit('toggle-theme')" />
-            <Button variant="ghost" size="icon" aria-label="Sign out" @click="emit('logout')">
+            <Button
+              variant="ghost"
+              size="icon"
+              :aria-label="t('nav.signOut')"
+              @click="emit('logout')"
+            >
               <LogOut class="h-4 w-4" />
             </Button>
           </div>
@@ -60,12 +67,17 @@
           >
             <Camera class="h-4 w-4" />
           </span>
-          <span class="text-base font-semibold tracking-tight">Photosphere</span>
+          <span class="text-base font-semibold tracking-tight">{{ t('common.appName') }}</span>
         </NuxtLink>
 
         <div class="flex items-center gap-1">
           <ThemeToggle :theme="theme" @toggle="emit('toggle-theme')" />
-          <Button variant="ghost" size="icon" aria-label="Sign out" @click="emit('logout')">
+          <Button
+            variant="ghost"
+            size="icon"
+            :aria-label="t('nav.signOut')"
+            @click="emit('logout')"
+          >
             <LogOut class="h-4 w-4" />
           </Button>
         </div>
@@ -81,7 +93,7 @@
       <!-- Mobile fixed bottom navigation bar -->
       <nav
         class="fixed inset-x-0 bottom-0 z-30 flex h-16 items-center justify-around border-t border-border bg-surface/95 backdrop-blur-sm md:hidden"
-        aria-label="Mobile navigation"
+        :aria-label="t('nav.mobileAria')"
       >
         <NuxtLink
           v-for="item in navItems"
@@ -111,6 +123,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import {
   Camera,
   FolderHeart,
@@ -120,6 +133,7 @@ import {
   Settings,
   Sparkles,
 } from 'lucide-vue-next'
+import { useAppI18n } from '../../i18n'
 import ThemeToggle from '../common/ThemeToggle.vue'
 import Button from '../ui/Button.vue'
 
@@ -135,13 +149,15 @@ const emit = defineEmits<{
   'toggle-theme': []
 }>()
 
-const navItems = [
-  { to: '/', label: 'Photos', icon: Images },
-  { to: '/memories', label: 'Memories', icon: Sparkles },
-  { to: '/albums', label: 'Albums', icon: FolderHeart },
-  { to: '/map', label: 'Map', icon: MapIcon },
-  { to: '/settings', label: 'Settings', icon: Settings },
-] as const
+const { t } = useAppI18n()
+
+const navItems = computed(() => [
+  { to: '/', label: t('nav.photos'), icon: Images },
+  { to: '/memories', label: t('nav.memories'), icon: Sparkles },
+  { to: '/albums', label: t('nav.albums'), icon: FolderHeart },
+  { to: '/map', label: t('nav.map'), icon: MapIcon },
+  { to: '/settings', label: t('nav.settings'), icon: Settings },
+])
 
 const isRouteActive = (target: string): boolean => {
   if (target === '/') {

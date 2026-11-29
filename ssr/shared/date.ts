@@ -1,3 +1,7 @@
+export type DateLocale = 'en' | 'it'
+
+const resolveIntlLocale = (locale: DateLocale): string => (locale === 'it' ? 'it-IT' : 'en-US')
+
 export const toEpochMilliseconds = (timestamp: number): number =>
   Math.abs(timestamp) < 1e11 ? timestamp * 1000 : timestamp
 
@@ -20,14 +24,17 @@ export const formatUtcMonthDay = (timestamp: number): string | null => {
 }
 
 /**
- * Day-section grouping key for MediaTimelineGrid (date-only + 'Undated' fallback).
+ * Day-section grouping key for MediaTimelineGrid (date-only + localized 'Undated' fallback).
  */
-export const formatTimelineDateGroup = (timestamp: number | null | undefined): string => {
+export const formatTimelineDateGroup = (
+  timestamp: number | null | undefined,
+  locale: DateLocale = 'en'
+): string => {
   const date = toValidDate(timestamp)
   if (!date) {
-    return 'Undated'
+    return locale === 'it' ? 'Senza data' : 'Undated'
   }
-  return date.toLocaleDateString(undefined, {
+  return date.toLocaleDateString(resolveIntlLocale(locale), {
     weekday: 'short',
     year: 'numeric',
     month: 'short',
@@ -40,23 +47,27 @@ export const formatTimelineDateGroup = (timestamp: number | null | undefined): s
  */
 export const formatMediaDateTime = (
   timestamp: number | null | undefined,
-  fallbackIso?: string | null
+  fallbackIso?: string | null,
+  locale: DateLocale = 'en'
 ): string => {
   const date = toValidDate(timestamp)
   if (!date) {
     return fallbackIso || ''
   }
-  return date.toLocaleString()
+  return date.toLocaleString(resolveIntlLocale(locale))
 }
 
 /**
- * Compact date string for MapInspectDrawer cards (returns 'Unknown date' when missing).
+ * Compact date string for MapInspectDrawer cards (returns localized 'Unknown date' when missing).
  */
-export const formatCompactDate = (iso: string | null | undefined): string => {
-  if (!iso) return 'Unknown date'
+export const formatCompactDate = (
+  iso: string | null | undefined,
+  locale: DateLocale = 'en'
+): string => {
+  if (!iso) return locale === 'it' ? 'Data sconosciuta' : 'Unknown date'
   const parsed = new Date(iso)
   if (Number.isNaN(parsed.getTime())) return iso
-  return parsed.toLocaleDateString(undefined, {
+  return parsed.toLocaleDateString(resolveIntlLocale(locale), {
     year: 'numeric',
     month: 'short',
     day: 'numeric',

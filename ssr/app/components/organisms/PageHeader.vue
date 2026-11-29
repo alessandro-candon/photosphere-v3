@@ -9,7 +9,7 @@
       <NuxtLink
         v-if="backTo"
         :to="backTo"
-        aria-label="Go back"
+        :aria-label="t('common.goBack')"
         class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border bg-surface text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <ArrowLeft class="h-4 w-4" />
@@ -48,7 +48,10 @@
 <script setup lang="ts">
 import { computed, useSlots } from 'vue'
 import { ArrowLeft } from 'lucide-vue-next'
+import { useAppI18n } from '../../i18n'
 import Badge from '../ui/Badge.vue'
+
+const { t } = useAppI18n()
 
 const props = withDefaults(
   defineProps<{

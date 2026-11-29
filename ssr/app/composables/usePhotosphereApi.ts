@@ -3,6 +3,7 @@ import { storeToRefs } from 'pinia'
 import { useNuxtApp } from '#imports'
 import { API_ENDPOINTS } from '../constants/api'
 import { useAuthStore } from '../stores/auth'
+import { useSettingsStore } from '../stores/settings'
 import type {
   AlbumSummary,
   DatabaseSnapshotResponse,
@@ -71,7 +72,9 @@ const extractErrorMessage = async (response: Response): Promise<string> => {
 export const usePhotosphereApi = () => {
   const nuxtApp = useNuxtApp()
   const authStore = useAuthStore()
-  const { idToken, preferredLang } = storeToRefs(authStore)
+  const settingsStore = useSettingsStore()
+  const { idToken } = storeToRefs(authStore)
+  const { locale: preferredLang } = storeToRefs(settingsStore)
 
   const syncMediaSession = async (tokenOverride?: string): Promise<void> => {
     const token = tokenOverride || idToken.value

@@ -30,7 +30,7 @@
                 <img
                   v-if="album.coverThumbnails[idx - 1]"
                   :src="album.coverThumbnails[idx - 1]"
-                  :alt="`${album.name} preview ${idx}`"
+                  :alt="t('albums.previewAlt', { name: album.name, index: idx })"
                   loading="lazy"
                   class="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
                 />
@@ -53,7 +53,7 @@
           >
             <h2 class="truncate text-base font-medium text-foreground">{{ album.name }}</h2>
             <p class="mt-0.5 text-xs text-muted-foreground">
-              {{ album.totalFiles }} {{ album.totalFiles === 1 ? 'item' : 'items' }}
+              {{ t('albums.itemCount', { count: album.totalFiles }, album.totalFiles) }}
             </p>
           </button>
 
@@ -61,7 +61,7 @@
             <Button
               variant="ghost"
               size="icon"
-              :aria-label="`Rename ${album.name}`"
+              :aria-label="t('albums.renameNamedAria', { name: album.name })"
               @click="emit('rename', album.name)"
             >
               <Pencil class="h-4 w-4" />
@@ -70,7 +70,7 @@
               variant="ghost"
               size="icon"
               class="text-destructive hover:text-destructive"
-              :aria-label="`Delete ${album.name}`"
+              :aria-label="t('albums.deleteNamedAria', { name: album.name })"
               @click="emit('delete', album.name)"
             >
               <Trash2 class="h-4 w-4" />
@@ -84,10 +84,13 @@
 
 <script setup lang="ts">
 import { FolderHeart, Pencil, Trash2 } from 'lucide-vue-next'
+import { useAppI18n } from '../../i18n'
 import Button from '../ui/Button.vue'
 import Card from '../ui/Card.vue'
 import Skeleton from '../ui/Skeleton.vue'
 import type { AlbumSummary } from '../../types'
+
+const { t } = useAppI18n()
 
 defineProps<{
   albums: AlbumSummary[]
