@@ -22,9 +22,11 @@ def test_compute_sha1_and_classify_media_type(tmp_path: Path) -> None:
     assert compute_sha1(sample) == hashlib.sha1(payload).hexdigest()
 
     assert classify_media_type(Path("IMG.HEIC")) == FileType.IMAGE
+    assert classify_media_type(Path("anim.GIF")) == FileType.IMAGE
     assert classify_media_type(Path("clip.MOV")) == FileType.VIDEO
     assert classify_media_type(Path("clip.3GP")) == FileType.VIDEO
     assert classify_media_type(Path("notes.txt")) is None
+    assert classify_media_type(Path(".DS_Store")) is None
 
 
 def test_media_metadata_properties_and_decode_error(tmp_path: Path) -> None:

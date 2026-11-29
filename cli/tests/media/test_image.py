@@ -119,3 +119,40 @@ def test_process_for_ingest_single_pass_cascade_and_skip_thumbnail(
     assert no_thumb_meta.thumbnail_path is None
     assert no_ai is None
     assert not (thumb_dir / "no_thumb").exists()
+
+
+def test_image_processor_handles_animated_gif(tmp_path: Path) -> None:
+    gif_path = tmp_path / "input" / "anim.gif"
+    gif_path.parent.mkdir(parents=True, exist_ok=True)
+    frame1 = Image.new("P", (400, 200), color=1)
+    frame2 = Image.new("P", (400, 200), color=2)
+    frame1.save(
+        gif_path,
+        format="GIF",
+        save_all=True,
+        append_images=[frame2],
+        duration=100,
+        loop=0,
+    )
+
+    processor = ImageProcessor()
+    thumb_dir = tmp_path / "thumbs"
+    meta, ai_image = processor.process_for_ingest(
+        gif_path,
+        thumb_dir,
+        ai_max_image_size=378,
+    )
+    assert meta.file_type == FileType.IMAGE
+    assert meta.average_hash is not None
+    assert len(meta.average_hash) == 64
+    assert meta.thumbnail_path is not None and meta.thumbnail_path.exists()
+    with Image.open(meta.thumbnail_path) as thumb:
+        assert thumb.format == "JPEG"
+        assert thumb.mode == "RGB"
+        assert thumb.size == (280, 140)
+    assert ai_image is not None
+    try:
+        assert ai_image.mode == "RGB"
+        assert ai_image.size == (378, 189)
+    finally:
+        ai_image.close()
