@@ -35,6 +35,7 @@ const parseSearchField = (value: unknown): SearchFieldMode | undefined => {
   const raw = firstString(value)?.toLowerCase()
   if (raw === 'labels' || raw === 'tags') return 'labels'
   if (raw === 'captions') return 'captions'
+  if (raw === 'filename' || raw === 'filenames') return 'filename'
   return undefined
 }
 
@@ -176,7 +177,7 @@ export const useFilterStore = defineStore('filters', () => {
     suggestionSeq += 1
     const seq = suggestionSeq
 
-    if (!q.trim()) {
+    if (!q.trim() || field === 'filename') {
       suggestions.value = []
       return
     }

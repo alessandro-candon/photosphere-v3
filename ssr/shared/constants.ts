@@ -1,6 +1,6 @@
 export type MediaFileType = 'FILE' | 'IMAGE' | 'VIDEO'
 export type GeohashPrecision = 2 | 3 | 4 | 5 | 6
-export type SearchFieldMode = 'labels' | 'captions'
+export type SearchFieldMode = 'labels' | 'captions' | 'filename'
 export type MediaSortOrder = 'date' | 'distance'
 export type BasemapStyle = 'dark' | 'light' | 'satellite'
 export type HeatmapDataMode = 'geohash' | 'raw'

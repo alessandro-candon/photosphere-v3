@@ -15,7 +15,7 @@ export default defineEventHandler(async (event) => {
   const query = getQuery(event)
   const field = parseSearchFieldParam(query.field, 'field')
   const rawQ = typeof query.q === 'string' ? query.q.trim() : ''
-  if (!rawQ) {
+  if (!rawQ || field === 'filename') {
     return { suggestions: [] as SearchSuggestionItem[] }
   }
 

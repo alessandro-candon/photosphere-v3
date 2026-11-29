@@ -1,16 +1,17 @@
 <template>
   <div class="mb-4 space-y-2.5">
     <div class="flex items-center gap-1.5 sm:gap-2">
-      <!-- Scope Selector (Tags vs Captions) -->
+      <!-- Scope Selector (Tags vs Captions vs Filename) -->
       <Select
         id="search-field-select"
         :model-value="selectedField"
         aria-label="Search scope"
-        class="w-24 sm:w-28 shrink-0 px-2 text-xs sm:text-sm"
+        class="w-26 sm:w-30 shrink-0 px-2 text-xs sm:text-sm"
         @update:model-value="onFieldChange"
       >
         <option value="labels">Tags</option>
         <option value="captions">Captions</option>
+        <option value="filename">Filename</option>
       </Select>
 
       <!-- Search box + autocomplete suggestions -->
@@ -21,12 +22,12 @@
         <Input
           :model-value="searchText"
           type="search"
-          :placeholder="selectedField === 'captions' ? 'Search captions...' : 'Search tags...'"
-          :aria-label="selectedField === 'captions' ? 'Search captions' : 'Search tags'"
+          :placeholder="searchPlaceholder"
+          :aria-label="searchAriaLabel"
           class="pl-9 pr-9"
           @update:model-value="onSearchInput"
           @keydown.enter.prevent="submitSearch"
-          @focus="suggestionsOpen = true"
+          @focus="suggestionsOpen = selectedField !== 'filename'"
         />
         <button
           v-if="searchText"
@@ -357,11 +358,24 @@ watch(
   { deep: true }
 )
 
-const activeScopeLabel = computed(() =>
-  filters.value.searchField === 'captions' || filters.value.captionIndex !== undefined
-    ? 'Captions'
-    : 'Tags'
-)
+const SEARCH_FIELD_LABELS: Record<SearchFieldMode, { scope: string; aria: string; placeholder: string }> = {
+  labels: { scope: 'Tags', aria: 'Search tags', placeholder: 'Search tags...' },
+  captions: { scope: 'Captions', aria: 'Search captions', placeholder: 'Search captions...' },
+  filename: { scope: 'Filename', aria: 'Search filenames', placeholder: 'Search filenames...' },
+}
+
+const searchPlaceholder = computed(() => SEARCH_FIELD_LABELS[selectedField.value].placeholder)
+const searchAriaLabel = computed(() => SEARCH_FIELD_LABELS[selectedField.value].aria)
+
+const activeScopeLabel = computed(() => {
+  if (filters.value.searchField) {
+    return SEARCH_FIELD_LABELS[filters.value.searchField].scope
+  }
+  if (filters.value.captionIndex !== undefined) {
+    return SEARCH_FIELD_LABELS.captions.scope
+  }
+  return SEARCH_FIELD_LABELS.labels.scope
+})
 
 const activeFilterCount = computed(() => {
   let count = 0
@@ -381,7 +395,8 @@ const hasAnyActiveFilter = computed(
 )
 
 const onFieldChange = (rawField: string) => {
-  const nextField: SearchFieldMode = rawField === 'captions' ? 'captions' : 'labels'
+  const nextField: SearchFieldMode =
+    rawField === 'captions' || rawField === 'filename' ? rawField : 'labels'
   selectedField.value = nextField
   searchText.value = ''
   suggestionsOpen.value = false
@@ -437,12 +452,14 @@ const onSearchInput = (value: string) => {
     return
   }
 
-  suggestionsOpen.value = true
+  suggestionsOpen.value = selectedField.value !== 'filename'
   searchDebounceTimer = setTimeout(() => {
     searchDebounceTimer = null
     const currentTrimmed = searchText.value.trim()
     if (currentTrimmed.length < MIN_AUTO_SEARCH_CHARS) return
-    void filterStore.handleSuggestionQuery({ q: currentTrimmed, field: selectedField.value })
+    if (selectedField.value !== 'filename') {
+      void filterStore.handleSuggestionQuery({ q: currentTrimmed, field: selectedField.value })
+    }
     void filterStore.applyFilters(
       {
         ...filters.value,
