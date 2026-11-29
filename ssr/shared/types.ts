@@ -53,6 +53,7 @@ export interface MediaGridItem {
   longitude: number | null
   geohash: string | null
   distanceKm?: number | null
+  markedForDeletion?: boolean
 }
 
 export interface MediaDetail extends MediaGridItem {
@@ -77,6 +78,7 @@ export interface GalleryFilters {
   memoryDate?: string
   album?: string
   notInAlbum?: boolean
+  onlyDeleted?: boolean
   lat?: number
   lng?: number
   radiusKm?: number
@@ -140,6 +142,7 @@ export interface DatabaseSnapshotResponse {
     labels: DatabaseFilePayload<KeyValueDictionary>
     captions: DatabaseFilePayload<KeyValueDictionary>
     albums: DatabaseFilePayload<AlbumRecord[]>
+    deleted: DatabaseFilePayload<string[]>
   }
 }
 
@@ -147,6 +150,7 @@ export interface RefreshDatabaseResponse {
   refreshed: boolean
   totalRecords: number
   totalAlbums: number
+  totalDeleted: number
   lang: string
   loadedAt: number
 }

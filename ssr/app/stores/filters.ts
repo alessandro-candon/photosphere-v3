@@ -58,6 +58,7 @@ export const parseFiltersFromQuery = (query: Record<string, unknown>): GalleryFi
   const radiusKm = optionalNumber(query.radiusKm)
   const place = firstString(query.place)
   const notInAlbum = firstString(query.notInAlbum) === 'true'
+  const onlyDeleted = firstString(query.onlyDeleted) === 'true'
 
   return {
     ...(q ? { q } : {}),
@@ -73,6 +74,7 @@ export const parseFiltersFromQuery = (query: Record<string, unknown>): GalleryFi
     ...(radiusKm !== undefined ? { radiusKm } : {}),
     ...(place ? { place } : {}),
     ...(notInAlbum ? { notInAlbum: true } : {}),
+    ...(onlyDeleted ? { onlyDeleted: true } : {}),
   }
 }
 
@@ -88,6 +90,7 @@ export const serializeFiltersToQuery = (next: GalleryFilters): Record<string, st
   if (next.memoryDate) query.memoryDate = next.memoryDate
   if (next.album) query.album = next.album
   if (next.notInAlbum) query.notInAlbum = 'true'
+  if (next.onlyDeleted) query.onlyDeleted = 'true'
   if (next.lat !== undefined && next.lng !== undefined) {
     query.lat = String(next.lat)
     query.lng = String(next.lng)

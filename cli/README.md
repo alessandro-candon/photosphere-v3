@@ -33,6 +33,8 @@ photosphere prefetch-models --lang it
 photosphere ingest /path/to/media --routing-mode chronological --init-db --no-ai
 photosphere ingest /path/to/media --routing-mode chronological --dry-run
 photosphere ingest /path/to/media --offline
+photosphere reconcile-deletions --dry-run
+photosphere reconcile-deletions
 ```
 
 - Shared AI model cache: `~/.photosphere/cache` (override with `PHOTOSPHERE_MODELS_DIR`); stores Hugging Face weights, `transformers_modules`, and EasyNMT models across all profiles.

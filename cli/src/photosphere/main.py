@@ -30,16 +30,23 @@ from photosphere.config import (
     resolve_photosphere_config_path,
 )
 from photosphere.init.command import init_command
-from photosphere.models.database import AlbumRecord, KeyValueDictionary, MediaDatabase
+from photosphere.models.database import (
+    AlbumRecord,
+    DeletedDatabase,
+    KeyValueDictionary,
+    MediaDatabase,
+)
 from photosphere.pipeline.annotate import AnnotatePipeline
 from photosphere.pipeline.common import (
     ALBUMS_DB_FILENAME,
     CAPTIONS_DB_SUFFIX,
+    DELETED_DB_FILENAME,
     LABELS_DB_SUFFIX,
     MEDIA_DB_FILENAME,
     load_remote_kv_store,
 )
 from photosphere.pipeline.ingest import IngestPipeline
+from photosphere.pipeline.reconcile import ReconcileDeletionsPipeline
 from photosphere.progress import tqdm_logger_factory
 from photosphere.storage.checkpoint import CheckpointModeMismatchError
 from photosphere.storage.gcs_client import (
@@ -513,6 +520,9 @@ def verify_db(ctx: click.Context, lang: str) -> None:
         albums_raw, _ = gcs_client.download_json(
             settings.data_bucket, ALBUMS_DB_FILENAME, init_db=True
         )
+        deleted_raw, _ = gcs_client.download_json(
+            settings.data_bucket, DELETED_DB_FILENAME, init_db=True
+        )
     except StorageSyncError as exc:
         raise click.ClickException(str(exc)) from exc
 
@@ -520,6 +530,7 @@ def verify_db(ctx: click.Context, lang: str) -> None:
     labels_db = KeyValueDictionary.model_validate(labels_store.store)
     captions_db = KeyValueDictionary.model_validate(captions_store.store)
     albums = [AlbumRecord.model_validate(item) for item in (albums_raw or [])]
+    deleted_db = DeletedDatabase.model_validate(deleted_raw or [])
     click.echo(
         json.dumps(
             {
@@ -527,10 +538,31 @@ def verify_db(ctx: click.Context, lang: str) -> None:
                 "labels_count": len(labels_db.root),
                 "captions_count": len(captions_db.root),
                 "albums_count": len(albums),
+                "deleted_count": len(deleted_db.root),
             },
             indent=2,
         )
     )
+
+
+@cli.command("reconcile-deletions")
+@click.option(
+    "--dry-run",
+    is_flag=True,
+    help="Preview planned GCS blob and database deletions without modifying GCS.",
+)
+@click.pass_context
+def reconcile_deletions(ctx: click.Context, dry_run: bool) -> None:
+    """Reconcile photosphere_deleted.json by pruning marked media from GCS."""
+    settings = _require_settings(ctx)
+    gcs_client = _build_gcs_client(ctx, settings)
+    pipeline = ReconcileDeletionsPipeline(settings, gcs_client)
+    show_progress = bool(ctx.obj.get("show_progress", True)) if ctx.obj else True
+    try:
+        summary = pipeline.run(dry_run=dry_run, show_progress=show_progress)
+    except StorageSyncError as exc:
+        raise click.ClickException(str(exc)) from exc
+    click.echo(json.dumps(summary.model_dump(), indent=2))
 
 
 def _inspect_cached_models(cache_dir: Path) -> dict[str, Any]:

@@ -36,13 +36,18 @@ export default defineEventHandler(async (event) => {
   const filters = parseMediaFilterQuery(query, { includeSpatial: true })
   const lang = normalizeLanguageCode(query.lang, cfg.public?.defaultLang || 'en')
 
-  const { snapshot, dicts, albums } = await loadFilterDependencies(idToken, storageOpts, dbNames, {
-    lang,
-    needDicts: Boolean(filters.q) && filters.searchField !== 'filename',
-    needAlbums: Boolean(filters.album || filters.notInAlbum),
-  })
+  const { snapshot, dicts, albums, deletedHashes } = await loadFilterDependencies(
+    idToken,
+    storageOpts,
+    dbNames,
+    {
+      lang,
+      needDicts: Boolean(filters.q) && filters.searchField !== 'filename',
+      needAlbums: Boolean(filters.album || filters.notInAlbum),
+    }
+  )
 
-  const matchingHashes = filterMediaHashes(snapshot, filters, { dicts, albums })
+  const matchingHashes = filterMediaHashes(snapshot, filters, { dicts, albums, deletedHashes })
 
   if (sort === 'distance' && filters.lat !== undefined && filters.lng !== undefined) {
     const distanceSorted = sortMediaHashesByDistance(
@@ -57,7 +62,11 @@ export default defineEventHandler(async (event) => {
       .map((entry) => {
         const rec = snapshot.recordsByHash[entry.hash]
         if (!rec) return null
-        return toMediaGridItem(rec, Number(entry.distanceKm.toFixed(3)))
+        return toMediaGridItem(
+          rec,
+          Number(entry.distanceKm.toFixed(3)),
+          deletedHashes.has(rec.hash)
+        )
       })
       .filter((item): item is NonNullable<typeof item> => Boolean(item))
 
@@ -75,7 +84,7 @@ export default defineEventHandler(async (event) => {
   const items = paginatedHashes
     .map((hash) => snapshot.recordsByHash[hash])
     .filter((rec): rec is NonNullable<typeof rec> => Boolean(rec))
-    .map((rec) => toMediaGridItem(rec))
+    .map((rec) => toMediaGridItem(rec, undefined, deletedHashes.has(rec.hash)))
 
   return {
     items,

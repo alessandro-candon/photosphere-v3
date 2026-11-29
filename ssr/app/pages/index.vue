@@ -35,7 +35,10 @@
       v-if="canEditAlbums"
       :selected-count="selectedCount"
       mode="gallery"
+      :submitting="deleteSubmitting"
       @add-to-album="openPicker(selectedList)"
+      @mark-delete="handleBatchDelete(true)"
+      @unmark-delete="handleBatchDelete(false)"
       @clear="selectionStore.clearSelection"
     />
 
@@ -51,6 +54,7 @@
       @prev="prevItem"
       @next="nextItem"
       @add-to-album="openPicker([$event])"
+      @toggle-delete="handleToggleDelete"
     />
 
     <AlbumPickerSheet
@@ -68,7 +72,7 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount } from 'vue'
+import { onBeforeUnmount, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import EmptyState from '../components/common/EmptyState.vue'
 import ErrorBanner from '../components/common/ErrorBanner.vue'
@@ -107,7 +111,25 @@ const {
   closeLightbox,
   prevItem,
   nextItem,
+  setDeletedStatus,
 } = useMediaFeed(() => filters.value)
+
+const deleteSubmitting = ref(false)
+
+const handleToggleDelete = async (hash: string, mark: boolean) => {
+  await setDeletedStatus([hash], mark)
+}
+
+const handleBatchDelete = async (mark: boolean) => {
+  if (selectedList.value.length === 0) return
+  deleteSubmitting.value = true
+  try {
+    await setDeletedStatus(selectedList.value, mark)
+    selectionStore.clearSelection()
+  } finally {
+    deleteSubmitting.value = false
+  }
+}
 
 const {
   pickerOpen,

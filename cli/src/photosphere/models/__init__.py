@@ -2,6 +2,7 @@
 
 from photosphere.models.database import (
     AlbumRecord,
+    DeletedDatabase,
     FileType,
     KeyValueDictionary,
     MediaDatabase,
@@ -13,6 +14,7 @@ from photosphere.models.database import (
 
 __all__ = [
     "AlbumRecord",
+    "DeletedDatabase",
     "FileType",
     "KeyValueDictionary",
     "MediaDatabase",

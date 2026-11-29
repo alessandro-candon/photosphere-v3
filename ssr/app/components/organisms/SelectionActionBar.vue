@@ -29,6 +29,26 @@
         <span>Remove from Album</span>
       </Button>
 
+      <Button
+        variant="destructive"
+        size="sm"
+        :disabled="submitting"
+        @click="emit('mark-delete')"
+      >
+        <Trash2 class="h-4 w-4" />
+        <span>Mark for Deletion</span>
+      </Button>
+
+      <Button
+        variant="outline"
+        size="sm"
+        :disabled="submitting"
+        @click="emit('unmark-delete')"
+      >
+        <RotateCcw class="h-4 w-4" />
+        <span>Restore</span>
+      </Button>
+
       <Button variant="ghost" size="sm" :disabled="submitting" @click="emit('clear')">
         <X class="h-4 w-4" />
         <span>Clear</span>
@@ -38,7 +58,7 @@
 </template>
 
 <script setup lang="ts">
-import { FolderPlus, Trash2, X } from 'lucide-vue-next'
+import { FolderPlus, RotateCcw, Trash2, X } from 'lucide-vue-next'
 import Badge from '../ui/Badge.vue'
 import Button from '../ui/Button.vue'
 
@@ -56,6 +76,8 @@ withDefaults(
 const emit = defineEmits<{
   'add-to-album': []
   'remove-from-album': []
+  'mark-delete': []
+  'unmark-delete': []
   clear: []
 }>()
 </script>

@@ -100,7 +100,8 @@ export const hasActiveNonSpatialFilters = (filters?: MediaFilterParams): boolean
     (filters.dateTo && filters.dateTo.trim()) ||
     (filters.memoryDate && filters.memoryDate.trim()) ||
     (filters.album && filters.album.trim()) ||
-    filters.notInAlbum
+    filters.notInAlbum ||
+    filters.onlyDeleted
   )
 }
 
@@ -113,7 +114,11 @@ const computeLogWeight = (count: number, maxBucketCount: number): number => {
 export const aggregateViewportHeatmap = (
   snapshot: MediaDatabaseSnapshot,
   params: HeatmapAggregationParams,
-  options: { dicts?: LanguageDictionaries; albums?: AlbumRecord[] } = {}
+  options: {
+    dicts?: LanguageDictionaries
+    albums?: AlbumRecord[]
+    deletedHashes?: Set<string>
+  } = {}
 ): HeatmapApiResponse => {
   const precision = resolveGeohashPrecision(params.zoom)
   const bounds = normalizeViewportBounds(params.north, params.south, params.east, params.west)
@@ -170,6 +175,7 @@ export const aggregateViewportHeatmap = (
         memoryDate: params.filters.memoryDate,
         album: params.filters.album,
         notInAlbum: params.filters.notInAlbum,
+        onlyDeleted: params.filters.onlyDeleted,
       }
     : {}
 

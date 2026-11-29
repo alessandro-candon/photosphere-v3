@@ -13,7 +13,7 @@ from PIL import Image
 from photosphere.ai.protocol import MediaAnnotation
 from photosphere.ai.translator import EasyNMTTranslator
 from photosphere.config import PhotosphereSettings
-from photosphere.storage.gcs_client import GCSStorageClient, StorageSyncError
+from photosphere.storage.gcs_client import GCSStorageClient
 
 CONTRACTS_DIR = Path(__file__).resolve().parents[2] / "contracts"
 
@@ -70,13 +70,23 @@ class FakeBlob:
         self._bucket.objects[self.name] = raw
         self._bump_generation()
 
+    def delete(self) -> None:
+        from google.api_core.exceptions import NotFound
+
+        if self.name not in self._bucket.objects:
+            raise NotFound(self.name)
+        del self._bucket.objects[self.name]
+        self._bucket.generations.pop(self.name, None)
+
     def _check_generation(self, if_generation_match: int | None) -> None:
+        from google.api_core.exceptions import PreconditionFailed
+
         current_gen = self._bucket.generations.get(self.name)
         if if_generation_match is not None:
             if if_generation_match == 0 and current_gen is not None:
-                raise StorageSyncError(f"Precondition failed on {self.name}")
+                raise PreconditionFailed(f"Precondition failed on {self.name}")
             if if_generation_match != 0 and current_gen != if_generation_match:
-                raise StorageSyncError(f"Generation mismatch on {self.name}")
+                raise PreconditionFailed(f"Generation mismatch on {self.name}")
 
     def _bump_generation(self) -> None:
         current_gen = self._bucket.generations.get(self.name)

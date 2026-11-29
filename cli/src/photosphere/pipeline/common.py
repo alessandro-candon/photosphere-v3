@@ -15,6 +15,7 @@ MEDIA_DB_FILENAME = "photosphere_database_cloud.json"
 LABELS_DB_SUFFIX = "photosphere_image_labelling_database_cloud.json"
 CAPTIONS_DB_SUFFIX = "photosphere_image_caption_database_cloud.json"
 ALBUMS_DB_FILENAME = "photosphere_albums.json"
+DELETED_DB_FILENAME = "photosphere_deleted.json"
 
 
 def create_ai_provider(

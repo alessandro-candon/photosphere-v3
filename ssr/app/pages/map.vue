@@ -61,6 +61,7 @@
       @prev="prevItem"
       @next="nextItem"
       @add-to-album="openPicker([$event])"
+      @toggle-delete="handleToggleDelete"
     />
 
     <AlbumPickerSheet
@@ -114,7 +115,7 @@ const authStore = useAuthStore()
 const { canEditAlbums, isAuthenticated } = storeToRefs(authStore)
 const { settings, reloadMapSettings } = useMapSettings()
 const { filters } = useGalleryFilters()
-const { fetchHeatmapClusters, listFiles } = usePhotosphereApi()
+const { fetchHeatmapClusters, listFiles, updateDeleted } = usePhotosphereApi()
 
 const mapContainer = ref<HTMLElement | null>(null)
 
@@ -340,11 +341,24 @@ const {
   closeLightbox,
   prevItem,
   nextItem,
+  setMarkedForDeletion,
 } = useMediaLightbox({
   items: inspectItems,
   hasMore: inspectHasMore,
   loadMore: loadMoreInspect,
 })
+
+const handleToggleDelete = async (hash: string, mark: boolean) => {
+  await updateDeleted(mark ? { addHashes: [hash] } : { removeHashes: [hash] })
+  setMarkedForDeletion([hash], mark)
+  if (filters.value.onlyDeleted && !mark) {
+    triggerHeatmapFetch(true)
+    if (inspectOpen.value) {
+      closeLightbox()
+      void fetchInspectPage(1, false)
+    }
+  }
+}
 
 const handleMapClick = (e: LeafletTypes.LeafletMouseEvent) => {
   if (!mapInstance || !L) return

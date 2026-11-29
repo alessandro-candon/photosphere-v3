@@ -95,6 +95,7 @@ export default defineNuxtConfig({
       labelsJsonFileName: 'photosphere_image_labelling_database_cloud.json',
       captionsJsonFileName: 'photosphere_image_caption_database_cloud.json',
       albumsJsonFileName: 'photosphere_albums.json',
+      deletedJsonFileName: 'photosphere_deleted.json',
     },
   },
 })

@@ -19,6 +19,7 @@ Mobile-first, desktop-capable Nuxt 4 + Firebase + Google Cloud Storage media app
   - `GET /api/search/suggestions`: unified label and caption autocomplete with `en` fallback.
   - `GET /api/location/search`: LRU-cached, 1 req/sec rate-limited OpenStreetMap Nominatim proxy.
   - `GET / POST /api/albums` & `GET / PATCH / DELETE /api/albums/[albumName]`: paginated album summaries and conflict-safe writes to `photosphere_albums.json` using a serialized write mutex, `.meta.json` generation sidecar, and GCS `ifGenerationMatch` preconditions.
+  - `GET / PATCH /api/deleted`: read and toggle SHA-1 hashes marked for soft-deletion in `photosphere_deleted.json` (rendered with a gray trash overlay in the UI, filterable via `onlyDeleted`, and reconciled permanently via `photosphere reconcile-deletions` in the CLI).
   - `POST /api/admin/refresh-database?lang=en` & `GET /api/database?lang=en`: admin-only forced reload and diagnostic JSON snapshot.
 - **Frontend (`app/`)**:
   - Follows `docs/designs/frontend-design-system.md` (semantic light/dark CSS tokens with anti-FOUC head script, deterministic varied-row-span CSS Grid masonry, and a 3-tier `ui/` -> `common/` -> `organisms/` component hierarchy).

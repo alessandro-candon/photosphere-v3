@@ -230,3 +230,27 @@ class GCSStorageClient:
                 f"Failed to upload gs://{bucket_name}/{object_name}: {exc}"
             ) from exc
         return blob.generation
+
+    def delete_blob(
+        self,
+        bucket_name: str,
+        object_name: str,
+        *,
+        ignore_missing: bool = True,
+    ) -> bool:
+        """Delete a GCS object; return False on 404 when ignore_missing is True."""
+        bucket = self._client.bucket(bucket_name)
+        blob = bucket.blob(object_name)
+        try:
+            blob.delete()
+            return True
+        except NotFound as exc:
+            if ignore_missing:
+                return False
+            raise StorageSyncError(
+                f"Object gs://{bucket_name}/{object_name} not found."
+            ) from exc
+        except GoogleAPICallError as exc:
+            raise StorageSyncError(
+                f"Failed to delete gs://{bucket_name}/{object_name}: {exc}"
+            ) from exc

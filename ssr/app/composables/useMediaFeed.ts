@@ -11,7 +11,7 @@ const isAbortError = (error: unknown): boolean =>
 export const useMediaFeed = (getFilters: () => GalleryFilters, pageSize = 50) => {
   const authStore = useAuthStore()
   const { initialized, isAuthenticated, preferredLang } = storeToRefs(authStore)
-  const { listFiles } = usePhotosphereApi()
+  const { listFiles, updateDeleted } = usePhotosphereApi()
 
   const items = ref<MediaGridItem[]>([])
   const totalCount = ref(0)
@@ -114,6 +114,15 @@ export const useMediaFeed = (getFilters: () => GalleryFilters, pageSize = 50) =>
     { immediate: true }
   )
 
+  const setDeletedStatus = async (hashes: string[], mark: boolean): Promise<void> => {
+    if (hashes.length === 0) return
+    await updateDeleted(mark ? { addHashes: hashes } : { removeHashes: hashes })
+    lightbox.setMarkedForDeletion(hashes, mark)
+    if (getFilters().onlyDeleted && !mark) {
+      await loadInitial()
+    }
+  }
+
   if (getCurrentScope()) {
     onScopeDispose(() => {
       cancelInFlight()
@@ -139,5 +148,6 @@ export const useMediaFeed = (getFilters: () => GalleryFilters, pageSize = 50) =>
     closeLightbox: lightbox.closeLightbox,
     prevItem: lightbox.prevItem,
     nextItem: lightbox.nextItem,
+    setDeletedStatus,
   }
 }

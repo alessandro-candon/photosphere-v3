@@ -80,14 +80,26 @@
               :src="item.thumbnailUrl"
               :alt="item.fileName"
               loading="lazy"
-              class="h-full w-full object-cover"
+              :class="[
+                'h-full w-full object-cover',
+                item.markedForDeletion ? 'grayscale opacity-75' : '',
+              ]"
             />
             <div
               v-else
-              class="flex h-full w-full items-center justify-center text-muted-foreground"
+              :class="[
+                'flex h-full w-full items-center justify-center text-muted-foreground',
+                item.markedForDeletion ? 'grayscale opacity-75' : '',
+              ]"
             >
               <Film v-if="item.fileType === 'VIDEO'" class="h-5 w-5" />
               <FileText v-else class="h-5 w-5" />
+            </div>
+            <div
+              v-if="item.markedForDeletion"
+              class="pointer-events-none absolute inset-0 flex items-center justify-center bg-zinc-900/55"
+            >
+              <Trash2 class="h-4 w-4 text-white" />
             </div>
             <span
               v-if="item.fileType === 'VIDEO'"
@@ -118,6 +130,9 @@
               </Badge>
               <Badge v-if="item.geohash" variant="secondary" class="font-mono text-[10px]">
                 {{ item.geohash.slice(0, 6) }}
+              </Badge>
+              <Badge v-if="item.markedForDeletion" variant="destructive" class="text-[10px]">
+                Pending delete
               </Badge>
             </div>
           </div>
@@ -155,7 +170,7 @@
 </template>
 
 <script setup lang="ts">
-import { FileText, Film, MapPin, MapPinOff, X } from 'lucide-vue-next'
+import { FileText, Film, MapPin, MapPinOff, Trash2, X } from 'lucide-vue-next'
 import { formatCompactDate } from '#shared/date'
 import ErrorBanner from '../common/ErrorBanner.vue'
 import Badge from '../ui/Badge.vue'

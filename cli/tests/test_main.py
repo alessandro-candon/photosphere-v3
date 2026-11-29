@@ -201,6 +201,7 @@ def test_verify_db_uses_load_remote_kv_store_and_handles_conflict(
         "labels_count": 1,
         "captions_count": 1,
         "albums_count": 0,
+        "deleted_count": 0,
     }
     assert not (
         tmp_path / "cache" / "en_photosphere_image_labelling_database_cloud.json"
@@ -216,6 +217,64 @@ def test_verify_db_uses_load_remote_kv_store_and_handles_conflict(
     res_conflict = runner.invoke(cli, ["verify-db"])
     assert res_conflict.exit_code != 0
     assert "concurrent write conflict" in res_conflict.output
+
+
+def test_reconcile_deletions_cli_dry_run_and_live(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    sample_hash = "a" * 40
+    gcs, media_bkt, _ = make_gcs(media_class="ARCHIVE", data_class="STANDARD")
+    img = tmp_path / "photo.jpg"
+    img.write_bytes(b"jpeg-bytes")
+    gcs.upload_blob("test-media-archive", img, "2024/01/01/photo.jpg")
+    gcs.upload_json_atomic(
+        "test-data-standard",
+        "photosphere_database_cloud.json",
+        {
+            sample_hash: {
+                "hash": sample_hash,
+                "average_hash": None,
+                "source_bucket_uri": "gs://test-media-archive/2024/01/01/photo.jpg",
+                "thumbnail_bucket_uri": None,
+                "file_type": "IMAGE",
+                "created_at": None,
+                "created_at_timestamp": None,
+                "latitude": None,
+                "longitude": None,
+                "geohash": None,
+                "label_indexes": [],
+                "caption_index": None,
+            }
+        },
+    )
+    gcs.upload_json_atomic(
+        "test-data-standard", "photosphere_deleted.json", [sample_hash]
+    )
+
+    monkeypatch.setenv("STORAGE_EMULATOR_HOST", "http://localhost:4443")
+    monkeypatch.setenv("PHOTOSPHERE_MEDIA_BUCKET", "test-media-archive")
+    monkeypatch.setenv("PHOTOSPHERE_DATA_BUCKET", "test-data-standard")
+    monkeypatch.setenv("PHOTOSPHERE_CACHE_DIR", str(tmp_path / "cache"))
+    monkeypatch.setattr(
+        "photosphere.storage.gcs_client._build_storage_client",
+        lambda *args, **kwargs: gcs._client,
+    )
+
+    runner = CliRunner()
+    dry_res = runner.invoke(cli, ["reconcile-deletions", "--dry-run"])
+    assert dry_res.exit_code == 0, dry_res.output
+    dry_payload = json.loads(dry_res.output)
+    assert dry_payload["dry_run"] is True
+    assert dry_payload["deleted_media_records"] == 1
+    assert "2024/01/01/photo.jpg" in media_bkt.objects
+
+    live_res = runner.invoke(cli, ["reconcile-deletions"])
+    assert live_res.exit_code == 0, live_res.output
+    live_payload = json.loads(live_res.output)
+    assert live_payload["dry_run"] is False
+    assert live_payload["deleted_media_records"] == 1
+    assert live_payload["deleted_source_blobs"] == 1
+    assert "2024/01/01/photo.jpg" not in media_bkt.objects
 
 
 def test_profile_confirmation_prompt_and_doctor_propagation(

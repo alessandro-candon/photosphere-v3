@@ -7,6 +7,7 @@ import { createEvent, type H3Event } from 'h3'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import databaseHandler from '../../server/api/database/index.get'
 import { invalidateAlbumsCache } from '../../server/utils/albums-cache'
+import { invalidateDeletedCache } from '../../server/utils/deleted-cache'
 import { invalidateFileDatabaseCache } from '../../server/utils/file-database-cache'
 import { setMockRuntimeConfig } from '../nuxt-imports-stub'
 
@@ -39,6 +40,7 @@ describe('GET /api/database handler (admin-only)', () => {
     globalThis.fetch = originalFetch
     invalidateFileDatabaseCache()
     invalidateAlbumsCache()
+    invalidateDeletedCache()
     for (const dir of tempDirs.splice(0)) {
       rmSync(dir, { recursive: true, force: true })
     }
@@ -77,6 +79,7 @@ describe('GET /api/database handler (admin-only)', () => {
         labelsJsonFileName: 'photosphere_image_labelling_database_cloud.json',
         captionsJsonFileName: 'photosphere_image_caption_database_cloud.json',
         albumsJsonFileName: 'photosphere_albums.json',
+        deletedJsonFileName: 'photosphere_deleted.json',
       },
     })
 
@@ -93,12 +96,17 @@ describe('GET /api/database handler (admin-only)', () => {
       resolve(CONTRACTS_FIXTURES_DIR, 'valid_albums.json'),
       'utf-8'
     )
+    const validDeletedRaw = readFileSync(
+      resolve(CONTRACTS_FIXTURES_DIR, 'valid_deleted.json'),
+      'utf-8'
+    )
 
     globalThis.fetch = vi.fn(async (url: string | URL | Request) => {
       const target = String(url)
       if (target.includes('labelling')) return new Response(validLabelsRaw, { status: 200 })
       if (target.includes('caption')) return new Response(validCaptionsRaw, { status: 200 })
       if (target.includes('albums')) return new Response(validAlbumsRaw, { status: 200 })
+      if (target.includes('deleted')) return new Response(validDeletedRaw, { status: 200 })
       return new Response(validDbRaw, { status: 200 })
     }) as unknown as typeof fetch
 
@@ -115,5 +123,7 @@ describe('GET /api/database handler (admin-only)', () => {
     expect(result.files.captions.data['0']).toContain('golden dog')
     expect(result.files.albums.fileName).toBe('photosphere_albums.json')
     expect(result.files.albums.count).toBeGreaterThan(0)
+    expect(result.files.deleted.fileName).toBe('photosphere_deleted.json')
+    expect(result.files.deleted.count).toBe(1)
   })
 })
