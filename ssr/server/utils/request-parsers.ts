@@ -90,9 +90,10 @@ export const parseSearchFieldParam = (
   const clean = raw.trim().toLowerCase()
   if (clean === 'labels' || clean === 'tags') return 'labels'
   if (clean === 'captions') return 'captions'
+  if (clean === 'filename' || clean === 'filenames') return 'filename'
   throw createError({
     statusCode: 400,
-    statusMessage: `Invalid ${paramName} parameter: expected 'labels', 'tags', or 'captions'`,
+    statusMessage: `Invalid ${paramName} parameter: expected 'labels', 'tags', 'captions', or 'filename'`,
   })
 }
 

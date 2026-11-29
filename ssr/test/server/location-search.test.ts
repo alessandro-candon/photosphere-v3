@@ -88,6 +88,11 @@ describe('GET /api/search/suggestions & GET /api/location/search (OSM Proxy)', (
       { text: 'A golden dog running across a sunlit city park.', kind: 'caption', index: 0 },
     ])
 
+    const filenameField = await suggestionsHandler(
+      makeEvent('/api/search/suggestions?q=dog&field=filename&lang=fr')
+    )
+    expect(filenameField.suggestions).toEqual([])
+
     await expect(
       suggestionsHandler(makeEvent('/api/search/suggestions?q=dog&field=invalid'))
     ).rejects.toMatchObject({ statusCode: 400 })

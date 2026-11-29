@@ -237,6 +237,13 @@ describe('useFilterStore & useGalleryFilters', () => {
     expect(second.filters.value).toEqual({})
     expect(navigateMock).toHaveBeenLastCalledWith({ path: '/map', query: {} })
     scope2.stop()
+
+    // Filename scope round-trips through route query
+    setMockRoute({ path: '/', query: { q: 'IMG_001', searchField: 'filename' } })
+    const scope3 = effectScope()
+    const third = scope3.run(() => useGalleryFilters())!
+    expect(third.filters.value).toEqual({ q: 'IMG_001', searchField: 'filename' })
+    scope3.stop()
   })
 
   it('manages search suggestions and location search state including errors', async () => {
@@ -269,6 +276,9 @@ describe('useFilterStore & useGalleryFilters', () => {
     expect(filterStore.suggestions).toEqual([{ text: 'sunset', kind: 'label', index: 4 }])
 
     await filterStore.handleSuggestionQuery({ q: ' ', field: 'labels' })
+    expect(filterStore.suggestions).toEqual([])
+
+    await filterStore.handleSuggestionQuery({ q: 'IMG_1234', field: 'filename' })
     expect(filterStore.suggestions).toEqual([])
 
     await filterStore.handleLocationSearch('Milan')

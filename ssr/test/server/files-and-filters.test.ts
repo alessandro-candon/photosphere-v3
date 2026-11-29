@@ -186,6 +186,17 @@ describe('GET /api/files, GET /api/files/[hash] & Filtering Indexes', () => {
     )
     expect(scopedCaptionsDog.items.map((i) => i.hash)).toEqual([HASH_MILAN_IMG])
 
+    // Scoped searchField: filename matches filename only, not labels/captions
+    const scopedFilenameMatch = await filesListHandler(
+      makeEvent('/api/files?q=scan_notes&searchField=filename&lang=en')
+    )
+    expect(scopedFilenameMatch.items.map((i) => i.hash)).toEqual([HASH_NULL_DATES_AND_COORDS])
+
+    const scopedFilenameNoLabelMatch = await filesListHandler(
+      makeEvent('/api/files?q=dog&searchField=filename&lang=en')
+    )
+    expect(scopedFilenameNoLabelMatch.items).toEqual([])
+
     // Exact dictionary index filters
     const byLabelIndex = await filesListHandler(makeEvent('/api/files?labelIndex=1'))
     expect(byLabelIndex.items.map((i) => i.hash)).toEqual([HASH_MILAN_IMG])

@@ -11,7 +11,7 @@ export const useSearchAutocomplete = () => {
   const locationError = ref('')
 
   const handleSuggestionQuery = async ({ q, field }: { q: string; field: SearchFieldMode }) => {
-    if (!q.trim()) {
+    if (!q.trim() || field === 'filename') {
       suggestions.value = []
       return
     }

@@ -38,7 +38,7 @@ export default defineEventHandler(async (event) => {
 
   const { snapshot, dicts, albums } = await loadFilterDependencies(idToken, storageOpts, dbNames, {
     lang,
-    needDicts: Boolean(filters.q),
+    needDicts: Boolean(filters.q) && filters.searchField !== 'filename',
     needAlbums: Boolean(filters.album || filters.notInAlbum),
   })
 

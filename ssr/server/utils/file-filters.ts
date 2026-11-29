@@ -235,6 +235,9 @@ export const filterMediaHashes = (
             matched = true
           }
         }
+      } else if (filters.searchField === 'filename') {
+        const fileName = extractFileName(rec.source_bucket_uri).toLowerCase()
+        matched = fileName.includes(needle)
       } else {
         const fileName = extractFileName(rec.source_bucket_uri).toLowerCase()
         matched = fileName.includes(needle)
