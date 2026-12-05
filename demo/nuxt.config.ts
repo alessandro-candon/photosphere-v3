@@ -93,6 +93,9 @@ export default defineNuxtConfig({
     },
   },
   vite: {
+    resolve: {
+      dedupe: ['vue', 'vue-router', 'pinia', 'vue-i18n', 'reka-ui', 'lucide-vue-next'],
+    },
     plugins: [demoModuleOverridePlugin()],
   },
   nitro: {

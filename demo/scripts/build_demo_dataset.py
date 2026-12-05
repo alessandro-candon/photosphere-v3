@@ -214,6 +214,34 @@ def save_resized_webp(src: Path, dest: Path, max_dim: int, quality: int) -> None
         img.save(dest, format="WEBP", quality=quality, method=6)
 
 
+def save_video_thumbnail_webp(src: Path, dest: Path, max_dim: int, quality: int) -> bool:
+    try:
+        import av  # type: ignore[import-not-found]
+
+        with av.open(str(src)) as container:
+            video_stream = next((s for s in container.streams if s.type == "video"), None)
+            if video_stream is None:
+                return False
+            frame_img: Image.Image | None = None
+            for i, frame in enumerate(container.decode(video_stream)):
+                frame_img = frame.to_image()
+                if i >= 15:
+                    break
+            if frame_img is None:
+                return False
+            rotate_raw = video_stream.metadata.get("rotate")
+            if rotate_raw in ("90", "180", "270"):
+                frame_img = frame_img.rotate(-int(rotate_raw), expand=True)
+            if frame_img.mode not in ("RGB", "RGBA"):
+                frame_img = frame_img.convert("RGB")
+            frame_img.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
+            frame_img.save(dest, format="WEBP", quality=quality, method=6)
+            return True
+    except Exception as exc:
+        print(f"[warn] Could not extract video thumbnail for {src.name}: {exc}")
+        return False
+
+
 def main() -> None:
     overrides: dict[str, Any] = {}
     if OVERRIDES_PATH.exists():
@@ -314,8 +342,13 @@ def main() -> None:
         else:
             source_rel = f"demo-media/sources/{file_hash}{src_path.suffix.lower()}"
             shutil.copy2(src_path, DEMO_PUBLIC / source_rel)
-            manifest[file_hash] = {"source": source_rel, "thumbnail": None}
-            thumb_uri = None
+            thumb_rel = f"demo-media/thumbnails/{file_hash}.webp"
+            if save_video_thumbnail_webp(src_path, DEMO_PUBLIC / thumb_rel, max_dim=420, quality=78):
+                manifest[file_hash] = {"source": source_rel, "thumbnail": thumb_rel}
+                thumb_uri = f"gs://photosphere-demo/thumbnails/{file_hash}.webp"
+            else:
+                manifest[file_hash] = {"source": source_rel, "thumbnail": None}
+                thumb_uri = None
 
         media_db[file_hash] = {
             "hash": file_hash,

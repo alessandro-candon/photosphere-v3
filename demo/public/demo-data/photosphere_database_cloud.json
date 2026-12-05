@@ -379,11 +379,11 @@
     ],
     "caption_index": 18
   },
-  "07386f568647f0d9c588383f7462e336890d2906": {
-    "hash": "07386f568647f0d9c588383f7462e336890d2906",
-    "average_hash": "07386f568647f0d9",
+  "0014d71af95c691a054962b3db8141752dbafca0": {
+    "hash": "0014d71af95c691a054962b3db8141752dbafca0",
+    "average_hash": "0014d71af95c691a",
     "source_bucket_uri": "gs://photosphere-demo/media/12202572_2160_3840_60fps.mp4",
-    "thumbnail_bucket_uri": null,
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/0014d71af95c691a054962b3db8141752dbafca0.webp",
     "file_type": "VIDEO",
     "created_at": "2020-08-14T17:30:00Z",
     "created_at_timestamp": 1597426200,
@@ -399,11 +399,11 @@
     ],
     "caption_index": 19
   },
-  "03d311e441dc621c30808a17e13abb66584a101e": {
-    "hash": "03d311e441dc621c30808a17e13abb66584a101e",
-    "average_hash": "03d311e441dc621c",
-    "source_bucket_uri": "gs://photosphere-demo/media/14423624_3840_2160_30fps.mp4",
-    "thumbnail_bucket_uri": null,
+  "3ff0ea436fee4c9a2c47ce419873d7dbe5a42351": {
+    "hash": "3ff0ea436fee4c9a2c47ce419873d7dbe5a42351",
+    "average_hash": "3ff0ea436fee4c9a",
+    "source_bucket_uri": "gs://photosphere-demo/media/16346586_1920_1080_30fps.mp4",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/3ff0ea436fee4c9a2c47ce419873d7dbe5a42351.webp",
     "file_type": "VIDEO",
     "created_at": "2026-08-18T17:45:00Z",
     "created_at_timestamp": 1787075100,
@@ -419,11 +419,11 @@
     ],
     "caption_index": 20
   },
-  "0e40562b7d01762281b1401e074591dee3ee3d0a": {
-    "hash": "0e40562b7d01762281b1401e074591dee3ee3d0a",
-    "average_hash": "0e40562b7d017622",
-    "source_bucket_uri": "gs://photosphere-demo/media/16346586_1920_1080_30fps.mp4",
-    "thumbnail_bucket_uri": null,
+  "4a20cbafea17d7cd3bdeb39716b365f160243aa3": {
+    "hash": "4a20cbafea17d7cd3bdeb39716b365f160243aa3",
+    "average_hash": "4a20cbafea17d7cd",
+    "source_bucket_uri": "gs://photosphere-demo/media/20446096-uhd_3840_2160_30fps.mp4",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/4a20cbafea17d7cd3bdeb39716b365f160243aa3.webp",
     "file_type": "VIDEO",
     "created_at": "2026-06-12T10:30:00Z",
     "created_at_timestamp": 1781260200,
