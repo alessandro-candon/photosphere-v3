@@ -28,6 +28,7 @@ node_modules/
 .nitro/
 .cache/
 dist/
+!demo/dist/
 coverage/
 
 # Local runtime state & caches

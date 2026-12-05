@@ -73,6 +73,7 @@ demo-dev:
 
 demo-build:
 	cd demo && pnpm generate
+	rm -rf demo/dist && cp -r demo/.output/public demo/dist
 
 demo-preview:
 	cd demo && pnpm preview
