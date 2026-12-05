@@ -325,3 +325,5 @@ export const usePhotosphereApi = () => {
     refreshDatabase,
   }
 }
+
+export type PhotosphereApi = ReturnType<typeof usePhotosphereApi>

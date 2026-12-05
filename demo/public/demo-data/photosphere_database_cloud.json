@@ -1,0 +1,442 @@
+{
+  "bf74d307096d64c45efae1c9606415409fa03cf7": {
+    "hash": "bf74d307096d64c45efae1c9606415409fa03cf7",
+    "average_hash": "bf74d307096d64c4",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-2447358-40527564.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/bf74d307096d64c45efae1c9606415409fa03cf7.webp",
+    "file_type": "IMAGE",
+    "created_at": "2026-08-18T17:45:00Z",
+    "created_at_timestamp": 1787075100,
+    "latitude": 41.8948,
+    "longitude": 12.4884,
+    "geohash": "sr2yk4",
+    "label_indexes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "caption_index": 0
+  },
+  "ef6652104e8064203411c1f4d5b60d6f80a59954": {
+    "hash": "ef6652104e8064203411c1f4d5b60d6f80a59954",
+    "average_hash": "ef6652104e806420",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-andreasebnerfotografie-28350234.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/ef6652104e8064203411c1f4d5b60d6f80a59954.webp",
+    "file_type": "IMAGE",
+    "created_at": "2026-06-12T10:30:00Z",
+    "created_at_timestamp": 1781260200,
+    "latitude": 43.7656,
+    "longitude": 11.2478,
+    "geohash": "spzbzz",
+    "label_indexes": [
+      5,
+      6,
+      7,
+      0,
+      8
+    ],
+    "caption_index": 1
+  },
+  "523fbaf27ae47da48651e447cf89a1cebc1a44c1": {
+    "hash": "523fbaf27ae47da48651e447cf89a1cebc1a44c1",
+    "average_hash": "523fbaf27ae47da4",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-christina-petsos-200616875-14017209.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/523fbaf27ae47da48651e447cf89a1cebc1a44c1.webp",
+    "file_type": "IMAGE",
+    "created_at": "2026-03-22T15:10:00Z",
+    "created_at_timestamp": 1774192200,
+    "latitude": 48.8566,
+    "longitude": 2.3442,
+    "geohash": "u09tvq",
+    "label_indexes": [
+      9,
+      10,
+      11,
+      3,
+      12
+    ],
+    "caption_index": 2
+  },
+  "34543435ace1784180f1fd563931f678864d165b": {
+    "hash": "34543435ace1784180f1fd563931f678864d165b",
+    "average_hash": "34543435ace17841",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-dang-vu-hai-683750211-40063777.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/34543435ace1784180f1fd563931f678864d165b.webp",
+    "file_type": "IMAGE",
+    "created_at": "2025-11-09T16:20:00Z",
+    "created_at_timestamp": 1762705200,
+    "latitude": 42.6447,
+    "longitude": 18.0997,
+    "geohash": "srsfeg",
+    "label_indexes": [
+      13,
+      14,
+      15,
+      3,
+      16
+    ],
+    "caption_index": 3
+  },
+  "024d411243d985aefdb3d598db2fefd7730db1a3": {
+    "hash": "024d411243d985aefdb3d598db2fefd7730db1a3",
+    "average_hash": "024d411243d985ae",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-davidohboy-10698377.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/024d411243d985aefdb3d598db2fefd7730db1a3.webp",
+    "file_type": "IMAGE",
+    "created_at": "2025-09-03T18:55:00Z",
+    "created_at_timestamp": 1756925700,
+    "latitude": 41.3954,
+    "longitude": 2.1606,
+    "geohash": "sp3e3p",
+    "label_indexes": [
+      0,
+      1,
+      2,
+      3,
+      17
+    ],
+    "caption_index": 4
+  },
+  "6aae1fc887a7833bf046b359e7bfc7907135aad9": {
+    "hash": "6aae1fc887a7833bf046b359e7bfc7907135aad9",
+    "average_hash": "6aae1fc887a7833b",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-efrem-efre-2786187-39637286.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/6aae1fc887a7833bf046b359e7bfc7907135aad9.webp",
+    "file_type": "IMAGE",
+    "created_at": "2025-07-19T11:15:00Z",
+    "created_at_timestamp": 1752923700,
+    "latitude": 38.7143,
+    "longitude": -9.1433,
+    "geohash": "eyckpz",
+    "label_indexes": [
+      5,
+      6,
+      7,
+      0,
+      18
+    ],
+    "caption_index": 5
+  },
+  "865dcaa8b4a2233f875c92a98272c78368247d1f": {
+    "hash": "865dcaa8b4a2233f875c92a98272c78368247d1f",
+    "average_hash": "865dcaa8b4a2233f",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-fidan-nazim-qizi-134456769-39083619.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/865dcaa8b4a2233f875c92a98272c78368247d1f.webp",
+    "file_type": "IMAGE",
+    "created_at": "2025-04-27T09:40:00Z",
+    "created_at_timestamp": 1745746800,
+    "latitude": 47.3729,
+    "longitude": 8.5377,
+    "geohash": "u0qj6r",
+    "label_indexes": [
+      9,
+      10,
+      11,
+      3,
+      19
+    ],
+    "caption_index": 6
+  },
+  "ade057487695a4d4f9d52baec68cbb637591d4ed": {
+    "hash": "ade057487695a4d4f9d52baec68cbb637591d4ed",
+    "average_hash": "ade057487695a4d4",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-gabriel-franco-2165766252-41049099.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/ade057487695a4d4f9d52baec68cbb637591d4ed.webp",
+    "file_type": "IMAGE",
+    "created_at": "2025-01-14T14:05:00Z",
+    "created_at_timestamp": 1736863500,
+    "latitude": 64.1466,
+    "longitude": -21.9466,
+    "geohash": "ge2kut",
+    "label_indexes": [
+      13,
+      14,
+      15,
+      3,
+      20
+    ],
+    "caption_index": 7
+  },
+  "0c0962ff66f0b4b381a3261d4a1ec372ef02c59a": {
+    "hash": "0c0962ff66f0b4b381a3261d4a1ec372ef02c59a",
+    "average_hash": "0c0962ff66f0b4b3",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-josh_-dago__-377312171-33691595.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/0c0962ff66f0b4b381a3261d4a1ec372ef02c59a.webp",
+    "file_type": "IMAGE",
+    "created_at": "2024-10-30T17:00:00Z",
+    "created_at_timestamp": 1730307600,
+    "latitude": 35.6802,
+    "longitude": 139.6463,
+    "geohash": "xn76cx",
+    "label_indexes": [
+      0,
+      1,
+      2,
+      3,
+      21
+    ],
+    "caption_index": 8
+  },
+  "8ef86f5ea3d15c2dfa9668437cdae6ca9e07b8cf": {
+    "hash": "8ef86f5ea3d15c2dfa9668437cdae6ca9e07b8cf",
+    "average_hash": "8ef86f5ea3d15c2d",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-lorenza-magnaghi-660554185-29336031.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/8ef86f5ea3d15c2dfa9668437cdae6ca9e07b8cf.webp",
+    "file_type": "IMAGE",
+    "created_at": "2024-08-05T19:25:00Z",
+    "created_at_timestamp": 1722885900,
+    "latitude": 35.0196,
+    "longitude": 135.7641,
+    "geohash": "xn0x1r",
+    "label_indexes": [
+      5,
+      6,
+      7,
+      0,
+      22
+    ],
+    "caption_index": 9
+  },
+  "6e9c39bcc092812f627b9d715bb872a53bdf4b7e": {
+    "hash": "6e9c39bcc092812f627b9d715bb872a53bdf4b7e",
+    "average_hash": "6e9c39bcc092812f",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-martinleitgebphotos-39407843.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/6e9c39bcc092812f627b9d715bb872a53bdf4b7e.webp",
+    "file_type": "IMAGE",
+    "created_at": "2024-05-16T12:50:00Z",
+    "created_at_timestamp": 1715863800,
+    "latitude": 40.7048,
+    "longitude": -74.006,
+    "geohash": "dr5ref",
+    "label_indexes": [
+      9,
+      10,
+      11,
+      3,
+      23
+    ],
+    "caption_index": 10
+  },
+  "1e800be6692480d9b2fede921c6daa2a47cd96d7": {
+    "hash": "1e800be6692480d9b2fede921c6daa2a47cd96d7",
+    "average_hash": "1e800be6692480d9",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-mihaela-joe-2165256436-40974657.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/1e800be6692480d9b2fede921c6daa2a47cd96d7.webp",
+    "file_type": "IMAGE",
+    "created_at": "2024-02-21T08:35:00Z",
+    "created_at_timestamp": 1708504500,
+    "latitude": 37.7709,
+    "longitude": -122.4194,
+    "geohash": "9q8yy7",
+    "label_indexes": [
+      13,
+      14,
+      15,
+      3,
+      24
+    ],
+    "caption_index": 11
+  },
+  "3fcb6fd0c4dd699a1aa22dfa67f040e178bb0c72": {
+    "hash": "3fcb6fd0c4dd699a1aa22dfa67f040e178bb0c72",
+    "average_hash": "3fcb6fd0c4dd699a",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-nadine-k-1867759008-32831614.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/3fcb6fd0c4dd699a1aa22dfa67f040e178bb0c72.webp",
+    "file_type": "IMAGE",
+    "created_at": "2023-11-12T16:15:00Z",
+    "created_at_timestamp": 1699805700,
+    "latitude": 41.9028,
+    "longitude": 12.4964,
+    "geohash": "sr2ykk",
+    "label_indexes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "caption_index": 12
+  },
+  "0f6e1f647f5c557fa3a2bfe76c9b02cfcdb4ae36": {
+    "hash": "0f6e1f647f5c557fa3a2bfe76c9b02cfcdb4ae36",
+    "average_hash": "0f6e1f647f5c557f",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-pexels-user-2165147599-40491272.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/0f6e1f647f5c557fa3a2bfe76c9b02cfcdb4ae36.webp",
+    "file_type": "IMAGE",
+    "created_at": "2023-07-29T18:10:00Z",
+    "created_at_timestamp": 1690654200,
+    "latitude": 43.7736,
+    "longitude": 11.2558,
+    "geohash": "srb100",
+    "label_indexes": [
+      5,
+      6,
+      7,
+      0,
+      8
+    ],
+    "caption_index": 13
+  },
+  "afbc57e26527036853da6aa2aab91a28cc4db6d0": {
+    "hash": "afbc57e26527036853da6aa2aab91a28cc4db6d0",
+    "average_hash": "afbc57e265270368",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-rynocerontem-9004923.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/afbc57e26527036853da6aa2aab91a28cc4db6d0.webp",
+    "file_type": "IMAGE",
+    "created_at": "2023-04-08T10:05:00Z",
+    "created_at_timestamp": 1680948300,
+    "latitude": 48.8646,
+    "longitude": 2.3522,
+    "geohash": "u09tvx",
+    "label_indexes": [
+      9,
+      10,
+      11,
+      3,
+      12
+    ],
+    "caption_index": 14
+  },
+  "87bc9f1064bdedda01f09ccedce00b44e44822ff": {
+    "hash": "87bc9f1064bdedda01f09ccedce00b44e44822ff",
+    "average_hash": "87bc9f1064bdedda",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-shots2go-30580419.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/87bc9f1064bdedda01f09ccedce00b44e44822ff.webp",
+    "file_type": "IMAGE",
+    "created_at": "2022-10-19T15:40:00Z",
+    "created_at_timestamp": 1666194000,
+    "latitude": 42.6327,
+    "longitude": 18.1117,
+    "geohash": "srsfs1",
+    "label_indexes": [
+      13,
+      14,
+      15,
+      3,
+      16
+    ],
+    "caption_index": 15
+  },
+  "681978f63a72ecfe632440d1755210d9142125bd": {
+    "hash": "681978f63a72ecfe632440d1755210d9142125bd",
+    "average_hash": "681978f63a72ecfe",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-simon-s-574087187-17657406.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/681978f63a72ecfe632440d1755210d9142125bd.webp",
+    "file_type": "IMAGE",
+    "created_at": "2022-06-24T19:00:00Z",
+    "created_at_timestamp": 1656097200,
+    "latitude": 41.3834,
+    "longitude": 2.1726,
+    "geohash": "sp3e3m",
+    "label_indexes": [
+      0,
+      1,
+      2,
+      3,
+      17
+    ],
+    "caption_index": 16
+  },
+  "a929b8d7267855cca52a564b70e9058411b73b4a": {
+    "hash": "a929b8d7267855cca52a564b70e9058411b73b4a",
+    "average_hash": "a929b8d7267855cc",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-vurzie-kim-325095862-40176852.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/a929b8d7267855cca52a564b70e9058411b73b4a.webp",
+    "file_type": "IMAGE",
+    "created_at": "2021-09-11T13:20:00Z",
+    "created_at_timestamp": 1631366400,
+    "latitude": 38.7223,
+    "longitude": -9.1353,
+    "geohash": "eycs21",
+    "label_indexes": [
+      5,
+      6,
+      7,
+      0,
+      18
+    ],
+    "caption_index": 17
+  },
+  "456bb7125821972183b1085ac6c1379fe14e55fd": {
+    "hash": "456bb7125821972183b1085ac6c1379fe14e55fd",
+    "average_hash": "456bb71258219721",
+    "source_bucket_uri": "gs://photosphere-demo/media/pexels-yash-rawat-3062327-41314698.jpg",
+    "thumbnail_bucket_uri": "gs://photosphere-demo/thumbnails/456bb7125821972183b1085ac6c1379fe14e55fd.webp",
+    "file_type": "IMAGE",
+    "created_at": "2021-03-17T09:50:00Z",
+    "created_at_timestamp": 1615974600,
+    "latitude": 47.3809,
+    "longitude": 8.5457,
+    "geohash": "u0qjd3",
+    "label_indexes": [
+      9,
+      10,
+      11,
+      3,
+      19
+    ],
+    "caption_index": 18
+  },
+  "07386f568647f0d9c588383f7462e336890d2906": {
+    "hash": "07386f568647f0d9c588383f7462e336890d2906",
+    "average_hash": "07386f568647f0d9",
+    "source_bucket_uri": "gs://photosphere-demo/media/12202572_2160_3840_60fps.mp4",
+    "thumbnail_bucket_uri": null,
+    "file_type": "VIDEO",
+    "created_at": "2020-08-14T17:30:00Z",
+    "created_at_timestamp": 1597426200,
+    "latitude": 64.1546,
+    "longitude": -21.9386,
+    "geohash": "ge2kuy",
+    "label_indexes": [
+      25,
+      26,
+      0,
+      27,
+      20
+    ],
+    "caption_index": 19
+  },
+  "03d311e441dc621c30808a17e13abb66584a101e": {
+    "hash": "03d311e441dc621c30808a17e13abb66584a101e",
+    "average_hash": "03d311e441dc621c",
+    "source_bucket_uri": "gs://photosphere-demo/media/14423624_3840_2160_30fps.mp4",
+    "thumbnail_bucket_uri": null,
+    "file_type": "VIDEO",
+    "created_at": "2026-08-18T17:45:00Z",
+    "created_at_timestamp": 1787075100,
+    "latitude": 35.6682,
+    "longitude": 139.6583,
+    "geohash": "xn76fj",
+    "label_indexes": [
+      25,
+      26,
+      0,
+      27,
+      21
+    ],
+    "caption_index": 20
+  },
+  "0e40562b7d01762281b1401e074591dee3ee3d0a": {
+    "hash": "0e40562b7d01762281b1401e074591dee3ee3d0a",
+    "average_hash": "0e40562b7d017622",
+    "source_bucket_uri": "gs://photosphere-demo/media/16346586_1920_1080_30fps.mp4",
+    "thumbnail_bucket_uri": null,
+    "file_type": "VIDEO",
+    "created_at": "2026-06-12T10:30:00Z",
+    "created_at_timestamp": 1781260200,
+    "latitude": 35.0076,
+    "longitude": 135.7761,
+    "geohash": "xn0x1s",
+    "label_indexes": [
+      25,
+      26,
+      0,
+      27,
+      22
+    ],
+    "caption_index": 21
+  }
+}

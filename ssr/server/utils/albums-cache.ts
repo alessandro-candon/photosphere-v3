@@ -1,6 +1,6 @@
 import { resolve } from 'node:path'
 import { createError } from 'h3'
-import { SHA1_REGEX, type AlbumSummary } from '#shared/index'
+import { findAlbumIndexByName, SHA1_REGEX, toAlbumSummary, type AlbumSummary } from '#shared/index'
 import type { AlbumRecord, MediaDatabaseSnapshot } from '../types/cache'
 import { createAsyncMutex, createSingleFlight } from './async-mutex'
 import {
@@ -157,34 +157,7 @@ export const getAlbums = async (
   return await albumsSingleFlight.run(`${fileName}:${entryEpoch}`, loadAlbums)
 }
 
-export const toAlbumSummary = (
-  album: AlbumRecord,
-  snapshot?: MediaDatabaseSnapshot | null
-): AlbumSummaryDto => {
-  const coverThumbnails: string[] = []
-  for (const hash of album.hashes) {
-    if (coverThumbnails.length >= 4) break
-    if (snapshot) {
-      const rec = snapshot.recordsByHash[hash]
-      if (!rec) continue
-      if (rec.thumbnail_bucket_uri === null && rec.file_type !== 'IMAGE') continue
-    }
-    coverThumbnails.push(`/api/media/${hash}?variant=thumbnail`)
-  }
-  return {
-    name: album.name,
-    totalFiles: album.hashes.length,
-    coverThumbnails,
-  }
-}
-
-export const findAlbumIndexByName = (albums: AlbumRecord[], targetName: string): number => {
-  const trimmed = targetName.trim()
-  const exactIdx = albums.findIndex((a) => a.name === trimmed)
-  if (exactIdx !== -1) return exactIdx
-  const lower = trimmed.toLowerCase()
-  return albums.findIndex((a) => a.name.trim().toLowerCase() === lower)
-}
+export { findAlbumIndexByName, toAlbumSummary }
 
 const persistAlbumsWriteThrough = async (
   nextAlbums: AlbumRecord[],

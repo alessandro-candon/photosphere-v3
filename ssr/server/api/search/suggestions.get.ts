@@ -1,5 +1,6 @@
 import { defineEventHandler, getQuery } from 'h3'
 import { useRuntimeConfig } from '#imports'
+import { computeSearchSuggestions } from '#shared/search-suggestions'
 import type { SearchSuggestion } from '#shared/types'
 import { getLanguageDictionaries, normalizeLanguageCode } from '../../utils/file-database-cache'
 import {
@@ -32,40 +33,7 @@ export default defineEventHandler(async (event) => {
     captionsSuffix: dbNames.captionsSuffix,
   })
 
-  const needle = rawQ.toLowerCase()
-  const prefixMatches: SearchSuggestionItem[] = []
-  const substringMatches: SearchSuggestionItem[] = []
-  const seenText = new Set<string>()
-
-  const collectFromDict = (dict: Record<string, string>, kind: 'label' | 'caption') => {
-    for (const [rawIdx, text] of Object.entries(dict)) {
-      const lower = text.toLowerCase()
-      if (!lower.includes(needle)) continue
-      const dedupeKey = `${kind}:${lower}`
-      if (seenText.has(dedupeKey)) continue
-      seenText.add(dedupeKey)
-
-      const entry: SearchSuggestionItem = {
-        text,
-        kind,
-        index: Number(rawIdx),
-      }
-      if (lower.startsWith(needle)) {
-        prefixMatches.push(entry)
-      } else {
-        substringMatches.push(entry)
-      }
-    }
-  }
-
-  if (!field || field === 'labels') {
-    collectFromDict(dicts.labels, 'label')
-  }
-  if (!field || field === 'captions') {
-    collectFromDict(dicts.captions, 'caption')
-  }
-
   return {
-    suggestions: [...prefixMatches, ...substringMatches].slice(0, limit),
+    suggestions: computeSearchSuggestions(dicts, rawQ, field, limit),
   }
 })

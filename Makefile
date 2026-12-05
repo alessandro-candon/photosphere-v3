@@ -1,4 +1,4 @@
-.PHONY: setup init dev dev-gcs cli cli-docker lint typecheck test check build docker-build ssr-docker-build ssr-docker-run
+.PHONY: setup init dev dev-gcs cli cli-docker lint typecheck test check build docker-build ssr-docker-build ssr-docker-run demo-setup demo-data demo-dev demo-build demo-preview demo-test
 
 ARGS ?=
 MEDIA_DIR ?= ./data/media
@@ -61,3 +61,21 @@ ssr-docker-run: ssr-docker-build
 		-p $(SSR_PORT):3000 \
 		-v photosphere_cache_$(CLIENT):/app/.photosphere-cache \
 		photosphere-ssr:$(CLIENT)
+
+demo-setup:
+	cd demo && pnpm install
+
+demo-data:
+	cd demo && pnpm prepare:data
+
+demo-dev:
+	cd demo && pnpm dev
+
+demo-build:
+	cd demo && pnpm generate
+
+demo-preview:
+	cd demo && pnpm preview
+
+demo-test:
+	cd demo && pnpm test && pnpm type-check

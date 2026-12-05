@@ -1,4 +1,5 @@
-import { resolve } from 'node:path'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { defineNuxtConfig } from 'nuxt/config'
 import {
@@ -9,6 +10,7 @@ import {
 } from './server/utils/photosphere-config'
 import { normalizeAllowedEmails } from './shared/constants'
 
+const currentDir = dirname(fileURLToPath(import.meta.url))
 const skipConfigLoad = isOfflineTestOrTypecheck() || isBuildWithoutConfig()
 const fileConfig: PhotosphereConfig | null = skipConfigLoad ? null : loadPhotosphereConfig()
 
@@ -18,14 +20,14 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
   modules: ['@pinia/nuxt'],
-  css: ['~/assets/main.css'],
+  css: [resolve(currentDir, 'app/assets/main.css')],
   vite: {
     plugins: [tailwindcss()],
   },
   components: [
-    { path: '~/components/ui', pathPrefix: false },
-    { path: '~/components/common', pathPrefix: false },
-    { path: '~/components/organisms', pathPrefix: false },
+    { path: resolve(currentDir, 'app/components/ui'), pathPrefix: false },
+    { path: resolve(currentDir, 'app/components/common'), pathPrefix: false },
+    { path: resolve(currentDir, 'app/components/organisms'), pathPrefix: false },
   ],
   app: {
     head: {
