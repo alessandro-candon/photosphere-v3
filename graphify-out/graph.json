@@ -7307,7 +7307,7 @@
       "file_type": "code",
       "norm_label": "onkeydown()",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L249"
+      "source_location": "L250"
     },
     {
       "id": "ssr_app_composables_usemediafeed_isaborterror",
@@ -19710,7 +19710,7 @@
       "file_type": "code",
       "norm_label": "emit",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L235"
+      "source_location": "L236"
     },
     {
       "id": "ssr_app_components_organisms_medialightbox_formatteddate",
@@ -19721,7 +19721,7 @@
       "file_type": "code",
       "norm_label": "formatteddate",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L245"
+      "source_location": "L246"
     },
     {
       "id": "ssr_app_components_organisms_medialightbox_props",
@@ -19732,7 +19732,7 @@
       "file_type": "code",
       "norm_label": "props",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L225"
+      "source_location": "L226"
     },
     {
       "id": "ssr_app_components_organisms_medialightbox_showinfo",
@@ -19743,7 +19743,7 @@
       "file_type": "code",
       "norm_label": "showinfo",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L243"
+      "source_location": "L244"
     },
     {
       "id": "ssr_app_components_organisms_medialightbox_t_locale",
@@ -19754,7 +19754,7 @@
       "file_type": "code",
       "norm_label": "{ t, locale }",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L223"
+      "source_location": "L224"
     },
     {
       "id": "ssr_app_composables_usemediafeed",
@@ -36415,7 +36415,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L246",
+      "source_location": "L247",
       "weight": 1.0
     },
     {
@@ -36427,7 +36427,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L252",
+      "source_location": "L253",
       "weight": 1.0
     },
     {
@@ -47525,7 +47525,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L216",
+      "source_location": "L217",
       "weight": 1.0
     },
     {
@@ -47537,7 +47537,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L217",
+      "source_location": "L218",
       "weight": 1.0
     },
     {
@@ -47549,7 +47549,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L221",
+      "source_location": "L222",
       "weight": 1.0
     },
     {
@@ -47561,7 +47561,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L221",
+      "source_location": "L222",
       "weight": 1.0
     },
     {
@@ -47573,7 +47573,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L221",
+      "source_location": "L222",
       "weight": 1.0
     },
     {
@@ -47585,7 +47585,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L221",
+      "source_location": "L222",
       "weight": 1.0
     },
     {
@@ -59497,7 +59497,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L204",
+      "source_location": "L205",
       "weight": 1.0
     },
     {
@@ -59509,7 +59509,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L205",
+      "source_location": "L206",
       "weight": 1.0
     },
     {
@@ -59521,7 +59521,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L216",
+      "source_location": "L217",
       "weight": 1.0
     },
     {
@@ -59533,7 +59533,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L217",
+      "source_location": "L218",
       "weight": 1.0
     },
     {
@@ -59545,7 +59545,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L218",
+      "source_location": "L219",
       "weight": 1.0
     },
     {
@@ -59557,7 +59557,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L219",
+      "source_location": "L220",
       "weight": 1.0
     },
     {
@@ -59569,7 +59569,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L220",
+      "source_location": "L221",
       "weight": 1.0
     },
     {
@@ -59581,7 +59581,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L221",
+      "source_location": "L222",
       "type_only": true,
       "weight": 1.0
     },
@@ -82660,7 +82660,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L223",
+      "source_location": "L224",
       "weight": 1.0
     },
     {
@@ -82671,7 +82671,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L225",
+      "source_location": "L226",
       "weight": 1.0
     },
     {
@@ -82682,7 +82682,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L235",
+      "source_location": "L236",
       "weight": 1.0
     },
     {
@@ -82693,7 +82693,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L243",
+      "source_location": "L244",
       "weight": 1.0
     },
     {
@@ -82704,7 +82704,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L245",
+      "source_location": "L246",
       "weight": 1.0
     },
     {
@@ -94318,7 +94318,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "ssr/app/components/organisms/MediaLightbox.vue",
-      "source_location": "L262",
+      "source_location": "L263",
       "weight": 1.0
     },
     {
@@ -102677,5 +102677,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "14b44f045a5af7a1c55b934c202e017da21e7b51"
+  "built_at_commit": "a69fdd7779a9d55cb3cef5ab2da74cbd1503e550"
 }

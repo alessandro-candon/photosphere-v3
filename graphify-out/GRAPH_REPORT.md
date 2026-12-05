@@ -1,7 +1,7 @@
 # Graph Report - photosphere-v3  (2026-12-05)
 
 ## Corpus Check
-- 262 files · ~2,528,424 words
+- 262 files · ~2,528,427 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 7, .example 2, .toml 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `14b44f04`
+- Built from commit: `a69fdd77`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -711,11 +711,11 @@ Nodes (3): thumbnail_bucket_uri, pattern, type
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `MediaRecord` connect `MediaRecord` to `typing`, `make_gcs`, `EasyNMTTranslator`, `GCSStorageClient`, `types.ts`, `PhotosphereSettings`, `SkippedManager`, `KeyValueStore`, `reconcile.py`, `AINotConfiguredError`, `PerceptualHashIndex`, `Photosphere v3 SSR Webapp — Feature-by-Feature Recreation Roadmap`?**
-  _High betweenness centrality (0.236) - this node is a cross-community bridge._
+  _High betweenness centrality (0.239) - this node is a cross-community bridge._
 - **Why does `Phase 1 — Media Proxy, Derived Indexes & Read-Only Gallery + Lightbox (`/`)` connect `types.ts` to `composables-and-shared.test.ts`, `Photosphere v3 SSR Webapp — Feature-by-Feature Recreation Roadmap`, `MediaRecord`?**
-  _High betweenness centrality (0.179) - this node is a cross-community bridge._
+  _High betweenness centrality (0.181) - this node is a cross-community bridge._
 - **Why does `useMediaFeed()` connect `composables-and-shared.test.ts` to `settings.vue`, `types.ts`, `useAppI18n`, `settings.ts`, `pages/index.vue`, `memories.vue`, `Photosphere v3 SSR Webapp — Feature-by-Feature Recreation Roadmap`, `[albumName].vue`?**
-  _High betweenness centrality (0.076) - this node is a cross-community bridge._
+  _High betweenness centrality (0.078) - this node is a cross-community bridge._
 - **Are the 44 inferred relationships involving `PhotosphereSettings` (e.g. with `_build_gcs_client()` and `doctor()`) actually correct?**
   _`PhotosphereSettings` has 44 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 24 inferred relationships involving `KeyValueStore` (e.g. with `Package Boundary & Ownership` and `KeyValueDictionary`) actually correct?**
