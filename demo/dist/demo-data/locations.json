@@ -1,0 +1,74 @@
+[
+  {
+    "placeId": "rome",
+    "displayName": "Rome, Italy",
+    "lat": 41.9028,
+    "lng": 12.4964
+  },
+  {
+    "placeId": "florence",
+    "displayName": "Florence, Italy",
+    "lat": 43.7696,
+    "lng": 11.2558
+  },
+  {
+    "placeId": "paris",
+    "displayName": "Paris, France",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  {
+    "placeId": "dubrovnik",
+    "displayName": "Dubrovnik, Croatia",
+    "lat": 42.6407,
+    "lng": 18.1077
+  },
+  {
+    "placeId": "barcelona",
+    "displayName": "Barcelona, Spain",
+    "lat": 41.3874,
+    "lng": 2.1686
+  },
+  {
+    "placeId": "lisbon",
+    "displayName": "Lisbon, Portugal",
+    "lat": 38.7223,
+    "lng": -9.1393
+  },
+  {
+    "placeId": "zurich",
+    "displayName": "Zurich, Switzerland",
+    "lat": 47.3769,
+    "lng": 8.5417
+  },
+  {
+    "placeId": "reykjavik",
+    "displayName": "Reykjavik, Iceland",
+    "lat": 64.1466,
+    "lng": -21.9426
+  },
+  {
+    "placeId": "tokyo",
+    "displayName": "Tokyo, Japan",
+    "lat": 35.6762,
+    "lng": 139.6503
+  },
+  {
+    "placeId": "kyoto",
+    "displayName": "Kyoto, Japan",
+    "lat": 35.0116,
+    "lng": 135.7681
+  },
+  {
+    "placeId": "new-york",
+    "displayName": "New York, United States",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  {
+    "placeId": "san-francisco",
+    "displayName": "San Francisco, United States",
+    "lat": 37.7749,
+    "lng": -122.4194
+  }
+]

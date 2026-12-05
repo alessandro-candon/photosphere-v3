@@ -109,6 +109,7 @@
             v-else-if="item.fileType === 'VIDEO'"
             :key="item.hash"
             :src="item.sourceUrl"
+            :poster="item.thumbnailUrl || undefined"
             controls
             playsinline
             class="max-h-full max-w-full rounded-md bg-black"

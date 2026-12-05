@@ -1,0 +1,40 @@
+{
+  "name": "photosphere-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "PHOTOSPHERE_BUILD_WITHOUT_CONFIG=1 nuxt dev --port 3001",
+    "generate": "PHOTOSPHERE_BUILD_WITHOUT_CONFIG=1 nuxt generate",
+    "build": "PHOTOSPHERE_BUILD_WITHOUT_CONFIG=1 nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "PHOTOSPHERE_BUILD_WITHOUT_CONFIG=1 nuxt prepare",
+    "prepare:data": "uv run --project ../cli python scripts/build_demo_dataset.py",
+    "test": "vitest run",
+    "type-check": "PHOTOSPHERE_BUILD_WITHOUT_CONFIG=1 nuxt typecheck"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "leaflet": "^1.9.4",
+    "leaflet.heat": "^0.2.0",
+    "lucide-vue-next": "^1.0.0",
+    "nuxt": "4.7.0",
+    "pinia": "^3.0.4",
+    "pinia-plugin-persistedstate": "^4.7.1",
+    "reka-ui": "^2.11.0",
+    "tailwind-merge": "^3.7.1",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.35",
+    "vue-i18n": "^11.4.24",
+    "vue-router": "^5.1.0"
+  },
+  "devDependencies": {
+    "@nuxt/kit": "^4.6.4",
+    "@pinia/nuxt": "^0.11.3",
+    "@types/leaflet": "^1.9.22",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.10",
+    "vue-tsc": "^3.3.9"
+  }
+}

@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{$ as e,F as t,M as n,X as r,bt as i,vt as a}from"#entry";import{a as o}from"./KfIaiZEn.js";var s=Object.assign(t({__name:`Card`,props:{class:{default:``}},setup(t){let s=t;return(t,c)=>(r(),n(`section`,{class:i(a(o)(`rounded-xl border border-border bg-surface text-foreground shadow-sm`,s.class))},[e(t.$slots,`default`)],2))}}),{__name:`Card`});export{s as t};
