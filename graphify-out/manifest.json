@@ -498,116 +498,116 @@
     "semantic_hash": ""
   },
   "demo/app/composables/useFirebaseAuth.ts": {
-    "mtime": 1796461165.4900126,
-    "seen": 1796469278.5584397,
+    "mtime": 1796476025.819947,
+    "seen": 1796476080.5227802,
     "ast_hash": "606414b948511b011ed6302c92d91049",
     "semantic_hash": ""
   },
   "demo/app/composables/usePhotosphereApi.ts": {
-    "mtime": 1796461219.0793173,
-    "seen": 1796469278.558441,
+    "mtime": 1796476025.820036,
+    "seen": 1796476080.5227826,
     "ast_hash": "0945651d8d1eca96808eb4e0d82dc9b4",
     "semantic_hash": ""
   },
   "demo/app/plugins/demo-auth.client.ts": {
-    "mtime": 1796461016.4331658,
-    "seen": 1796469278.5584424,
+    "mtime": 1796476025.820036,
+    "seen": 1796476080.5227842,
     "ast_hash": "4aecd94619e346038600653265ca2d4a",
     "semantic_hash": ""
   },
   "demo/app/utils/demo-engine.ts": {
-    "mtime": 1796461016.4521658,
-    "seen": 1796469278.5584445,
+    "mtime": 1796476025.820128,
+    "seen": 1796476080.5227864,
     "ast_hash": "78f1891ac26e235f384534b7e8bc7b7a",
     "semantic_hash": ""
   },
   "demo/nuxt.config.ts": {
-    "mtime": 1796469245.9812331,
-    "seen": 1796469278.5584455,
+    "mtime": 1796476025.943844,
+    "seen": 1796476080.5227878,
     "ast_hash": "02eae9c426ec21a201fb1921c38949bd",
     "semantic_hash": ""
   },
   "demo/package.json": {
-    "mtime": 1796461084.272551,
-    "seen": 1796469278.558447,
+    "mtime": 1796476025.943914,
+    "seen": 1796476080.52279,
     "ast_hash": "7491e125b1d1d98021cf6e899da4b2a9",
     "semantic_hash": ""
   },
   "demo/public/demo-data/en_photosphere_image_caption_database_cloud.json": {
-    "mtime": 1796469675.26755,
-    "seen": 1796475289.508138,
+    "mtime": 1796476025.9452004,
+    "seen": 1796476080.5227916,
     "ast_hash": "ddfbe356338049c707165849f7586ec4",
     "semantic_hash": ""
   },
   "demo/public/demo-data/en_photosphere_image_labelling_database_cloud.json": {
-    "mtime": 1796469675.2672825,
-    "seen": 1796475289.5081408,
+    "mtime": 1796476025.9452717,
+    "seen": 1796476080.5227938,
     "ast_hash": "4ec446e55d403697ffe0fca87f624bc1",
     "semantic_hash": ""
   },
   "demo/public/demo-data/it_photosphere_image_caption_database_cloud.json": {
-    "mtime": 1796469675.2676888,
-    "seen": 1796475289.508143,
+    "mtime": 1796476025.9453468,
+    "seen": 1796476080.5227954,
     "ast_hash": "e16f4e7c77a7495ba1636dc8757219b3",
     "semantic_hash": ""
   },
   "demo/public/demo-data/it_photosphere_image_labelling_database_cloud.json": {
-    "mtime": 1796469675.267406,
-    "seen": 1796475289.5081446,
+    "mtime": 1796476025.9454265,
+    "seen": 1796476080.5227973,
     "ast_hash": "c369f1fca154f323867593ef6c6da08e",
     "semantic_hash": ""
   },
   "demo/public/demo-data/locations.json": {
-    "mtime": 1796469675.2680676,
-    "seen": 1796475289.5081465,
+    "mtime": 1796476025.9455013,
+    "seen": 1796476080.5227988,
     "ast_hash": "842c008aba6aac6dd36cd42b73a10a01",
     "semantic_hash": ""
   },
   "demo/public/demo-data/media_manifest.json": {
-    "mtime": 1796469675.2682557,
-    "seen": 1796475289.508148,
+    "mtime": 1796476025.9455726,
+    "seen": 1796476080.5228007,
     "ast_hash": "f2389a3820e7fbee1a0f409d6dc56d84",
     "semantic_hash": ""
   },
   "demo/public/demo-data/photosphere_albums.json": {
-    "mtime": 1796469675.2678206,
-    "seen": 1796475289.5081499,
+    "mtime": 1796476025.9456463,
+    "seen": 1796476080.5228024,
     "ast_hash": "8ecaa5c3eba2de6fab403ddac3be1251",
     "semantic_hash": ""
   },
   "demo/public/demo-data/photosphere_database_cloud.json": {
-    "mtime": 1796469675.267105,
-    "seen": 1796475289.5081518,
+    "mtime": 1796476025.9457436,
+    "seen": 1796476080.5228043,
     "ast_hash": "ec8a2b26a56656795e2f7a4515a535ae",
     "semantic_hash": ""
   },
   "demo/public/demo-data/photosphere_deleted.json": {
-    "mtime": 1796469675.2679193,
-    "seen": 1796475289.5081534,
+    "mtime": 1796476025.9458146,
+    "seen": 1796476080.5228057,
     "ast_hash": "58e0494c51d30eb3494f7c9198986bb9",
     "semantic_hash": ""
   },
   "demo/scripts/build_demo_dataset.py": {
-    "mtime": 1796469434.6033165,
-    "seen": 1796469488.276329,
+    "mtime": 1796476026.093043,
+    "seen": 1796476080.5228074,
     "ast_hash": "86b97b6f2f1022838d6d59d29fd57032",
     "semantic_hash": ""
   },
   "demo/test/demo-engine.test.ts": {
-    "mtime": 1796461748.0115428,
-    "seen": 1796469278.5584598,
+    "mtime": 1796476026.0932274,
+    "seen": 1796476080.5228097,
     "ast_hash": "c1e28e49291cba43b24c792a1360f794",
     "semantic_hash": ""
   },
   "demo/tsconfig.json": {
-    "mtime": 1796460958.4178364,
-    "seen": 1796469278.558461,
+    "mtime": 1796476026.0933635,
+    "seen": 1796476080.5228117,
     "ast_hash": "07807a46dbdf0707e8087ac313b83239",
     "semantic_hash": ""
   },
   "demo/vitest.config.ts": {
-    "mtime": 1796461165.5020127,
-    "seen": 1796469278.558462,
+    "mtime": 1796476026.0934541,
+    "seen": 1796476080.5228136,
     "ast_hash": "11a0f35b79a3d3593f7f4df92cf7f23f",
     "semantic_hash": ""
   },
@@ -720,8 +720,8 @@
     "semantic_hash": ""
   },
   "ssr/app/components/organisms/MediaLightbox.vue": {
-    "mtime": 1796475268.213565,
-    "seen": 1796475289.508199,
+    "mtime": 1796476026.4120963,
+    "seen": 1796476080.5228496,
     "ast_hash": "0c0113f2a83b210ff23759df5e9af9be",
     "semantic_hash": ""
   },
@@ -840,8 +840,8 @@
     "semantic_hash": ""
   },
   "ssr/app/composables/usePhotosphereApi.ts": {
-    "mtime": 1796460922.1316304,
-    "seen": 1796469278.5585072,
+    "mtime": 1796476026.4121315,
+    "seen": 1796476080.5228877,
     "ast_hash": "702ae4d891785042a31760550dd2a6e0",
     "semantic_hash": ""
   },
@@ -1020,8 +1020,8 @@
     "semantic_hash": ""
   },
   "ssr/nuxt.config.ts": {
-    "mtime": 1796461132.662826,
-    "seen": 1796469278.5585434,
+    "mtime": 1796476026.4126189,
+    "seen": 1796476080.5229437,
     "ast_hash": "9e4f1219dbbc286dd0d44184968c4855",
     "semantic_hash": ""
   },
@@ -1146,8 +1146,8 @@
     "semantic_hash": ""
   },
   "ssr/server/api/search/suggestions.get.ts": {
-    "mtime": 1796460902.67152,
-    "seen": 1796469278.5585701,
+    "mtime": 1796476026.4127567,
+    "seen": 1796476080.5229824,
     "ast_hash": "7adac4f3de26a057754f4cc9b8357a77",
     "semantic_hash": ""
   },
@@ -1218,8 +1218,8 @@
     "semantic_hash": ""
   },
   "ssr/server/types/cache/index.ts": {
-    "mtime": 1796460902.64252,
-    "seen": 1796469278.5585847,
+    "mtime": 1796476026.412868,
+    "seen": 1796476080.5230057,
     "ast_hash": "7f22897c3fd8fd2a57850eb1ee70bf4f",
     "semantic_hash": ""
   },
@@ -1230,8 +1230,8 @@
     "semantic_hash": ""
   },
   "ssr/server/utils/albums-cache.ts": {
-    "mtime": 1796460948.299779,
-    "seen": 1796469278.558587,
+    "mtime": 1796476026.4130101,
+    "seen": 1796476080.5230093,
     "ast_hash": "a8318abc13bf5b26d02457751ccb04ce",
     "semantic_hash": ""
   },
@@ -1248,26 +1248,26 @@
     "semantic_hash": ""
   },
   "ssr/server/utils/file-database-cache.ts": {
-    "mtime": 1796460922.1126304,
-    "seen": 1796469278.5585904,
+    "mtime": 1796476026.4131494,
+    "seen": 1796476080.523015,
     "ast_hash": "01c743dfa50d574a4a0d72063fe1714a",
     "semantic_hash": ""
   },
   "ssr/server/utils/file-filters.ts": {
-    "mtime": 1796460902.65652,
-    "seen": 1796469278.5585916,
+    "mtime": 1796476074.6304684,
+    "seen": 1796476080.5230167,
     "ast_hash": "53cf6a4b1fdaaadcd4e7fe541a164ee0",
     "semantic_hash": ""
   },
   "ssr/server/utils/geohash.ts": {
-    "mtime": 1796460902.65052,
-    "seen": 1796469278.5585928,
+    "mtime": 1796476026.413363,
+    "seen": 1796476080.5230186,
     "ast_hash": "11032f55254a5de6897f989b635beec7",
     "semantic_hash": ""
   },
   "ssr/server/utils/map-aggregation.ts": {
-    "mtime": 1796460902.66452,
-    "seen": 1796469278.5585938,
+    "mtime": 1796476074.6305718,
+    "seen": 1796476080.5230203,
     "ast_hash": "1757c17155a492887263f422cd563eed",
     "semantic_hash": ""
   },
@@ -1302,8 +1302,8 @@
     "semantic_hash": ""
   },
   "ssr/shared/albums.ts": {
-    "mtime": 1796460891.1294546,
-    "seen": 1796469278.558601,
+    "mtime": 1796476026.413596,
+    "seen": 1796476080.5230317,
     "ast_hash": "5dbf03786cb0a2316e44452d02be0a78",
     "semantic_hash": ""
   },
@@ -1320,38 +1320,38 @@
     "semantic_hash": ""
   },
   "ssr/shared/geohash.ts": {
-    "mtime": 1796460891.0974543,
-    "seen": 1796469278.5586042,
+    "mtime": 1796476026.4136662,
+    "seen": 1796476080.5230367,
     "ast_hash": "630f9e10f180b594e26b7936ecdaa632",
     "semantic_hash": ""
   },
   "ssr/shared/index.ts": {
-    "mtime": 1796460902.63652,
-    "seen": 1796469278.5586057,
+    "mtime": 1796476026.4137692,
+    "seen": 1796476080.5230381,
     "ast_hash": "fed7dd38e6d75901f5d4f20a5951bf28",
     "semantic_hash": ""
   },
   "ssr/shared/map-aggregation.ts": {
-    "mtime": 1796460891.1174545,
-    "seen": 1796469278.5586069,
+    "mtime": 1796476026.4138682,
+    "seen": 1796476080.52304,
     "ast_hash": "9c346058a98f18795e88a3b071584ddc",
     "semantic_hash": ""
   },
   "ssr/shared/media-filters.ts": {
-    "mtime": 1796460948.6196651,
-    "seen": 1796469278.5586078,
+    "mtime": 1796476026.4139724,
+    "seen": 1796476080.5230417,
     "ast_hash": "fec8f582ebca75d4d3505b603056186e",
     "semantic_hash": ""
   },
   "ssr/shared/media-index.ts": {
-    "mtime": 1796460891.1034544,
-    "seen": 1796469278.5586092,
+    "mtime": 1796476026.414059,
+    "seen": 1796476080.5230436,
     "ast_hash": "6f6101228575f4ce9bb6f1fd8d6b430b",
     "semantic_hash": ""
   },
   "ssr/shared/search-suggestions.ts": {
-    "mtime": 1796460891.1234546,
-    "seen": 1796469278.5586107,
+    "mtime": 1796476026.4141512,
+    "seen": 1796476080.5230455,
     "ast_hash": "d74ae11bc4e49f4ae0a7e8c876e29e45",
     "semantic_hash": ""
   },
@@ -1476,14 +1476,14 @@
     "semantic_hash": ""
   },
   "demo/README.md": {
-    "mtime": 1796461120.3447561,
-    "seen": 1796469278.5586348,
+    "mtime": 1796476025.8191278,
+    "seen": 1796476080.5230854,
     "ast_hash": "19417663a7110612f89593c4588de354",
     "semantic_hash": ""
   },
   "demo/pnpm-workspace.yaml": {
-    "mtime": 1796460958.4008365,
-    "seen": 1796469278.5586362,
+    "mtime": 1796476025.9450324,
+    "seen": 1796476080.5230873,
     "ast_hash": "827b6e876c7b8e936a36460c02f66224",
     "semantic_hash": ""
   },
@@ -1596,230 +1596,230 @@
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/024d411243d985aefdb3d598db2fefd7730db1a3.webp": {
-    "mtime": 1796469654.493578,
-    "seen": 1796475289.5084836,
+    "mtime": 1796476026.0315177,
+    "seen": 1796476080.5231237,
     "ast_hash": "2dbf440b353b7c4b2a9f928cb02e0a6a",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/0c0962ff66f0b4b381a3261d4a1ec372ef02c59a.webp": {
-    "mtime": 1796469659.7536082,
-    "seen": 1796475289.5084853,
+    "mtime": 1796476026.0318317,
+    "seen": 1796476080.5231254,
     "ast_hash": "fa006e0dfcfac5141f13c77447739ca0",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/0f6e1f647f5c557fa3a2bfe76c9b02cfcdb4ae36.webp": {
-    "mtime": 1796469666.0676444,
-    "seen": 1796475289.5084872,
+    "mtime": 1796476026.0322914,
+    "seen": 1796476080.5231276,
     "ast_hash": "7eced746ca3ac7e419324868ae72f9ef",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/1e800be6692480d9b2fede921c6daa2a47cd96d7.webp": {
-    "mtime": 1796469663.6176302,
-    "seen": 1796475289.5084887,
+    "mtime": 1796476026.0331402,
+    "seen": 1796476080.5231295,
     "ast_hash": "cc8ed51894217fd02e2fade936f039d3",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/34543435ace1784180f1fd563931f678864d165b.webp": {
-    "mtime": 1796469653.7555737,
-    "seen": 1796475289.5084903,
+    "mtime": 1796476026.0334544,
+    "seen": 1796476080.523131,
     "ast_hash": "301feb23f59b5cd703b70d830cb50584",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/3fcb6fd0c4dd699a1aa22dfa67f040e178bb0c72.webp": {
-    "mtime": 1796469664.8996377,
-    "seen": 1796475289.5084918,
+    "mtime": 1796476026.034036,
+    "seen": 1796476080.5231326,
     "ast_hash": "e83cf155b39e9d1a82e41d243f48d1b3",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/456bb7125821972183b1085ac6c1379fe14e55fd.webp": {
-    "mtime": 1796469671.8456776,
-    "seen": 1796475289.5084937,
+    "mtime": 1796476026.0425055,
+    "seen": 1796476080.5231345,
     "ast_hash": "bb7657f4f1b0a48be551176428f159d7",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/523fbaf27ae47da48651e447cf89a1cebc1a44c1.webp": {
-    "mtime": 1796469652.929569,
-    "seen": 1796475289.508495,
+    "mtime": 1796476026.0850224,
+    "seen": 1796476080.5231366,
     "ast_hash": "b5a848679370bb8d5886b788f0a306bb",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/681978f63a72ecfe632440d1755210d9142125bd.webp": {
-    "mtime": 1796469669.2536626,
-    "seen": 1796475289.5084965,
+    "mtime": 1796476026.085464,
+    "seen": 1796476080.5231385,
     "ast_hash": "2e8a3821821f2fb285af1c81e49bdc80",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/6aae1fc887a7833bf046b359e7bfc7907135aad9.webp": {
-    "mtime": 1796469655.877586,
-    "seen": 1796475289.5084987,
+    "mtime": 1796476026.0861094,
+    "seen": 1796476080.5231404,
     "ast_hash": "d2e9818ff94ef0d89d1591beb350a3de",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/6e9c39bcc092812f627b9d715bb872a53bdf4b7e.webp": {
-    "mtime": 1796469662.0856216,
-    "seen": 1796475289.5085006,
+    "mtime": 1796476026.0864308,
+    "seen": 1796476080.5231419,
     "ast_hash": "f3347fd68833714071b5981b0d74a244",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/865dcaa8b4a2233f875c92a98272c78368247d1f.webp": {
-    "mtime": 1796469657.1415932,
-    "seen": 1796475289.5085022,
+    "mtime": 1796476026.0869653,
+    "seen": 1796476080.5231438,
     "ast_hash": "b6ed902c81a5a657430eb800447c58b5",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/87bc9f1064bdedda01f09ccedce00b44e44822ff.webp": {
-    "mtime": 1796469668.1276562,
-    "seen": 1796475289.508504,
+    "mtime": 1796476026.087301,
+    "seen": 1796476080.5231452,
     "ast_hash": "f56913ebe5876c932fcb9e8ea5a8a33d",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/8ef86f5ea3d15c2dfa9668437cdae6ca9e07b8cf.webp": {
-    "mtime": 1796469661.098616,
-    "seen": 1796475289.5085053,
+    "mtime": 1796476026.0877967,
+    "seen": 1796476080.5231469,
     "ast_hash": "1ccba4fc25d7371f3646c364f0d9c024",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/a929b8d7267855cca52a564b70e9058411b73b4a.webp": {
-    "mtime": 1796469670.4186692,
-    "seen": 1796475289.5085073,
+    "mtime": 1796476026.088268,
+    "seen": 1796476080.5231485,
     "ast_hash": "5064e0c99e07e127c67b57f9f38da35f",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/ade057487695a4d4f9d52baec68cbb637591d4ed.webp": {
-    "mtime": 1796469658.6086016,
-    "seen": 1796475289.508509,
+    "mtime": 1796476026.089045,
+    "seen": 1796476080.5231504,
     "ast_hash": "3cabc8b2da4da29eb0f1fae2f20af7f4",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/afbc57e26527036853da6aa2aab91a28cc4db6d0.webp": {
-    "mtime": 1796469667.1916509,
-    "seen": 1796475289.5085104,
+    "mtime": 1796476026.0897272,
+    "seen": 1796476080.5231519,
     "ast_hash": "6710002abb318ee29034030be00ccced",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/bf74d307096d64c45efae1c9606415409fa03cf7.webp": {
-    "mtime": 1796469650.6695561,
-    "seen": 1796475289.5085127,
+    "mtime": 1796476026.0900345,
+    "seen": 1796476080.5231533,
     "ast_hash": "f254f75be7a2332c4b0ea63ae9ddf1f1",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/ef6652104e8064203411c1f4d5b60d6f80a59954.webp": {
-    "mtime": 1796469651.867563,
-    "seen": 1796475289.5085146,
+    "mtime": 1796476026.0907495,
+    "seen": 1796476080.5231552,
     "ast_hash": "2a2063144a497d14c5e9f270d27d6562",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/024d411243d985aefdb3d598db2fefd7730db1a3.webp": {
-    "mtime": 1796469654.7915797,
-    "seen": 1796475289.508518,
+    "mtime": 1796476026.0910227,
+    "seen": 1796476080.523159,
     "ast_hash": "089656b2904d283537928e1f0af43f8a",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/0c0962ff66f0b4b381a3261d4a1ec372ef02c59a.webp": {
-    "mtime": 1796469660.1046102,
-    "seen": 1796475289.5085196,
+    "mtime": 1796476026.09114,
+    "seen": 1796476080.523161,
     "ast_hash": "2c64bd984bae313c39e70b8ea0c154dd",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/0f6e1f647f5c557fa3a2bfe76c9b02cfcdb4ae36.webp": {
-    "mtime": 1796469666.2486455,
-    "seen": 1796475289.5085216,
+    "mtime": 1796476026.0912187,
+    "seen": 1796476080.5231626,
     "ast_hash": "cde5acef52966ae2da89c70aa1224ce7",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/1e800be6692480d9b2fede921c6daa2a47cd96d7.webp": {
-    "mtime": 1796469663.934632,
-    "seen": 1796475289.508523,
+    "mtime": 1796476026.091338,
+    "seen": 1796476080.5231645,
     "ast_hash": "dbb809d4b6d27e76782fa373c50ba5c0",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/34543435ace1784180f1fd563931f678864d165b.webp": {
-    "mtime": 1796469653.8845747,
-    "seen": 1796475289.5085247,
+    "mtime": 1796476026.0914357,
+    "seen": 1796476080.523166,
     "ast_hash": "9cb38d128f6bd88f29ac27f43c3003d6",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/3fcb6fd0c4dd699a1aa22dfa67f040e178bb0c72.webp": {
-    "mtime": 1796469665.0836387,
-    "seen": 1796475289.5085263,
+    "mtime": 1796476026.0915265,
+    "seen": 1796476080.5231674,
     "ast_hash": "4ae627658a9c4a90e4c654085feeccac",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/456bb7125821972183b1085ac6c1379fe14e55fd.webp": {
-    "mtime": 1796469672.1756794,
-    "seen": 1796475289.50853,
+    "mtime": 1796476026.0917323,
+    "seen": 1796476080.5231712,
     "ast_hash": "1a33415e638812be694fafc95d2fed5e",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/523fbaf27ae47da48651e447cf89a1cebc1a44c1.webp": {
-    "mtime": 1796469653.1825705,
-    "seen": 1796475289.5085335,
+    "mtime": 1796476026.0918882,
+    "seen": 1796476080.5231748,
     "ast_hash": "6f8eb2215c633f23b2db50d771f6e27a",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/681978f63a72ecfe632440d1755210d9142125bd.webp": {
-    "mtime": 1796469669.485664,
-    "seen": 1796475289.5085354,
+    "mtime": 1796476026.09199,
+    "seen": 1796476080.5231764,
     "ast_hash": "83baaad49d0fad43c53a372809b3c5c8",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/6aae1fc887a7833bf046b359e7bfc7907135aad9.webp": {
-    "mtime": 1796469656.2755883,
-    "seen": 1796475289.508537,
+    "mtime": 1796476026.0920813,
+    "seen": 1796476080.5231786,
     "ast_hash": "91cf73193188f45e8d71604e7873b259",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/6e9c39bcc092812f627b9d715bb872a53bdf4b7e.webp": {
-    "mtime": 1796469662.2956228,
-    "seen": 1796475289.5085387,
+    "mtime": 1796476026.0921848,
+    "seen": 1796476080.5231807,
     "ast_hash": "de4c66902244e613be5c4ab578b48dad",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/865dcaa8b4a2233f875c92a98272c78368247d1f.webp": {
-    "mtime": 1796469657.3315942,
-    "seen": 1796475289.5085404,
+    "mtime": 1796476026.092261,
+    "seen": 1796476080.5231824,
     "ast_hash": "626d41532f4bbb2c3c24e0e2200709e4",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/87bc9f1064bdedda01f09ccedce00b44e44822ff.webp": {
-    "mtime": 1796469668.3356574,
-    "seen": 1796475289.5085423,
+    "mtime": 1796476026.0923507,
+    "seen": 1796476080.5231843,
     "ast_hash": "30c37fcd0d86fe127acb4445210e3173",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/8ef86f5ea3d15c2dfa9668437cdae6ca9e07b8cf.webp": {
-    "mtime": 1796469661.3626175,
-    "seen": 1796475289.5085435,
+    "mtime": 1796476026.0924473,
+    "seen": 1796476080.5231862,
     "ast_hash": "e260e8b7597c89185bb50178a5ee8072",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/a929b8d7267855cca52a564b70e9058411b73b4a.webp": {
-    "mtime": 1796469670.5636702,
-    "seen": 1796475289.5085456,
+    "mtime": 1796476026.092545,
+    "seen": 1796476080.523188,
     "ast_hash": "d41505da8798049cbc6a26bdb44895df",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/ade057487695a4d4f9d52baec68cbb637591d4ed.webp": {
-    "mtime": 1796469658.9256034,
-    "seen": 1796475289.508547,
+    "mtime": 1796476026.0926762,
+    "seen": 1796476080.52319,
     "ast_hash": "e3a23de67e56b82e97b87d229f4eb067",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/afbc57e26527036853da6aa2aab91a28cc4db6d0.webp": {
-    "mtime": 1796469667.3556519,
-    "seen": 1796475289.508549,
+    "mtime": 1796476026.0927553,
+    "seen": 1796476080.5231917,
     "ast_hash": "84a2b3d57ca783ea1af151960e7de8dd",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/bf74d307096d64c45efae1c9606415409fa03cf7.webp": {
-    "mtime": 1796469650.8655572,
-    "seen": 1796475289.5085504,
+    "mtime": 1796476026.0928524,
+    "seen": 1796476080.5231936,
     "ast_hash": "dbc24353483819b72c50974a4309c585",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/ef6652104e8064203411c1f4d5b60d6f80a59954.webp": {
-    "mtime": 1796469652.0895643,
-    "seen": 1796475289.5085518,
+    "mtime": 1796476026.0929337,
+    "seen": 1796476080.5231955,
     "ast_hash": "605016f3ee5ec23de439132d264ff346",
     "semantic_hash": ""
   },
@@ -1842,170 +1842,170 @@
     "semantic_hash": ""
   },
   "resources/original_images/pexels-2447358-40527564.jpg": {
-    "mtime": 1796461597.4614697,
-    "seen": 1796469278.5587049,
+    "mtime": 1796476026.1149447,
+    "seen": 1796476080.5232036,
     "ast_hash": "054b1a8b98d29ff1242bd5e29938ab64",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-andreasebnerfotografie-28350234.jpg": {
-    "mtime": 1796461603.6455047,
-    "seen": 1796469278.5587063,
+    "mtime": 1796476026.120217,
+    "seen": 1796476080.523205,
     "ast_hash": "8e5273cf829844cbd9e00b2692447406",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-christina-petsos-200616875-14017209.jpg": {
-    "mtime": 1796461614.741568,
-    "seen": 1796469278.5587075,
+    "mtime": 1796476026.12341,
+    "seen": 1796476080.523207,
     "ast_hash": "8686d681aedef7b926dd3f58ad420998",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-dang-vu-hai-683750211-40063777.jpg": {
-    "mtime": 1796461616.4695778,
-    "seen": 1796469278.5587084,
+    "mtime": 1796476026.1286466,
+    "seen": 1796476080.5232086,
     "ast_hash": "27d73a64014a9c926bed45dbc06531e7",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-davidohboy-10698377.jpg": {
-    "mtime": 1796461620.734602,
-    "seen": 1796469278.5587099,
+    "mtime": 1796476026.1423109,
+    "seen": 1796476080.5232108,
     "ast_hash": "e1a1389b75c78ea866b77f8f33c4f7f2",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-efrem-efre-2786187-39637286.jpg": {
-    "mtime": 1796461596.1114619,
-    "seen": 1796469278.558711,
+    "mtime": 1796476026.165709,
+    "seen": 1796476080.5232122,
     "ast_hash": "a241493c917d40e1bd25f57c4c9f2c3c",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-fidan-nazim-qizi-134456769-39083619.jpg": {
-    "mtime": 1796461623.8046196,
-    "seen": 1796469278.558712,
+    "mtime": 1796476026.1689937,
+    "seen": 1796476080.5232139,
     "ast_hash": "37b39c06cdc40628d0ddd2abe31e67c1",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-gabriel-franco-2165766252-41049099.jpg": {
-    "mtime": 1796461630.6726587,
-    "seen": 1796469278.5587132,
+    "mtime": 1796476026.187608,
+    "seen": 1796476080.5232155,
     "ast_hash": "aaec103ec5127eb074d8027ea39d9359",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-josh_-dago__-377312171-33691595.jpg": {
-    "mtime": 1796461637.071695,
-    "seen": 1796469278.5587144,
+    "mtime": 1796476026.207575,
+    "seen": 1796476080.5232172,
     "ast_hash": "028f12f55513a61fa32f5a63a8f236b4",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-lorenza-magnaghi-660554185-29336031.jpg": {
-    "mtime": 1796461640.8237164,
-    "seen": 1796469278.5587153,
+    "mtime": 1796476026.2129967,
+    "seen": 1796476080.5232189,
     "ast_hash": "4a100f88b361c9b2e96b1d9d14509831",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-martinleitgebphotos-39407843.jpg": {
-    "mtime": 1796461664.4938512,
-    "seen": 1796469278.5587168,
+    "mtime": 1796476026.220888,
+    "seen": 1796476080.5232208,
     "ast_hash": "d944f50ec1d0fa8d3a4f0312141d5056",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-mihaela-joe-2165256436-40974657.jpg": {
-    "mtime": 1796461670.8298872,
-    "seen": 1796469278.5587177,
+    "mtime": 1796476026.2289584,
+    "seen": 1796476080.5232224,
     "ast_hash": "793a9606ceda705cd4808a04e8b3d06c",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-nadine-k-1867759008-32831614.jpg": {
-    "mtime": 1796461676.3469186,
-    "seen": 1796469278.5587192,
+    "mtime": 1796476026.2325552,
+    "seen": 1796476080.523224,
     "ast_hash": "8eefd305bb90d0ebde1704478bef007f",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-pexels-user-2165147599-40491272.jpg": {
-    "mtime": 1796461682.2509522,
-    "seen": 1796469278.5587206,
+    "mtime": 1796476026.2392466,
+    "seen": 1796476080.5232258,
     "ast_hash": "29a77363898b7e30a30fed9a8da3fdab",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-rynocerontem-9004923.jpg": {
-    "mtime": 1796461687.449982,
-    "seen": 1796469278.5587218,
+    "mtime": 1796476026.2432678,
+    "seen": 1796476080.5232277,
     "ast_hash": "7a9b8f399d12e7779f382660770b7024",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-shots2go-30580419.jpg": {
-    "mtime": 1796461693.3530154,
-    "seen": 1796469278.5587227,
+    "mtime": 1796476026.2521734,
+    "seen": 1796476080.5232291,
     "ast_hash": "1510150fed686adc057b44c37817923a",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-simon-s-574087187-17657406.jpg": {
-    "mtime": 1796461698.6850457,
-    "seen": 1796469278.5587244,
+    "mtime": 1796476026.2607431,
+    "seen": 1796476080.523231,
     "ast_hash": "c3eb9df837670379c48b387c9ed98131",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-vurzie-kim-325095862-40176852.jpg": {
-    "mtime": 1796461701.9140642,
-    "seen": 1796469278.5587256,
+    "mtime": 1796476026.2671306,
+    "seen": 1796476080.523233,
     "ast_hash": "ba612b5353498f1f185bac5bda928fcd",
     "semantic_hash": ""
   },
   "resources/original_images/pexels-yash-rawat-3062327-41314698.jpg": {
-    "mtime": 1796461736.4402606,
-    "seen": 1796469278.558727,
+    "mtime": 1796476026.2776923,
+    "seen": 1796476080.5232346,
     "ast_hash": "f30d0612be12d47e83e2c1df2be2bc62",
     "semantic_hash": ""
   },
   "resources/original_videos/12202572_2160_3840_60fps.mp4": {
-    "mtime": 1796461988.163694,
-    "seen": 1796469278.5587318,
+    "mtime": 1796476026.3649194,
+    "seen": 1796476080.523242,
     "ast_hash": "04950b41d560af0b0e6515b482539e24",
     "semantic_hash": ""
   },
   "resources/original_videos/16346586_1920_1080_30fps.mp4": {
-    "mtime": 1796461783.5555289,
-    "seen": 1796469278.5587327,
+    "mtime": 1796476026.3724883,
+    "seen": 1796476080.5232434,
     "ast_hash": "e62d0caddbe1458d85f050ec5a7bb1e3",
     "semantic_hash": ""
   },
   "resources/original_videos/20446096-uhd_3840_2160_30fps.mp4": {
-    "mtime": 1796461963.097551,
-    "seen": 1796469278.5587342,
+    "mtime": 1796476026.4116905,
+    "seen": 1796476080.5232456,
     "ast_hash": "1c0e87ebcd686db6f25839cb3d4744cd",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/0014d71af95c691a054962b3db8141752dbafca0.webp": {
-    "mtime": 1796469673.6096876,
-    "seen": 1796475289.508516,
+    "mtime": 1796476026.0909119,
+    "seen": 1796476080.523157,
     "ast_hash": "1e1bad8b83b8d97b7813b72cceaf8c77",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/3ff0ea436fee4c9a2c47ce419873d7dbe5a42351.webp": {
-    "mtime": 1796469673.9686897,
-    "seen": 1796475289.5085278,
+    "mtime": 1796476026.0916395,
+    "seen": 1796476080.5231693,
     "ast_hash": "29a937b91b13c9d0b14c69758f2616e7",
     "semantic_hash": ""
   },
   "demo/public/demo-media/thumbnails/4a20cbafea17d7cd3bdeb39716b365f160243aa3.webp": {
-    "mtime": 1796469675.2506971,
-    "seen": 1796475289.5085318,
+    "mtime": 1796476026.091813,
+    "seen": 1796476080.523173,
     "ast_hash": "847caaf3eaadbeee087a0d17122770da",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/0014d71af95c691a054962b3db8141752dbafca0.mp4": {
-    "mtime": 1796461988.163694,
-    "seen": 1796469488.2767785,
+    "mtime": 1796476026.0309234,
+    "seen": 1796476080.5232365,
     "ast_hash": "04950b41d560af0b0e6515b482539e24",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/3ff0ea436fee4c9a2c47ce419873d7dbe5a42351.mp4": {
-    "mtime": 1796461783.5555289,
-    "seen": 1796469488.27678,
+    "mtime": 1796476026.041661,
+    "seen": 1796476080.5232384,
     "ast_hash": "e62d0caddbe1458d85f050ec5a7bb1e3",
     "semantic_hash": ""
   },
   "demo/public/demo-media/sources/4a20cbafea17d7cd3bdeb39716b365f160243aa3.mp4": {
-    "mtime": 1796461963.097551,
-    "seen": 1796469488.276781,
+    "mtime": 1796476026.0844998,
+    "seen": 1796476080.52324,
     "ast_hash": "1c0e87ebcd686db6f25839cb3d4744cd",
     "semantic_hash": ""
   }
