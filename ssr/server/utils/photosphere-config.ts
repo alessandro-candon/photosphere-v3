@@ -181,11 +181,102 @@ export const validatePhotosphereConfig = (raw: unknown): PhotosphereConfig => {
   }
 }
 
+export const parseNonNegativeIntEnv = (raw: string | undefined, fallback: number): number => {
+  if (raw === undefined || raw.trim() === '') {
+    return fallback
+  }
+  const parsed = Number(raw)
+  if (!Number.isFinite(parsed) || parsed < 0) {
+    return fallback
+  }
+  return Math.floor(parsed)
+}
+
+export const loadPhotosphereConfigFromEnv = (
+  env: NodeJS.ProcessEnv = process.env
+): PhotosphereConfig | null => {
+  const apiKey = (env.FIREBASE_API_KEY || '').trim()
+  const authDomain = (env.FIREBASE_AUTH_DOMAIN || '').trim()
+  const projectId = (env.FIREBASE_PROJECT_ID || env.GCP_PROJECT_ID || '').trim()
+  const mediaBucket = (env.PHOTOSPHERE_MEDIA_BUCKET || '').trim()
+  const dataBucket = (env.PHOTOSPHERE_DATA_BUCKET || '').trim()
+  const storageBucket = (env.FIREBASE_STORAGE_BUCKET || mediaBucket).trim()
+  const appId = (env.FIREBASE_APP_ID || '').trim()
+  const rawAllowedEmails = (env.ALLOWED_EMAILS || '').trim()
+  const adminEmail = (env.ADMIN_EMAIL || '').trim()
+
+  const requiredPresent = [
+    apiKey,
+    authDomain,
+    projectId,
+    storageBucket,
+    appId,
+    mediaBucket,
+    dataBucket,
+    rawAllowedEmails,
+    adminEmail,
+  ].every((val) => val.length > 0)
+
+  if (!requiredPresent) {
+    return null
+  }
+
+  const allowedEmails = rawAllowedEmails
+    .split(',')
+    .map((item) => item.trim().toLowerCase())
+    .filter((item) => item.length > 0)
+
+  const mediaStorageClass =
+    env.PHOTOSPHERE_MEDIA_STORAGE_CLASS === 'STANDARD' ||
+    env.PHOTOSPHERE_MEDIA_STORAGE_CLASS === 'ARCHIVE'
+      ? env.PHOTOSPHERE_MEDIA_STORAGE_CLASS
+      : 'ARCHIVE'
+  const dataStorageClass =
+    env.PHOTOSPHERE_DATA_STORAGE_CLASS === 'STANDARD' ||
+    env.PHOTOSPHERE_DATA_STORAGE_CLASS === 'ARCHIVE'
+      ? env.PHOTOSPHERE_DATA_STORAGE_CLASS
+      : 'STANDARD'
+
+  return validatePhotosphereConfig({
+    version: 1,
+    gcp: {
+      project_id: (env.GCP_PROJECT_ID || projectId).trim(),
+      location: (env.GCP_LOCATION || 'europe-west8').trim(),
+    },
+    storage: {
+      media_bucket: mediaBucket,
+      media_storage_class: mediaStorageClass,
+      data_bucket: dataBucket,
+      data_storage_class: dataStorageClass,
+    },
+    firebase: {
+      project_id: projectId,
+      app_id: appId,
+      api_key: apiKey,
+      auth_domain: authDomain,
+      storage_bucket: storageBucket,
+      messaging_sender_id: (env.FIREBASE_MESSAGING_SENDER_ID || 'env').trim(),
+    },
+    auth: {
+      allowed_emails: allowedEmails,
+      admin_email: adminEmail,
+    },
+    pipeline: {
+      default_lang: (env.NUXT_PUBLIC_DEFAULT_LANG || 'en').trim(),
+      target_lang: (env.PHOTOSPHERE_TARGET_LANG || 'it').trim(),
+    },
+  })
+}
+
 export const loadPhotosphereConfig = (explicitPath?: string): PhotosphereConfig => {
   const resolved = resolvePhotosphereConfigPath(explicitPath)
   if (!resolved) {
+    const envConfig = loadPhotosphereConfigFromEnv()
+    if (envConfig) {
+      return envConfig
+    }
     throw new Error(
-      'Missing photosphere.config.json. Run `make init` to provision the environment before starting SSR.'
+      'Missing photosphere.config.json and required environment variables. Run `make init` or pass Photosphere env vars before starting SSR.'
     )
   }
   let parsed: unknown

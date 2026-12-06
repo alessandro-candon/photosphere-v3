@@ -1,0 +1,420 @@
+"""Idempotent Google Cloud Run Admin API v2 deployer for Photosphere SSR."""
+
+from __future__ import annotations
+
+import re
+import secrets
+from dataclasses import dataclass, field
+from typing import Any
+from urllib.parse import urlparse
+
+from photosphere.init.models import PhotosphereConfig
+from photosphere.init.rest_client import GoogleRestClient, RestApiError
+
+DEFAULT_SSR_IMAGE = "docker.io/acando14/photosphere-ssr:latest"
+DEFAULT_SERVICE_NAME = "photosphere-ssr"
+DEFAULT_CONTAINER_PORT = 3000
+DEFAULT_MOUNTED_VOLUME_PATH = "/tmp/photosphere-cache"
+DEFAULT_MEDIA_CACHE_BYTES = 128 * 1024 * 1024  # 128 MiB
+DEFAULT_MAX_VIDEO_CACHE_BYTES = 0  # Stream videos without filling /tmp RAM
+
+_CLOUD_RUN_REGION_RE = re.compile(r"^[a-z]+-[a-z]+[0-9]+$")
+_SERVICE_NAME_RE = re.compile(r"^[a-z](?:[a-z0-9-]{0,47}[a-z0-9])?$")
+
+
+class DeployError(RuntimeError):
+    """Raised when Cloud Run deployment validation or API calls fail."""
+
+
+@dataclass(frozen=True)
+class DeployOptions:
+    """Parameters controlling a Cloud Run SSR deployment."""
+
+    image: str = DEFAULT_SSR_IMAGE
+    service_name: str = DEFAULT_SERVICE_NAME
+    region: str = "europe-west8"
+    memory: str = "1Gi"
+    cpu: str = "1"
+    min_instances: int = 0
+    max_instances: int = 1
+    timeout_seconds: int = 300
+    media_cache_max_bytes: int = DEFAULT_MEDIA_CACHE_BYTES
+    max_video_cache_bytes: int = DEFAULT_MAX_VIDEO_CACHE_BYTES
+    session_secret: str | None = None
+    rotate_session_secret: bool = False
+    allow_unauthenticated: bool = True
+    configure_auth_domain: bool = True
+
+
+@dataclass(frozen=True)
+class DeployResult:
+    """Outcome of a Cloud Run deployment."""
+
+    project_id: str
+    region: str
+    service_name: str
+    image: str
+    service_url: str
+    created: bool
+    session_secret_reused: bool
+    auth_domain_added: bool
+    warnings: list[str] = field(default_factory=list)
+
+
+def validate_cloud_run_region(region: str) -> str:
+    """Validate that a region is a concrete GCP region (not EU/US multi-region)."""
+    cleaned = region.strip().lower()
+    if not _CLOUD_RUN_REGION_RE.match(cleaned):
+        raise DeployError(
+            f"Invalid Cloud Run region '{region}'. "
+            "Multi-regions (e.g. EU, US) are not supported by Cloud Run; "
+            "pass an explicit --region such as 'europe-west8' or 'europe-west1'."
+        )
+    return cleaned
+
+
+def validate_service_name(service_name: str) -> str:
+    """Validate a Cloud Run service name (RFC 1035 lowercase label, max 49 chars)."""
+    cleaned = service_name.strip().lower()
+    if not _SERVICE_NAME_RE.match(cleaned):
+        raise DeployError(
+            f"Invalid Cloud Run service name '{service_name}'. "
+            "Use lowercase letters, digits, and hyphens, starting with a letter."
+        )
+    return cleaned
+
+
+def extract_existing_env_var(service: dict[str, Any] | None, name: str) -> str | None:
+    """Extract an environment variable value from an existing Cloud Run v2 Service."""
+    if not service:
+        return None
+    template = service.get("template")
+    if not isinstance(template, dict):
+        return None
+    containers = template.get("containers")
+    if not isinstance(containers, list) or not containers:
+        return None
+    first_container = containers[0]
+    if not isinstance(first_container, dict):
+        return None
+    env_list = first_container.get("env")
+    if not isinstance(env_list, list):
+        return None
+    for item in env_list:
+        if isinstance(item, dict) and item.get("name") == name:
+            value = item.get("value")
+            if isinstance(value, str) and value.strip():
+                return value.strip()
+    return None
+
+
+def resolve_session_secret(
+    existing_service: dict[str, Any] | None,
+    options: DeployOptions,
+) -> tuple[str, bool]:
+    """Return (secret_value, reused_existing) for PHOTOSPHERE_SESSION_SECRET."""
+    if options.session_secret and options.session_secret.strip():
+        return options.session_secret.strip(), False
+    if not options.rotate_session_secret:
+        existing = extract_existing_env_var(
+            existing_service, "PHOTOSPHERE_SESSION_SECRET"
+        )
+        if existing:
+            return existing, True
+    return secrets.token_hex(32), False
+
+
+def build_ssr_env_vars(
+    config: PhotosphereConfig,
+    options: DeployOptions,
+    session_secret: str,
+) -> list[dict[str, str]]:
+    """Map PhotosphereConfig + DeployOptions into Cloud Run container env vars."""
+    env_map: dict[str, str] = {
+        "NODE_ENV": "production",
+        "NITRO_HOST": "0.0.0.0",
+        "NITRO_PORT": str(DEFAULT_CONTAINER_PORT),
+        "GCP_PROJECT_ID": config.gcp.project_id,
+        "GCP_LOCATION": config.gcp.location,
+        "FIREBASE_API_KEY": config.firebase.api_key,
+        "FIREBASE_AUTH_DOMAIN": config.firebase.auth_domain,
+        "FIREBASE_PROJECT_ID": config.firebase.project_id,
+        "FIREBASE_STORAGE_BUCKET": config.firebase.storage_bucket,
+        "FIREBASE_APP_ID": config.firebase.app_id,
+        "FIREBASE_MESSAGING_SENDER_ID": config.firebase.messaging_sender_id,
+        "PHOTOSPHERE_MEDIA_BUCKET": config.storage.media_bucket,
+        "PHOTOSPHERE_MEDIA_STORAGE_CLASS": config.storage.media_storage_class,
+        "PHOTOSPHERE_DATA_BUCKET": config.storage.data_bucket,
+        "PHOTOSPHERE_DATA_STORAGE_CLASS": config.storage.data_storage_class,
+        "ALLOWED_EMAILS": ",".join(config.auth.allowed_emails),
+        "ADMIN_EMAIL": config.auth.admin_email,
+        "NUXT_PUBLIC_DEFAULT_LANG": config.pipeline.default_lang,
+        "PHOTOSPHERE_TARGET_LANG": config.pipeline.target_lang,
+        "PHOTOSPHERE_MOUNTED_VOLUME_PATH": DEFAULT_MOUNTED_VOLUME_PATH,
+        "PHOTOSPHERE_MEDIA_CACHE_MAX_BYTES": str(options.media_cache_max_bytes),
+        "PHOTOSPHERE_MEDIA_CACHE_MAX_VIDEO_BYTES": str(options.max_video_cache_bytes),
+        "PHOTOSPHERE_SESSION_SECRET": session_secret,
+    }
+    return [{"name": key, "value": value} for key, value in env_map.items()]
+
+
+def build_service_payload(
+    config: PhotosphereConfig,
+    options: DeployOptions,
+    session_secret: str,
+) -> dict[str, Any]:
+    """Construct the Cloud Run Admin API v2 Service specification."""
+    return {
+        "ingress": "INGRESS_TRAFFIC_ALL",
+        "template": {
+            "scaling": {
+                "minInstanceCount": options.min_instances,
+                "maxInstanceCount": options.max_instances,
+            },
+            "timeout": f"{options.timeout_seconds}s",
+            "containers": [
+                {
+                    "image": options.image,
+                    "ports": [{"containerPort": DEFAULT_CONTAINER_PORT}],
+                    "resources": {
+                        "limits": {
+                            "cpu": options.cpu,
+                            "memory": options.memory,
+                        },
+                        "cpuIdle": True,
+                        "startupCpuBoost": True,
+                    },
+                    "startupProbe": {
+                        "httpGet": {
+                            "path": "/api/healthz",
+                            "port": DEFAULT_CONTAINER_PORT,
+                        },
+                        "initialDelaySeconds": 2,
+                        "timeoutSeconds": 5,
+                        "periodSeconds": 5,
+                        "failureThreshold": 12,
+                    },
+                    "env": build_ssr_env_vars(config, options, session_secret),
+                }
+            ],
+        },
+    }
+
+
+class CloudRunDeployer:
+    """Deploys Photosphere SSR to Cloud Run via Google REST APIs."""
+
+    def __init__(self, rest_client: GoogleRestClient) -> None:
+        self._rest = rest_client
+
+    def enable_cloud_run_api(self, project_id: str) -> None:
+        """Enable run.googleapis.com on the target GCP project."""
+        url = (
+            f"https://serviceusage.googleapis.com/v1/projects/{project_id}"
+            "/services:batchEnable"
+        )
+        _, data = self._rest.request_json(
+            "POST",
+            url,
+            json_body={"serviceIds": ["run.googleapis.com"]},
+            retry_without_quota_header=True,
+        )
+        if not data.get("done") and data.get("name"):
+            self._rest.poll_lro(
+                f"https://serviceusage.googleapis.com/v1/{data['name']}"
+            )
+
+    def get_existing_service(
+        self, project_id: str, region: str, service_name: str
+    ) -> dict[str, Any] | None:
+        """Fetch an existing Cloud Run v2 Service or return None if not found."""
+        url = (
+            f"https://run.googleapis.com/v2/projects/{project_id}"
+            f"/locations/{region}/services/{service_name}"
+        )
+        status, data = self._rest.request_json("GET", url, allow_statuses=(404,))
+        if status == 404:
+            return None
+        return data
+
+    def upsert_service(
+        self,
+        project_id: str,
+        region: str,
+        service_name: str,
+        payload: dict[str, Any],
+        *,
+        exists: bool,
+    ) -> str:
+        """Create or update the Cloud Run service and return its live HTTPS URI."""
+        if exists:
+            url = (
+                f"https://run.googleapis.com/v2/projects/{project_id}"
+                f"/locations/{region}/services/{service_name}"
+            )
+            _, op = self._rest.request_json("PATCH", url, json_body=payload)
+        else:
+            url = (
+                f"https://run.googleapis.com/v2/projects/{project_id}"
+                f"/locations/{region}/services"
+            )
+            _, op = self._rest.request_json(
+                "POST",
+                url,
+                params={"serviceId": service_name},
+                json_body=payload,
+            )
+
+        result = op
+        if not op.get("done") and op.get("name"):
+            result = self._rest.poll_lro(
+                f"https://run.googleapis.com/v2/{op['name']}",
+                timeout_seconds=300.0,
+            )
+        elif isinstance(op.get("response"), dict):
+            result = op["response"]
+
+        uri = result.get("uri")
+        if not isinstance(uri, str) or not uri.strip():
+            refreshed = self.get_existing_service(project_id, region, service_name)
+            uri = refreshed.get("uri") if refreshed else None
+        if not isinstance(uri, str) or not uri.strip():
+            raise DeployError(
+                f"Cloud Run service '{service_name}' deployed, but no URI was returned."
+            )
+        return uri.strip()
+
+    def ensure_public_invoker(
+        self, project_id: str, region: str, service_name: str
+    ) -> None:
+        """Grant roles/run.invoker to allUsers so browsers can load the login page."""
+        base = (
+            f"https://run.googleapis.com/v2/projects/{project_id}"
+            f"/locations/{region}/services/{service_name}"
+        )
+        _, policy = self._rest.request_json("GET", f"{base}:getIamPolicy")
+        bindings = list(policy.get("bindings", []))
+        for binding in bindings:
+            if (
+                isinstance(binding, dict)
+                and binding.get("role") == "roles/run.invoker"
+                and "allUsers" in binding.get("members", [])
+            ):
+                return
+
+        updated = False
+        for binding in bindings:
+            if isinstance(binding, dict) and binding.get("role") == "roles/run.invoker":
+                members = list(binding.get("members", []))
+                members.append("allUsers")
+                binding["members"] = members
+                updated = True
+                break
+        if not updated:
+            bindings.append({"role": "roles/run.invoker", "members": ["allUsers"]})
+
+        new_policy: dict[str, Any] = {"bindings": bindings}
+        if "etag" in policy:
+            new_policy["etag"] = policy["etag"]
+        if "version" in policy:
+            new_policy["version"] = policy["version"]
+
+        self._rest.request_json(
+            "POST",
+            f"{base}:setIamPolicy",
+            json_body={"policy": new_policy},
+        )
+
+    def ensure_firebase_authorized_domain(
+        self, project_id: str, service_url: str
+    ) -> tuple[bool, str | None]:
+        """Add the Cloud Run hostname to Firebase Auth authorizedDomains.
+
+        Returns (added_now, warning_message).
+        """
+        hostname = urlparse(service_url).hostname
+        if not hostname:
+            return False, f"Could not parse hostname from service URL '{service_url}'."
+
+        url = f"https://identitytoolkit.googleapis.com/admin/v2/projects/{project_id}/config"
+        try:
+            _, cfg = self._rest.request_json("GET", url)
+            domains = list(cfg.get("authorizedDomains", []))
+            if hostname in domains:
+                return False, None
+            domains.append(hostname)
+            self._rest.request_json(
+                "PATCH",
+                url,
+                params={"updateMask": "authorizedDomains"},
+                json_body={"authorizedDomains": domains},
+            )
+            return True, None
+        except RestApiError as exc:
+            console_url = (
+                "https://console.firebase.google.com/project/"
+                f"{project_id}/authentication/settings"
+            )
+            return (
+                False,
+                f"Could not automatically add '{hostname}' to Firebase Auth "
+                f"authorized domains ({exc}). Add it manually at {console_url}",
+            )
+
+    def deploy(self, config: PhotosphereConfig, options: DeployOptions) -> DeployResult:
+        """Run the full idempotent Cloud Run deployment workflow."""
+        project_id = config.gcp.project_id
+        region = validate_cloud_run_region(options.region)
+        service_name = validate_service_name(options.service_name)
+        normalized_options = DeployOptions(
+            image=options.image,
+            service_name=service_name,
+            region=region,
+            memory=options.memory,
+            cpu=options.cpu,
+            min_instances=options.min_instances,
+            max_instances=options.max_instances,
+            timeout_seconds=options.timeout_seconds,
+            media_cache_max_bytes=options.media_cache_max_bytes,
+            max_video_cache_bytes=options.max_video_cache_bytes,
+            session_secret=options.session_secret,
+            rotate_session_secret=options.rotate_session_secret,
+            allow_unauthenticated=options.allow_unauthenticated,
+            configure_auth_domain=options.configure_auth_domain,
+        )
+
+        self.enable_cloud_run_api(project_id)
+        existing = self.get_existing_service(project_id, region, service_name)
+        session_secret, reused = resolve_session_secret(existing, normalized_options)
+        payload = build_service_payload(config, normalized_options, session_secret)
+        service_url = self.upsert_service(
+            project_id,
+            region,
+            service_name,
+            payload,
+            exists=existing is not None,
+        )
+
+        if normalized_options.allow_unauthenticated:
+            self.ensure_public_invoker(project_id, region, service_name)
+
+        warnings: list[str] = []
+        auth_domain_added = False
+        if normalized_options.configure_auth_domain:
+            auth_domain_added, warning = self.ensure_firebase_authorized_domain(
+                project_id, service_url
+            )
+            if warning:
+                warnings.append(warning)
+
+        return DeployResult(
+            project_id=project_id,
+            region=region,
+            service_name=service_name,
+            image=normalized_options.image,
+            service_url=service_url,
+            created=existing is None,
+            session_secret_reused=reused,
+            auth_domain_added=auth_domain_added,
+            warnings=warnings,
+        )

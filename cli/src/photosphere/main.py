@@ -29,6 +29,7 @@ from photosphere.config import (
     profile_display_name,
     resolve_photosphere_config_path,
 )
+from photosphere.deploy.command import deploy_command
 from photosphere.init.command import init_command
 from photosphere.models.database import (
     AlbumRecord,
@@ -157,6 +158,7 @@ def cli(
 
 
 cli.add_command(init_command, name="init")
+cli.add_command(deploy_command, name="deploy")
 
 
 @cli.command()

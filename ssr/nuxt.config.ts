@@ -6,6 +6,7 @@ import {
   isBuildWithoutConfig,
   isOfflineTestOrTypecheck,
   loadPhotosphereConfig,
+  parseNonNegativeIntEnv,
   type PhotosphereConfig,
 } from './server/utils/photosphere-config'
 import { normalizeAllowedEmails } from './shared/constants'
@@ -71,10 +72,14 @@ export default defineNuxtConfig({
     },
     mediaCache: {
       directoryName: 'media',
-      maxCacheBytes:
-        Number(process.env.PHOTOSPHERE_MEDIA_CACHE_MAX_BYTES) || 2 * 1024 * 1024 * 1024,
-      maxCacheableVideoBytes:
-        Number(process.env.PHOTOSPHERE_MEDIA_CACHE_MAX_VIDEO_BYTES) || 100 * 1024 * 1024,
+      maxCacheBytes: parseNonNegativeIntEnv(
+        process.env.PHOTOSPHERE_MEDIA_CACHE_MAX_BYTES,
+        2 * 1024 * 1024 * 1024
+      ),
+      maxCacheableVideoBytes: parseNonNegativeIntEnv(
+        process.env.PHOTOSPHERE_MEDIA_CACHE_MAX_VIDEO_BYTES,
+        100 * 1024 * 1024
+      ),
     },
     location: {
       nominatimBaseUrl:

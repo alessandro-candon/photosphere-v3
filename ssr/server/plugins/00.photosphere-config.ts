@@ -5,6 +5,7 @@ import {
   applyConfigToProcessEnv,
   isOfflineTestOrTypecheck,
   loadPhotosphereConfig,
+  parseNonNegativeIntEnv,
 } from '../utils/photosphere-config'
 
 export default defineNitroPlugin((nitroApp) => {
@@ -56,6 +57,15 @@ export default defineNitroPlugin((nitroApp) => {
       process.env.PHOTOSPHERE_MOUNTED_VOLUME_PATH ||
       runtimeConfig.storage.mountedVolumePath ||
       resolve(process.cwd(), '.photosphere-cache')
+
+    runtimeConfig.mediaCache.maxCacheBytes = parseNonNegativeIntEnv(
+      process.env.PHOTOSPHERE_MEDIA_CACHE_MAX_BYTES,
+      runtimeConfig.mediaCache.maxCacheBytes
+    )
+    runtimeConfig.mediaCache.maxCacheableVideoBytes = parseNonNegativeIntEnv(
+      process.env.PHOTOSPHERE_MEDIA_CACHE_MAX_VIDEO_BYTES,
+      runtimeConfig.mediaCache.maxCacheableVideoBytes
+    )
 
     runtimeConfig.auth.allowedEmails = process.env.ALLOWED_EMAILS
       ? normalizeAllowedEmails(process.env.ALLOWED_EMAILS)
