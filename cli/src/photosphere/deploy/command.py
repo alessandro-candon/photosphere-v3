@@ -111,10 +111,19 @@ _MIB = 1024 * 1024
     ),
 )
 @click.option(
+    "--auth-domain",
+    "extra_auth_domains",
+    multiple=True,
+    help=(
+        "Extra hostname to whitelist in Firebase Auth authorized domains "
+        "(repeatable, e.g. --auth-domain photos.example.com)."
+    ),
+)
+@click.option(
     "--skip-auth-domain",
     is_flag=True,
     help=(
-        "Skip adding the Cloud Run *.run.app hostname "
+        "Skip adding the Cloud Run *.run.app hostnames "
         "to Firebase Auth authorized domains."
     ),
 )
@@ -138,6 +147,7 @@ def deploy_command(
     max_video_cache_mb: int,
     session_secret: str | None,
     rotate_session_secret: bool,
+    extra_auth_domains: tuple[str, ...],
     skip_auth_domain: bool,
     dry_run: bool,
 ) -> None:
@@ -180,6 +190,7 @@ def deploy_command(
         rotate_session_secret=rotate_session_secret,
         allow_unauthenticated=True,
         configure_auth_domain=not skip_auth_domain,
+        extra_auth_domains=extra_auth_domains,
     )
 
     if dry_run:
@@ -212,10 +223,20 @@ def deploy_command(
     action = "Created" if result.created else "Updated"
     click.echo(f"{action} Cloud Run service '{result.service_name}'")
     click.echo(f"  URL:            {result.service_url}")
+    for alt_url in result.service_urls[1:]:
+        click.echo(f"  Alt URL:        {alt_url}")
     click.echo(f"  Image:          {result.image}")
     secret_status = "reused existing" if result.session_secret_reused else "set new"
     click.echo(f"  Session secret: {secret_status}")
     if result.auth_domain_added:
-        click.echo("  Firebase Auth:  added Cloud Run hostname to authorized domains")
+        domains_str = ", ".join(result.authorized_domains) or "Cloud Run hostname"
+        click.echo(
+            f"  Firebase Auth:  whitelisted authorized domains ({domains_str})"
+        )
+    elif result.authorized_domains:
+        domains_str = ", ".join(result.authorized_domains)
+        click.echo(
+            f"  Firebase Auth:  authorized domains already present ({domains_str})"
+        )
     for warning in result.warnings:
         click.echo(f"Warning: {warning}", err=True)

@@ -84,6 +84,8 @@ class GoogleRestClient:
     ) -> None:
         self.project_id = project_id
         self.timeout = timeout
+        self._no_quota_creds: Any = None
+        self._no_quota_session: Any = None
         if session is not None:
             self._session = session
         else:
@@ -96,6 +98,7 @@ class GoogleRestClient:
             except StorageSyncError as exc:
                 raise BootstrapConfigError(str(exc)) from exc
             if isinstance(creds, CredentialsWithQuotaProject):
+                self._no_quota_creds = creds.with_quota_project(None)
                 creds = creds.with_quota_project(project_id)
             self._session = AuthorizedSession(creds)
 
@@ -119,7 +122,12 @@ class GoogleRestClient:
         req_headers = self._base_headers(include_quota=include_quota)
         if headers:
             req_headers.update(headers)
-        return self._session.request(
+        target_session = self._session
+        if not include_quota and self._no_quota_creds is not None:
+            if self._no_quota_session is None:
+                self._no_quota_session = AuthorizedSession(self._no_quota_creds)
+            target_session = self._no_quota_session
+        return target_session.request(
             method=method,
             url=url,
             json=json_body,

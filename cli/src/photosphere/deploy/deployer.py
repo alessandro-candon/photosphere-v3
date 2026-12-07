@@ -46,6 +46,7 @@ class DeployOptions:
     rotate_session_secret: bool = False
     allow_unauthenticated: bool = True
     configure_auth_domain: bool = True
+    extra_auth_domains: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -60,6 +61,8 @@ class DeployResult:
     created: bool
     session_secret_reused: bool
     auth_domain_added: bool
+    service_urls: list[str] = field(default_factory=list)
+    authorized_domains: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
 
@@ -84,6 +87,38 @@ def validate_service_name(service_name: str) -> str:
             "Use lowercase letters, digits, and hyphens, starting with a letter."
         )
     return cleaned
+
+
+def extract_service_urls(service: dict[str, Any] | None) -> list[str]:
+    """Extract all unique HTTPS URLs (`uri` and `urls`) from a Cloud Run v2 Service."""
+    if not isinstance(service, dict):
+        return []
+    collected: list[str] = []
+    primary = service.get("uri")
+    if isinstance(primary, str) and primary.strip():
+        collected.append(primary.strip())
+    raw_urls = service.get("urls")
+    if isinstance(raw_urls, list):
+        for item in raw_urls:
+            if isinstance(item, str) and item.strip():
+                cleaned = item.strip()
+                if cleaned not in collected:
+                    collected.append(cleaned)
+    return collected
+
+
+def extract_hostnames(urls_or_domains: list[str]) -> list[str]:
+    """Extract unique lowercased hostnames from full URLs or bare domain strings."""
+    hostnames: list[str] = []
+    for raw in urls_or_domains:
+        cleaned = raw.strip()
+        if not cleaned:
+            continue
+        parsed = urlparse(cleaned if "://" in cleaned else f"https://{cleaned}")
+        host = (parsed.hostname or "").strip().lower()
+        if host and host not in hostnames:
+            hostnames.append(host)
+    return hostnames
 
 
 def extract_existing_env_var(service: dict[str, Any] | None, name: str) -> str | None:
@@ -210,7 +245,7 @@ class CloudRunDeployer:
         self._rest = rest_client
 
     def enable_cloud_run_api(self, project_id: str) -> None:
-        """Enable run.googleapis.com on the target GCP project."""
+        """Enable run.googleapis.com and identitytoolkit.googleapis.com."""
         url = (
             f"https://serviceusage.googleapis.com/v1/projects/{project_id}"
             "/services:batchEnable"
@@ -218,7 +253,9 @@ class CloudRunDeployer:
         _, data = self._rest.request_json(
             "POST",
             url,
-            json_body={"serviceIds": ["run.googleapis.com"]},
+            json_body={
+                "serviceIds": ["run.googleapis.com", "identitytoolkit.googleapis.com"]
+            },
             retry_without_quota_header=True,
         )
         if not data.get("done") and data.get("name"):
@@ -247,8 +284,8 @@ class CloudRunDeployer:
         payload: dict[str, Any],
         *,
         exists: bool,
-    ) -> str:
-        """Create or update the Cloud Run service and return its live HTTPS URI."""
+    ) -> list[str]:
+        """Create or update the Cloud Run service and return all live serving URLs."""
         if exists:
             url = (
                 f"https://run.googleapis.com/v2/projects/{project_id}"
@@ -276,15 +313,20 @@ class CloudRunDeployer:
         elif isinstance(op.get("response"), dict):
             result = op["response"]
 
-        uri = result.get("uri")
-        if not isinstance(uri, str) or not uri.strip():
+        urls = extract_service_urls(result)
+        # Always refresh if `urls` wasn't included on the LRO payload so we capture
+        # both the deterministic `<svc>-<project_number>.<region>.run.app` URL and
+        # the regional hash `<svc>-<hash>-<code>.a.run.app` URL.
+        if not urls or not isinstance(result.get("urls"), list):
             refreshed = self.get_existing_service(project_id, region, service_name)
-            uri = refreshed.get("uri") if refreshed else None
-        if not isinstance(uri, str) or not uri.strip():
+            for extra_url in extract_service_urls(refreshed):
+                if extra_url not in urls:
+                    urls.append(extra_url)
+        if not urls:
             raise DeployError(
                 f"Cloud Run service '{service_name}' deployed, but no URI was returned."
             )
-        return uri.strip()
+        return urls
 
     def ensure_public_invoker(
         self, project_id: str, region: str, service_name: str
@@ -327,45 +369,84 @@ class CloudRunDeployer:
             json_body={"policy": new_policy},
         )
 
-    def ensure_firebase_authorized_domain(
-        self, project_id: str, service_url: str
-    ) -> tuple[bool, str | None]:
-        """Add the Cloud Run hostname to Firebase Auth authorizedDomains.
+    def ensure_firebase_authorized_domains(
+        self, project_id: str, urls_or_domains: list[str]
+    ) -> tuple[list[str], list[str], str | None]:
+        """Add all Cloud Run / custom hostnames to Firebase Auth authorizedDomains.
 
-        Returns (added_now, warning_message).
+        Returns (added_domains, all_target_hostnames, warning_message).
         """
-        hostname = urlparse(service_url).hostname
-        if not hostname:
-            return False, f"Could not parse hostname from service URL '{service_url}'."
+        hostnames = extract_hostnames(urls_or_domains)
+        if not hostnames:
+            return (
+                [],
+                [],
+                f"Could not parse any hostname from URLs: {urls_or_domains!r}.",
+            )
 
-        url = f"https://identitytoolkit.googleapis.com/admin/v2/projects/{project_id}/config"
+        url = (
+            f"https://identitytoolkit.googleapis.com/admin/v2/projects/"
+            f"{project_id}/config"
+        )
         try:
-            _, cfg = self._rest.request_json("GET", url)
-            domains = list(cfg.get("authorizedDomains", []))
-            if hostname in domains:
-                return False, None
-            domains.append(hostname)
+            _, cfg = self._rest.request_json(
+                "GET", url, retry_without_quota_header=True
+            )
+            raw_existing = cfg.get("authorizedDomains")
+            if isinstance(raw_existing, list) and raw_existing:
+                domains = [str(d).strip() for d in raw_existing if str(d).strip()]
+            else:
+                domains = [
+                    "localhost",
+                    f"{project_id}.firebaseapp.com",
+                    f"{project_id}.web.app",
+                ]
+
+            existing_lower = {d.lower() for d in domains}
+            added: list[str] = []
+            for host in hostnames:
+                if host not in existing_lower:
+                    domains.append(host)
+                    existing_lower.add(host)
+                    added.append(host)
+
+            if not added:
+                return [], hostnames, None
+
             self._rest.request_json(
                 "PATCH",
                 url,
                 params={"updateMask": "authorizedDomains"},
                 json_body={"authorizedDomains": domains},
+                retry_without_quota_header=True,
             )
-            return True, None
+            return added, hostnames, None
         except RestApiError as exc:
             console_url = (
                 "https://console.firebase.google.com/project/"
                 f"{project_id}/authentication/settings"
             )
+            joined = ", ".join(hostnames)
             return (
-                False,
-                f"Could not automatically add '{hostname}' to Firebase Auth "
-                f"authorized domains ({exc}). Add it manually at {console_url}",
+                [],
+                hostnames,
+                f"Could not automatically add '{joined}' to Firebase Auth "
+                f"authorized domains ({exc}). Add manually at {console_url}",
             )
+
+    def ensure_firebase_authorized_domain(
+        self, project_id: str, service_url: str
+    ) -> tuple[bool, str | None]:
+        """Add a single Cloud Run URL hostname to Firebase Auth authorizedDomains."""
+        added, _, warning = self.ensure_firebase_authorized_domains(
+            project_id, [service_url]
+        )
+        return bool(added), warning
 
     def deploy(self, config: PhotosphereConfig, options: DeployOptions) -> DeployResult:
         """Run the full idempotent Cloud Run deployment workflow."""
         project_id = config.gcp.project_id
+        firebase_project_id = config.firebase.project_id or project_id
         region = validate_cloud_run_region(options.region)
         service_name = validate_service_name(options.service_name)
         normalized_options = DeployOptions(
@@ -383,28 +464,34 @@ class CloudRunDeployer:
             rotate_session_secret=options.rotate_session_secret,
             allow_unauthenticated=options.allow_unauthenticated,
             configure_auth_domain=options.configure_auth_domain,
+            extra_auth_domains=options.extra_auth_domains,
         )
 
         self.enable_cloud_run_api(project_id)
         existing = self.get_existing_service(project_id, region, service_name)
         session_secret, reused = resolve_session_secret(existing, normalized_options)
         payload = build_service_payload(config, normalized_options, session_secret)
-        service_url = self.upsert_service(
+        service_urls = self.upsert_service(
             project_id,
             region,
             service_name,
             payload,
             exists=existing is not None,
         )
+        service_url = service_urls[0]
 
         if normalized_options.allow_unauthenticated:
             self.ensure_public_invoker(project_id, region, service_name)
 
         warnings: list[str] = []
-        auth_domain_added = False
+        added_domains: list[str] = []
+        target_domains: list[str] = []
         if normalized_options.configure_auth_domain:
-            auth_domain_added, warning = self.ensure_firebase_authorized_domain(
-                project_id, service_url
+            added_domains, target_domains, warning = (
+                self.ensure_firebase_authorized_domains(
+                    firebase_project_id,
+                    [*service_urls, *normalized_options.extra_auth_domains],
+                )
             )
             if warning:
                 warnings.append(warning)
@@ -417,6 +504,8 @@ class CloudRunDeployer:
             service_url=service_url,
             created=existing is None,
             session_secret_reused=reused,
-            auth_domain_added=auth_domain_added,
+            auth_domain_added=bool(added_domains),
+            service_urls=service_urls,
+            authorized_domains=target_domains if not warnings else [],
             warnings=warnings,
         )

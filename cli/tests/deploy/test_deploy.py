@@ -365,6 +365,14 @@ def test_cli_deploy_invokes_deployer_and_prints_url(tmp_path: Path) -> None:
         created=True,
         service_name="photosphere-ssr",
         service_url="https://photosphere-ssr-xyz-oc.a.run.app",
+        service_urls=[
+            "https://photosphere-ssr-xyz-oc.a.run.app",
+            "https://photosphere-ssr-123456789.europe-west8.run.app",
+        ],
+        authorized_domains=[
+            "photosphere-ssr-xyz-oc.a.run.app",
+            "photosphere-ssr-123456789.europe-west8.run.app",
+        ],
         image=DEFAULT_SSR_IMAGE,
         session_secret_reused=False,
         auth_domain_added=True,
@@ -385,4 +393,89 @@ def test_cli_deploy_invokes_deployer_and_prints_url(tmp_path: Path) -> None:
 
     assert res.exit_code == 0, res.output
     assert "https://photosphere-ssr-xyz-oc.a.run.app" in res.output
+    assert "https://photosphere-ssr-123456789.europe-west8.run.app" in res.output
     assert "Created Cloud Run service 'photosphere-ssr'" in res.output
+
+
+def test_deploy_whitelists_all_cloud_run_urls_and_extra_domains() -> None:
+    cfg = _sample_config()
+    svc_url = (
+        "https://run.googleapis.com/v2/projects/my-gcp-proj"
+        "/locations/europe-west8/services/photosphere-ssr"
+    )
+    idtk_url = (
+        "https://identitytoolkit.googleapis.com/admin/v2/projects/my-gcp-proj/config"
+    )
+
+    hash_url = "https://photosphere-ssr-abc123-oc.a.run.app"
+    deterministic_url = "https://photosphere-ssr-987654321.europe-west8.run.app"
+
+    rest = FakeRestClient(
+        {
+            (
+                "POST",
+                "https://serviceusage.googleapis.com/v1/projects/my-gcp-proj/services:batchEnable",
+            ): (200, {"done": True}),
+            (
+                "GET",
+                svc_url,
+            ): (
+                200,
+                {
+                    "uri": hash_url,
+                    "urls": [deterministic_url, hash_url],
+                    "template": {"containers": [{"env": []}]},
+                },
+            ),
+            ("PATCH", svc_url): (
+                200,
+                {
+                    "done": True,
+                    "response": {
+                        "uri": hash_url,
+                        "urls": [deterministic_url, hash_url],
+                    },
+                },
+            ),
+            ("GET", f"{svc_url}:getIamPolicy"): (
+                200,
+                {"bindings": [{"role": "roles/run.invoker", "members": ["allUsers"]}]},
+            ),
+            ("GET", idtk_url): (
+                200,
+                {"authorizedDomains": ["localhost", "my-gcp-proj.firebaseapp.com"]},
+            ),
+            ("PATCH", idtk_url): (200, {}),
+        }
+    )
+
+    deployer = CloudRunDeployer(rest)  # type: ignore[arg-type]
+    result = deployer.deploy(
+        cfg,
+        DeployOptions(
+            region="europe-west8",
+            extra_auth_domains=("photos.example.com",),
+        ),
+    )
+
+    assert result.auth_domain_added is True
+    assert result.service_urls == [hash_url, deterministic_url]
+    assert result.authorized_domains == [
+        "photosphere-ssr-abc123-oc.a.run.app",
+        "photosphere-ssr-987654321.europe-west8.run.app",
+        "photos.example.com",
+    ]
+    patch_domains = next(
+        body
+        for method, url, body in rest.calls
+        if method == "PATCH" and url == idtk_url
+    )
+    assert patch_domains == {
+        "authorizedDomains": [
+            "localhost",
+            "my-gcp-proj.firebaseapp.com",
+            "photosphere-ssr-abc123-oc.a.run.app",
+            "photosphere-ssr-987654321.europe-west8.run.app",
+            "photos.example.com",
+        ]
+    }
