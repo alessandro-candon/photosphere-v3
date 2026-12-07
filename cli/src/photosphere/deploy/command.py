@@ -34,7 +34,7 @@ _MIB = 1024 * 1024
     default=DEFAULT_SSR_IMAGE,
     envvar="PHOTOSPHERE_SSR_IMAGE",
     show_default=True,
-    help="Published Docker Hub / container image URI for Photosphere SSR.",
+    help="Published container image URI for Photosphere SSR.",
 )
 @click.option(
     "--service-name",

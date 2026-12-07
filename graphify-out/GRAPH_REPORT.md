@@ -1,7 +1,7 @@
 # Graph Report - photosphere-v3  (2026-12-07)
 
 ## Corpus Check
-- 267 files · ~2,532,800 words
+- 267 files · ~2,532,841 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 7, .example 2, .toml 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d9918c52`
+- Built from commit: `163a7d2e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -47,15 +47,15 @@
 - auth.service.ts
 - [albumName].vue
 - protocol.py
-- FileType
-- PhotosphereSettings
+- pathlib
+- main.py
 - BootstrapProvisioner
 - CheckpointEntry
 - albums/index.vue
 - test_moondream2.py
 - models.py
 - shared/map-aggregation.ts
-- Target Files to Create/Modify
+- FileType
 - database.py
 - composables-and-shared.test.ts
 - ssr/package.json
@@ -63,7 +63,7 @@
 - filters.ts
 - demo/package.json
 - SkippedManager
-- pathlib
+- PhotosphereSettings
 - Local Ingest Latency Reduction (macOS Metal & Cross-Platform PyTorch)
 - GoogleRestClient
 - test_config.py
@@ -114,14 +114,14 @@
 - PerceptualHashIndex
 - test_gcs_client.py
 - CLI Refactor Follow-ups (Post-Review Hardening)
-- main.py
-- ImageProcessor
+- MediaRecord
+- Target Files to Create/Modify
 - devDependencies
 - image.py
 - CLI-Only `--routing-mode`, Non-Destructive `--dry-run`, and Periodic GCS Commits
 - location-proxy.service.ts
 - CheckpointStore
-- MediaRecord
+- ImageProcessor
 - Alternatives Considered
 - CheckpointModeMismatchError
 - .prettierrc.json
@@ -324,9 +324,9 @@ Nodes (31): iconComponent, iconMap, props, actionError, albumName, authStore, ba
 Cohesion: 0.08
 Nodes (18): AINotConfiguredError, configure_hf_cache_env(), format_hf_load_hint(), load_optional_ai_provider(), resolve_device(), resolve_dtype(), EasyNMTTranslator, _normalize_whitespace() (+10 more)
 
-### Community 31 - "FileType"
-Cohesion: 0.18
-Nodes (5): classify_media_type(), compute_sha1(), FileType, test_compute_sha1_and_classify_media_type(), test_media_metadata_properties_and_decode_error()
+### Community 32 - "main.py"
+Cohesion: 0.09
+Nodes (7): moondream2_snapshot_dir(), moondream2_tokenizer_snapshot_dir(), _default_fallback_config_candidates(), discover_profiles(), _inspect_profile_config(), profile_display_name(), ProfileInfo
 
 ### Community 34 - "CheckpointEntry"
 Cohesion: 0.22
@@ -348,9 +348,9 @@ Nodes (10): AuthConfig, build_config_metadata(), ConfigMetadata, FirebaseConfig,
 Cohesion: 0.23
 Nodes (18): 10. [`./ssr/app/types/media.ts`](../../ssr/app/types/media.ts) (Modify), 7. `./ssr/server/api/map/heatmap.get.ts` (Create), BasemapStyle, HeatmapDataMode, HeatmapPointTuple, aggregateViewportHeatmap(), clamp(), computeLogWeight() (+10 more)
 
-### Community 39 - "Target Files to Create/Modify"
-Cohesion: 0.15
-Nodes (13): 11. `cli/README.md` (Modify), 12. `cli/tests/conftest.py`, `cli/tests/test_models_contracts.py`, and `cli/tests/test_ingest_pipeline.py` (Modify), 1. `contracts/photosphere_config.schema.json` (Modify), 2. `contracts/fixtures/valid_photosphere_config.json` and `photosphere.config.json` (Modify), 3. `scripts/init/models.py`, `scripts/init/cli.py`, and `scripts/init/provisioner.py` (Modify), 5. `cli/src/photosphere/config.py` (Modify), 6. `cli/src/photosphere/main.py` (Modify), 7. `cli/src/photosphere/models/database.py` and `cli/src/photosphere/dedup/skipped.py` (Modify) (+5 more)
+### Community 39 - "FileType"
+Cohesion: 0.18
+Nodes (5): classify_media_type(), compute_sha1(), FileType, test_compute_sha1_and_classify_media_type(), test_media_metadata_properties_and_decode_error()
 
 ### Community 40 - "database.py"
 Cohesion: 0.10
@@ -576,13 +576,9 @@ Nodes (4): test_gcs_delete_blob_handles_existing_missing_and_api_error(), test_g
 Cohesion: 0.22
 Nodes (8): CLI Refactor Follow-ups (Post-Review Hardening), Critical User Journeys (CUJs), CUJ 2: Corrupt Video Stream Handling, Goals, Non-Goals, Open Questions, Overview, The Problem
 
-### Community 98 - "main.py"
-Cohesion: 0.09
-Nodes (7): moondream2_snapshot_dir(), moondream2_tokenizer_snapshot_dir(), _default_fallback_config_candidates(), discover_profiles(), _inspect_profile_config(), profile_display_name(), ProfileInfo
-
-### Community 99 - "ImageProcessor"
-Cohesion: 0.39
-Nodes (5): ImageProcessor, test_image_processor_handles_animated_gif(), test_image_processor_raises_media_decode_error_on_corrupt_file(), test_image_processor_scales_thumbnails_transposes_exif_and_preserves_rgba(), test_process_for_ingest_single_pass_cascade_and_skip_thumbnail()
+### Community 99 - "Target Files to Create/Modify"
+Cohesion: 0.15
+Nodes (13): 11. `cli/README.md` (Modify), 12. `cli/tests/conftest.py`, `cli/tests/test_models_contracts.py`, and `cli/tests/test_ingest_pipeline.py` (Modify), 1. `contracts/photosphere_config.schema.json` (Modify), 2. `contracts/fixtures/valid_photosphere_config.json` and `photosphere.config.json` (Modify), 3. `scripts/init/models.py`, `scripts/init/cli.py`, and `scripts/init/provisioner.py` (Modify), 5. `cli/src/photosphere/config.py` (Modify), 6. `cli/src/photosphere/main.py` (Modify), 7. `cli/src/photosphere/models/database.py` and `cli/src/photosphere/dedup/skipped.py` (Modify) (+5 more)
 
 ### Community 100 - "devDependencies"
 Cohesion: 0.29
@@ -599,6 +595,10 @@ Nodes (15): Alternative A: Separate `photosphere organize` Command for Local Dry
 ### Community 103 - "location-proxy.service.ts"
 Cohesion: 0.17
 Nodes (12): CacheRecord, locationCache, LocationSearchOptions, LocationSearchResultDto, resetLocationProxyForTests(), runWithRateLimit(), searchNominatimLocations(), withRateLimitMutex (+4 more)
+
+### Community 105 - "ImageProcessor"
+Cohesion: 0.39
+Nodes (5): ImageProcessor, test_image_processor_handles_animated_gif(), test_image_processor_raises_media_decode_error_on_corrupt_file(), test_image_processor_scales_thumbnails_transposes_exif_and_preserves_rgba(), test_process_for_ingest_single_pass_cascade_and_skip_thumbnail()
 
 ### Community 106 - "Alternatives Considered"
 Cohesion: 0.25
@@ -729,11 +729,11 @@ Nodes (4): Common Workflows, Fast Upload Now, AI Tag Later, Fully Offline AI & T
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `MediaRecord` connect `MediaRecord` to `IngestPipeline`, `ingest.py`, `._process_single_file`, `database.py`, `composables-and-shared.test.ts`, `GalleryFilters`, `reconcile.py`, `find_similar_annotated_record`, `Photosphere v3 SSR Webapp — Feature-by-Feature Recreation Roadmap`, `test_annotate_pipeline_backfills_only_unannotated_records`, `PerceptualHashIndex`?**
-  _High betweenness centrality (0.227) - this node is a cross-community bridge._
-- **Why does `Phase 1 — Media Proxy, Derived Indexes & Read-Only Gallery + Lightbox (`/`)` connect `composables-and-shared.test.ts` to `ssr/app/composables/usePhotosphereApi.ts`, `MediaRecord`, `Photosphere v3 SSR Webapp — Feature-by-Feature Recreation Roadmap`, `i18n/index.ts`?**
-  _High betweenness centrality (0.170) - this node is a cross-community bridge._
+  _High betweenness centrality (0.223) - this node is a cross-community bridge._
+- **Why does `Phase 1 — Media Proxy, Derived Indexes & Read-Only Gallery + Lightbox (`/`)` connect `composables-and-shared.test.ts` to `ssr/app/composables/usePhotosphereApi.ts`, `Photosphere v3 SSR Webapp — Feature-by-Feature Recreation Roadmap`, `MediaRecord`, `i18n/index.ts`?**
+  _High betweenness centrality (0.169) - this node is a cross-community bridge._
 - **Why does `useMediaFeed()` connect `composables-and-shared.test.ts` to `ssr/app/composables/usePhotosphereApi.ts`, `settings.ts`, `i18n/index.ts`, `Photosphere v3 SSR Webapp — Feature-by-Feature Recreation Roadmap`, `[albumName].vue`?**
-  _High betweenness centrality (0.087) - this node is a cross-community bridge._
+  _High betweenness centrality (0.081) - this node is a cross-community bridge._
 - **Are the 44 inferred relationships involving `PhotosphereSettings` (e.g. with `_build_gcs_client()` and `doctor()`) actually correct?**
   _`PhotosphereSettings` has 44 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 24 inferred relationships involving `KeyValueStore` (e.g. with `Package Boundary & Ownership` and `KeyValueDictionary`) actually correct?**

@@ -11,7 +11,9 @@ from urllib.parse import urlparse
 from photosphere.init.models import PhotosphereConfig
 from photosphere.init.rest_client import GoogleRestClient, RestApiError
 
-DEFAULT_SSR_IMAGE = "docker.io/acando14/photosphere-ssr:latest"
+DEFAULT_SSR_IMAGE = (
+    "europe-west8-docker.pkg.dev/photosphere-public/photosphere/photosphere-ssr:latest"
+)
 DEFAULT_SERVICE_NAME = "photosphere-ssr"
 DEFAULT_CONTAINER_PORT = 3000
 DEFAULT_MOUNTED_VOLUME_PATH = "/tmp/photosphere-cache"

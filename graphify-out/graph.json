@@ -199,17 +199,17 @@
       "source_location": "L32"
     },
     {
-      "id": "cli_src_photosphere_models_database_mediarecord",
-      "label": "MediaRecord",
+      "id": "cli_src_photosphere_media_image_imageprocessor",
+      "label": "ImageProcessor",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 105,
-      "community_name": "MediaRecord",
+      "community_name": "ImageProcessor",
       "file_type": "code",
-      "norm_label": "mediarecord",
-      "source_file": "cli/src/photosphere/models/database.py",
-      "source_location": "L31"
+      "norm_label": "imageprocessor",
+      "source_file": "cli/src/photosphere/media/image.py",
+      "source_location": "L134"
     },
     {
       "id": "cli_src_photosphere_storage_checkpoint_checkpointmodemismatcherror",
@@ -274,7 +274,7 @@
       "file_type": "code",
       "norm_label": "cloudrundeployer",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L204"
+      "source_location": "L206"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_deployerror",
@@ -287,7 +287,7 @@
       "file_type": "code",
       "norm_label": "deployerror",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L25"
+      "source_location": "L27"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_deployoptions",
@@ -300,7 +300,7 @@
       "file_type": "code",
       "norm_label": "deployoptions",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L30"
+      "source_location": "L32"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_deployresult",
@@ -313,7 +313,7 @@
       "file_type": "code",
       "norm_label": "deployresult",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L50"
+      "source_location": "L52"
     },
     {
       "id": "ssr_app_composables_usemapsettings_thememode",
@@ -797,30 +797,17 @@
       "source_location": "L183"
     },
     {
-      "id": "cli_src_photosphere_models_database_filetype",
-      "label": "FileType",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "FileType",
-      "file_type": "code",
-      "norm_label": "filetype",
-      "source_file": "cli/src/photosphere/models/database.py",
-      "source_location": "L23"
-    },
-    {
-      "id": "cli_src_photosphere_config_photospheresettings",
-      "label": "PhotosphereSettings",
+      "id": "cli_src_photosphere_config_profileinfo",
+      "label": "ProfileInfo",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 32,
-      "community_name": "PhotosphereSettings",
+      "community_name": "main.py",
       "file_type": "code",
-      "norm_label": "photospheresettings",
+      "norm_label": "profileinfo",
       "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L239"
+      "source_location": "L71"
     },
     {
       "id": "cli_src_photosphere_init_provisioner_bootstrapprovisioner",
@@ -1044,6 +1031,19 @@
       "source_location": "L108"
     },
     {
+      "id": "cli_src_photosphere_models_database_filetype",
+      "label": "FileType",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 39,
+      "community_name": "FileType",
+      "file_type": "code",
+      "norm_label": "filetype",
+      "source_file": "cli/src/photosphere/models/database.py",
+      "source_location": "L23"
+    },
+    {
       "id": "cli_src_photosphere_ai_protocol_aiprovider",
       "label": "AIProvider",
       "_callable": true,
@@ -1237,6 +1237,19 @@
       "norm_label": "skippedmanager",
       "source_file": "cli/src/photosphere/dedup/skipped.py",
       "source_location": "L21"
+    },
+    {
+      "id": "cli_src_photosphere_config_photospheresettings",
+      "label": "PhotosphereSettings",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 47,
+      "community_name": "PhotosphereSettings",
+      "file_type": "code",
+      "norm_label": "photospheresettings",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L239"
     },
     {
       "id": "cli_src_photosphere_init_rest_client_googlerestclient",
@@ -1902,30 +1915,17 @@
       "source_location": "L106"
     },
     {
-      "id": "cli_src_photosphere_config_profileinfo",
-      "label": "ProfileInfo",
+      "id": "cli_src_photosphere_models_database_mediarecord",
+      "label": "MediaRecord",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 98,
-      "community_name": "main.py",
+      "community_name": "MediaRecord",
       "file_type": "code",
-      "norm_label": "profileinfo",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L71"
-    },
-    {
-      "id": "cli_src_photosphere_media_image_imageprocessor",
-      "label": "ImageProcessor",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 99,
-      "community_name": "ImageProcessor",
-      "file_type": "code",
-      "norm_label": "imageprocessor",
-      "source_file": "cli/src/photosphere/media/image.py",
-      "source_location": "L134"
+      "norm_label": "mediarecord",
+      "source_file": "cli/src/photosphere/models/database.py",
+      "source_location": "L31"
     },
     {
       "id": "demo_app_composables_usefirebaseauth_usefirebaseauth",
@@ -2756,100 +2756,52 @@
       "source_location": "L40"
     },
     {
-      "id": "cli_src_photosphere_dedup_hashing_perceptualhashindex_from_records",
-      "label": ".from_records()",
+      "id": "cli_tests_media_test_image_test_image_processor_handles_animated_gif",
+      "label": "test_image_processor_handles_animated_gif()",
       "_callable": true,
       "_origin": "ast",
       "community": 105,
-      "community_name": "MediaRecord",
+      "community_name": "ImageProcessor",
       "file_type": "code",
-      "norm_label": ".from_records()",
-      "source_file": "cli/src/photosphere/dedup/hashing.py",
-      "source_location": "L113"
+      "norm_label": "test_image_processor_handles_animated_gif()",
+      "source_file": "cli/tests/media/test_image.py",
+      "source_location": "L124"
     },
     {
-      "id": "cli_src_photosphere_models_database_albumrecord_validate_hashes",
-      "label": "._validate_hashes()",
+      "id": "cli_tests_media_test_image_test_image_processor_raises_media_decode_error_on_corrupt_file",
+      "label": "test_image_processor_raises_media_decode_error_on_corrupt_file()",
       "_callable": true,
       "_origin": "ast",
       "community": 105,
-      "community_name": "MediaRecord",
+      "community_name": "ImageProcessor",
       "file_type": "code",
-      "norm_label": "._validate_hashes()",
-      "source_file": "cli/src/photosphere/models/database.py",
-      "source_location": "L125"
+      "norm_label": "test_image_processor_raises_media_decode_error_on_corrupt_file()",
+      "source_file": "cli/tests/media/test_image.py",
+      "source_location": "L52"
     },
     {
-      "id": "cli_src_photosphere_models_database_mediarecord_validate_label_indexes",
-      "label": "._validate_label_indexes()",
+      "id": "cli_tests_media_test_image_test_image_processor_scales_thumbnails_transposes_exif_and_preserves_rgba",
+      "label": "test_image_processor_scales_thumbnails_transposes_exif_and_preserves_rgba()",
       "_callable": true,
       "_origin": "ast",
       "community": 105,
-      "community_name": "MediaRecord",
+      "community_name": "ImageProcessor",
       "file_type": "code",
-      "norm_label": "._validate_label_indexes()",
-      "source_file": "cli/src/photosphere/models/database.py",
-      "source_location": "L76"
+      "norm_label": "test_image_processor_scales_thumbnails_transposes_exif_and_preserves_rgba()",
+      "source_file": "cli/tests/media/test_image.py",
+      "source_location": "L21"
     },
     {
-      "id": "cli_src_photosphere_models_database_mediarecord_validate_sha1_hash",
-      "label": "._validate_sha1_hash()",
+      "id": "cli_tests_media_test_image_test_process_for_ingest_single_pass_cascade_and_skip_thumbnail",
+      "label": "test_process_for_ingest_single_pass_cascade_and_skip_thumbnail()",
       "_callable": true,
       "_origin": "ast",
       "community": 105,
-      "community_name": "MediaRecord",
+      "community_name": "ImageProcessor",
       "file_type": "code",
-      "norm_label": "._validate_sha1_hash()",
-      "source_file": "cli/src/photosphere/models/database.py",
-      "source_location": "L51"
-    },
-    {
-      "id": "cli_src_photosphere_models_database_mediarecord_validate_source_uri",
-      "label": "._validate_source_uri()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 105,
-      "community_name": "MediaRecord",
-      "file_type": "code",
-      "norm_label": "._validate_source_uri()",
-      "source_file": "cli/src/photosphere/models/database.py",
-      "source_location": "L58"
-    },
-    {
-      "id": "cli_src_photosphere_models_database_mediarecord_validate_thumbnail_uri",
-      "label": "._validate_thumbnail_uri()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 105,
-      "community_name": "MediaRecord",
-      "file_type": "code",
-      "norm_label": "._validate_thumbnail_uri()",
-      "source_file": "cli/src/photosphere/models/database.py",
-      "source_location": "L67"
-    },
-    {
-      "id": "cli_src_photosphere_pipeline_ingest_ingestpipeline_commit_databases",
-      "label": "._commit_databases()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 105,
-      "community_name": "MediaRecord",
-      "file_type": "code",
-      "norm_label": "._commit_databases()",
-      "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L584"
-    },
-    {
-      "id": "cli_src_photosphere_pipeline_ingest_ingestpipeline_load_remote_db",
-      "label": "._load_remote_db()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 105,
-      "community_name": "MediaRecord",
-      "file_type": "code",
-      "norm_label": "._load_remote_db()",
-      "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L162"
+      "norm_label": "test_process_for_ingest_single_pass_cascade_and_skip_thumbnail()",
+      "source_file": "cli/tests/media/test_image.py",
+      "source_location": "L81"
     },
     {
       "id": "cli_src_photosphere_storage_checkpoint_checkpointstore_validate_routing_mode",
@@ -3209,7 +3161,7 @@
       "file_type": "code",
       "norm_label": "build_service_payload()",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L161"
+      "source_location": "L163"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_build_ssr_env_vars",
@@ -3221,7 +3173,7 @@
       "file_type": "code",
       "norm_label": "build_ssr_env_vars()",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L127"
+      "source_location": "L129"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_cloudrundeployer_deploy",
@@ -3233,7 +3185,7 @@
       "file_type": "code",
       "norm_label": ".deploy()",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L364"
+      "source_location": "L366"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_cloudrundeployer_enable_cloud_run_api",
@@ -3245,7 +3197,7 @@
       "file_type": "code",
       "norm_label": ".enable_cloud_run_api()",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L210"
+      "source_location": "L212"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_cloudrundeployer_ensure_firebase_authorized_domain",
@@ -3257,7 +3209,7 @@
       "file_type": "code",
       "norm_label": ".ensure_firebase_authorized_domain()",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L328"
+      "source_location": "L330"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_cloudrundeployer_ensure_public_invoker",
@@ -3269,7 +3221,7 @@
       "file_type": "code",
       "norm_label": ".ensure_public_invoker()",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L287"
+      "source_location": "L289"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_cloudrundeployer_get_existing_service",
@@ -3281,7 +3233,7 @@
       "file_type": "code",
       "norm_label": ".get_existing_service()",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L227"
+      "source_location": "L229"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_cloudrundeployer_upsert_service",
@@ -3293,7 +3245,7 @@
       "file_type": "code",
       "norm_label": ".upsert_service()",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L240"
+      "source_location": "L242"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_extract_existing_env_var",
@@ -3305,7 +3257,7 @@
       "file_type": "code",
       "norm_label": "extract_existing_env_var()",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L87"
+      "source_location": "L89"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_resolve_session_secret",
@@ -3317,7 +3269,7 @@
       "file_type": "code",
       "norm_label": "resolve_session_secret()",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L111"
+      "source_location": "L113"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_validate_cloud_run_region",
@@ -3329,7 +3281,7 @@
       "file_type": "code",
       "norm_label": "validate_cloud_run_region()",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L64"
+      "source_location": "L66"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_validate_service_name",
@@ -3341,7 +3293,7 @@
       "file_type": "code",
       "norm_label": "validate_service_name()",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L76"
+      "source_location": "L78"
     },
     {
       "id": "cli_tests_deploy_test_deploy_test_region_and_service_name_validation",
@@ -6632,112 +6584,100 @@
       "source_location": "L72"
     },
     {
-      "id": "cli_src_photosphere_media_base_classify_media_type",
-      "label": "classify_media_type()",
+      "id": "cli_tests_ai_test_translator_test_translate_text_cleans_meta_notes",
+      "label": "test_translate_text_cleans_meta_notes()",
       "_callable": true,
       "_origin": "ast",
       "community": 31,
-      "community_name": "FileType",
+      "community_name": "pathlib",
       "file_type": "code",
-      "norm_label": "classify_media_type()",
-      "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L34"
+      "norm_label": "test_translate_text_cleans_meta_notes()",
+      "source_file": "cli/tests/ai/test_translator.py",
+      "source_location": "L42"
     },
     {
-      "id": "cli_src_photosphere_media_base_compute_sha1",
-      "label": "compute_sha1()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "FileType",
-      "file_type": "code",
-      "norm_label": "compute_sha1()",
-      "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L25"
-    },
-    {
-      "id": "cli_tests_media_test_base_test_compute_sha1_and_classify_media_type",
-      "label": "test_compute_sha1_and_classify_media_type()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "FileType",
-      "file_type": "code",
-      "norm_label": "test_compute_sha1_and_classify_media_type()",
-      "source_file": "cli/tests/media/test_base.py",
-      "source_location": "L18"
-    },
-    {
-      "id": "cli_tests_media_test_base_test_media_metadata_properties_and_decode_error",
-      "label": "test_media_metadata_properties_and_decode_error()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "FileType",
-      "file_type": "code",
-      "norm_label": "test_media_metadata_properties_and_decode_error()",
-      "source_file": "cli/tests/media/test_base.py",
-      "source_location": "L32"
-    },
-    {
-      "id": "cli_src_photosphere_config_photospheresettings_checkpoint_path",
-      "label": ".checkpoint_path()",
+      "id": "cli_src_photosphere_ai_moondream2_moondream2_snapshot_dir",
+      "label": "moondream2_snapshot_dir()",
       "_callable": true,
       "_origin": "ast",
       "community": 32,
-      "community_name": "PhotosphereSettings",
+      "community_name": "main.py",
       "file_type": "code",
-      "norm_label": ".checkpoint_path()",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L432"
+      "norm_label": "moondream2_snapshot_dir()",
+      "source_file": "cli/src/photosphere/ai/moondream2.py",
+      "source_location": "L52"
     },
     {
-      "id": "cli_src_photosphere_config_photospheresettings_skipped_manifest_path",
-      "label": ".skipped_manifest_path()",
+      "id": "cli_src_photosphere_ai_moondream2_moondream2_tokenizer_snapshot_dir",
+      "label": "moondream2_tokenizer_snapshot_dir()",
       "_callable": true,
       "_origin": "ast",
       "community": 32,
-      "community_name": "PhotosphereSettings",
+      "community_name": "main.py",
       "file_type": "code",
-      "norm_label": ".skipped_manifest_path()",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L427"
+      "norm_label": "moondream2_tokenizer_snapshot_dir()",
+      "source_file": "cli/src/photosphere/ai/moondream2.py",
+      "source_location": "L64"
     },
     {
-      "id": "cli_src_photosphere_config_photospheresettings_validate_profile",
-      "label": "._validate_profile()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "PhotosphereSettings",
-      "file_type": "code",
-      "norm_label": "._validate_profile()",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L290"
-    },
-    {
-      "id": "cli_src_photosphere_pipeline_ingest_ingestpipeline_init",
+      "id": "cli_src_photosphere_ai_moondream2_moondream2provider_init",
       "label": ".__init__()",
       "_callable": true,
       "_origin": "ast",
       "community": 32,
-      "community_name": "PhotosphereSettings",
+      "community_name": "main.py",
       "file_type": "code",
       "norm_label": ".__init__()",
-      "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L144"
+      "source_file": "cli/src/photosphere/ai/moondream2.py",
+      "source_location": "L79"
     },
     {
-      "id": "cli_tests_integration_test_cli_workflows_test_end_to_end_ingest_no_ai_then_annotate_then_verify_db",
-      "label": "test_end_to_end_ingest_no_ai_then_annotate_then_verify_db()",
+      "id": "cli_src_photosphere_config_default_fallback_config_candidates",
+      "label": "_default_fallback_config_candidates()",
       "_callable": true,
       "_origin": "ast",
       "community": 32,
-      "community_name": "PhotosphereSettings",
+      "community_name": "main.py",
       "file_type": "code",
-      "norm_label": "test_end_to_end_ingest_no_ai_then_annotate_then_verify_db()",
-      "source_file": "cli/tests/integration/test_cli_workflows.py",
-      "source_location": "L19"
+      "norm_label": "_default_fallback_config_candidates()",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L82"
+    },
+    {
+      "id": "cli_src_photosphere_config_discover_profiles",
+      "label": "discover_profiles()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "main.py",
+      "file_type": "code",
+      "norm_label": "discover_profiles()",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L125"
+    },
+    {
+      "id": "cli_src_photosphere_config_inspect_profile_config",
+      "label": "_inspect_profile_config()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "main.py",
+      "file_type": "code",
+      "norm_label": "_inspect_profile_config()",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L91"
+    },
+    {
+      "id": "cli_src_photosphere_config_profile_display_name",
+      "label": "profile_display_name()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "main.py",
+      "file_type": "code",
+      "norm_label": "profile_display_name()",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L53"
     },
     {
       "id": "cli_src_photosphere_init_provisioner_bootstrapprovisioner_bind_release",
@@ -7422,6 +7362,54 @@
       "norm_label": "wraplongitude()",
       "source_file": "ssr/shared/map-aggregation.ts",
       "source_location": "L30"
+    },
+    {
+      "id": "cli_src_photosphere_media_base_classify_media_type",
+      "label": "classify_media_type()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 39,
+      "community_name": "FileType",
+      "file_type": "code",
+      "norm_label": "classify_media_type()",
+      "source_file": "cli/src/photosphere/media/base.py",
+      "source_location": "L34"
+    },
+    {
+      "id": "cli_src_photosphere_media_base_compute_sha1",
+      "label": "compute_sha1()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 39,
+      "community_name": "FileType",
+      "file_type": "code",
+      "norm_label": "compute_sha1()",
+      "source_file": "cli/src/photosphere/media/base.py",
+      "source_location": "L25"
+    },
+    {
+      "id": "cli_tests_media_test_base_test_compute_sha1_and_classify_media_type",
+      "label": "test_compute_sha1_and_classify_media_type()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 39,
+      "community_name": "FileType",
+      "file_type": "code",
+      "norm_label": "test_compute_sha1_and_classify_media_type()",
+      "source_file": "cli/tests/media/test_base.py",
+      "source_location": "L18"
+    },
+    {
+      "id": "cli_tests_media_test_base_test_media_metadata_properties_and_decode_error",
+      "label": "test_media_metadata_properties_and_decode_error()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 39,
+      "community_name": "FileType",
+      "file_type": "code",
+      "norm_label": "test_media_metadata_properties_and_decode_error()",
+      "source_file": "cli/tests/media/test_base.py",
+      "source_location": "L32"
     },
     {
       "id": "cli_src_photosphere_pipeline_annotate_annotatepipeline_annotate_record",
@@ -8276,16 +8264,64 @@
       "source_location": "L36"
     },
     {
-      "id": "cli_tests_ai_test_translator_test_translate_text_cleans_meta_notes",
-      "label": "test_translate_text_cleans_meta_notes()",
+      "id": "cli_src_photosphere_config_photospheresettings_checkpoint_path",
+      "label": ".checkpoint_path()",
       "_callable": true,
       "_origin": "ast",
       "community": 47,
-      "community_name": "pathlib",
+      "community_name": "PhotosphereSettings",
       "file_type": "code",
-      "norm_label": "test_translate_text_cleans_meta_notes()",
-      "source_file": "cli/tests/ai/test_translator.py",
-      "source_location": "L42"
+      "norm_label": ".checkpoint_path()",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L432"
+    },
+    {
+      "id": "cli_src_photosphere_config_photospheresettings_skipped_manifest_path",
+      "label": ".skipped_manifest_path()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 47,
+      "community_name": "PhotosphereSettings",
+      "file_type": "code",
+      "norm_label": ".skipped_manifest_path()",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L427"
+    },
+    {
+      "id": "cli_src_photosphere_config_photospheresettings_validate_profile",
+      "label": "._validate_profile()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 47,
+      "community_name": "PhotosphereSettings",
+      "file_type": "code",
+      "norm_label": "._validate_profile()",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L290"
+    },
+    {
+      "id": "cli_src_photosphere_pipeline_ingest_ingestpipeline_init",
+      "label": ".__init__()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 47,
+      "community_name": "PhotosphereSettings",
+      "file_type": "code",
+      "norm_label": ".__init__()",
+      "source_file": "cli/src/photosphere/pipeline/ingest.py",
+      "source_location": "L144"
+    },
+    {
+      "id": "cli_tests_integration_test_cli_workflows_test_end_to_end_ingest_no_ai_then_annotate_then_verify_db",
+      "label": "test_end_to_end_ingest_no_ai_then_annotate_then_verify_db()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 47,
+      "community_name": "PhotosphereSettings",
+      "file_type": "code",
+      "norm_label": "test_end_to_end_ingest_no_ai_then_annotate_then_verify_db()",
+      "source_file": "cli/tests/integration/test_cli_workflows.py",
+      "source_location": "L19"
     },
     {
       "id": "cli_src_photosphere_deploy_deployer_cloudrundeployer_init",
@@ -8297,7 +8333,7 @@
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L207"
+      "source_location": "L209"
     },
     {
       "id": "cli_src_photosphere_init_provisioner_bootstrapprovisioner_init",
@@ -10988,136 +11024,100 @@
       "source_location": "L115"
     },
     {
-      "id": "cli_src_photosphere_ai_moondream2_moondream2_snapshot_dir",
-      "label": "moondream2_snapshot_dir()",
+      "id": "cli_src_photosphere_dedup_hashing_perceptualhashindex_from_records",
+      "label": ".from_records()",
       "_callable": true,
       "_origin": "ast",
       "community": 98,
-      "community_name": "main.py",
+      "community_name": "MediaRecord",
       "file_type": "code",
-      "norm_label": "moondream2_snapshot_dir()",
-      "source_file": "cli/src/photosphere/ai/moondream2.py",
-      "source_location": "L52"
+      "norm_label": ".from_records()",
+      "source_file": "cli/src/photosphere/dedup/hashing.py",
+      "source_location": "L113"
     },
     {
-      "id": "cli_src_photosphere_ai_moondream2_moondream2_tokenizer_snapshot_dir",
-      "label": "moondream2_tokenizer_snapshot_dir()",
+      "id": "cli_src_photosphere_models_database_albumrecord_validate_hashes",
+      "label": "._validate_hashes()",
       "_callable": true,
       "_origin": "ast",
       "community": 98,
-      "community_name": "main.py",
+      "community_name": "MediaRecord",
       "file_type": "code",
-      "norm_label": "moondream2_tokenizer_snapshot_dir()",
-      "source_file": "cli/src/photosphere/ai/moondream2.py",
-      "source_location": "L64"
-    },
-    {
-      "id": "cli_src_photosphere_ai_moondream2_moondream2provider_init",
-      "label": ".__init__()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 98,
-      "community_name": "main.py",
-      "file_type": "code",
-      "norm_label": ".__init__()",
-      "source_file": "cli/src/photosphere/ai/moondream2.py",
-      "source_location": "L79"
-    },
-    {
-      "id": "cli_src_photosphere_config_default_fallback_config_candidates",
-      "label": "_default_fallback_config_candidates()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 98,
-      "community_name": "main.py",
-      "file_type": "code",
-      "norm_label": "_default_fallback_config_candidates()",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L82"
-    },
-    {
-      "id": "cli_src_photosphere_config_discover_profiles",
-      "label": "discover_profiles()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 98,
-      "community_name": "main.py",
-      "file_type": "code",
-      "norm_label": "discover_profiles()",
-      "source_file": "cli/src/photosphere/config.py",
+      "norm_label": "._validate_hashes()",
+      "source_file": "cli/src/photosphere/models/database.py",
       "source_location": "L125"
     },
     {
-      "id": "cli_src_photosphere_config_inspect_profile_config",
-      "label": "_inspect_profile_config()",
+      "id": "cli_src_photosphere_models_database_mediarecord_validate_label_indexes",
+      "label": "._validate_label_indexes()",
       "_callable": true,
       "_origin": "ast",
       "community": 98,
-      "community_name": "main.py",
+      "community_name": "MediaRecord",
       "file_type": "code",
-      "norm_label": "_inspect_profile_config()",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L91"
+      "norm_label": "._validate_label_indexes()",
+      "source_file": "cli/src/photosphere/models/database.py",
+      "source_location": "L76"
     },
     {
-      "id": "cli_src_photosphere_config_profile_display_name",
-      "label": "profile_display_name()",
+      "id": "cli_src_photosphere_models_database_mediarecord_validate_sha1_hash",
+      "label": "._validate_sha1_hash()",
       "_callable": true,
       "_origin": "ast",
       "community": 98,
-      "community_name": "main.py",
+      "community_name": "MediaRecord",
       "file_type": "code",
-      "norm_label": "profile_display_name()",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L53"
+      "norm_label": "._validate_sha1_hash()",
+      "source_file": "cli/src/photosphere/models/database.py",
+      "source_location": "L51"
     },
     {
-      "id": "cli_tests_media_test_image_test_image_processor_handles_animated_gif",
-      "label": "test_image_processor_handles_animated_gif()",
+      "id": "cli_src_photosphere_models_database_mediarecord_validate_source_uri",
+      "label": "._validate_source_uri()",
       "_callable": true,
       "_origin": "ast",
-      "community": 99,
-      "community_name": "ImageProcessor",
+      "community": 98,
+      "community_name": "MediaRecord",
       "file_type": "code",
-      "norm_label": "test_image_processor_handles_animated_gif()",
-      "source_file": "cli/tests/media/test_image.py",
-      "source_location": "L124"
+      "norm_label": "._validate_source_uri()",
+      "source_file": "cli/src/photosphere/models/database.py",
+      "source_location": "L58"
     },
     {
-      "id": "cli_tests_media_test_image_test_image_processor_raises_media_decode_error_on_corrupt_file",
-      "label": "test_image_processor_raises_media_decode_error_on_corrupt_file()",
+      "id": "cli_src_photosphere_models_database_mediarecord_validate_thumbnail_uri",
+      "label": "._validate_thumbnail_uri()",
       "_callable": true,
       "_origin": "ast",
-      "community": 99,
-      "community_name": "ImageProcessor",
+      "community": 98,
+      "community_name": "MediaRecord",
       "file_type": "code",
-      "norm_label": "test_image_processor_raises_media_decode_error_on_corrupt_file()",
-      "source_file": "cli/tests/media/test_image.py",
-      "source_location": "L52"
+      "norm_label": "._validate_thumbnail_uri()",
+      "source_file": "cli/src/photosphere/models/database.py",
+      "source_location": "L67"
     },
     {
-      "id": "cli_tests_media_test_image_test_image_processor_scales_thumbnails_transposes_exif_and_preserves_rgba",
-      "label": "test_image_processor_scales_thumbnails_transposes_exif_and_preserves_rgba()",
+      "id": "cli_src_photosphere_pipeline_ingest_ingestpipeline_commit_databases",
+      "label": "._commit_databases()",
       "_callable": true,
       "_origin": "ast",
-      "community": 99,
-      "community_name": "ImageProcessor",
+      "community": 98,
+      "community_name": "MediaRecord",
       "file_type": "code",
-      "norm_label": "test_image_processor_scales_thumbnails_transposes_exif_and_preserves_rgba()",
-      "source_file": "cli/tests/media/test_image.py",
-      "source_location": "L21"
+      "norm_label": "._commit_databases()",
+      "source_file": "cli/src/photosphere/pipeline/ingest.py",
+      "source_location": "L584"
     },
     {
-      "id": "cli_tests_media_test_image_test_process_for_ingest_single_pass_cascade_and_skip_thumbnail",
-      "label": "test_process_for_ingest_single_pass_cascade_and_skip_thumbnail()",
+      "id": "cli_src_photosphere_pipeline_ingest_ingestpipeline_load_remote_db",
+      "label": "._load_remote_db()",
       "_callable": true,
       "_origin": "ast",
-      "community": 99,
-      "community_name": "ImageProcessor",
+      "community": 98,
+      "community_name": "MediaRecord",
       "file_type": "code",
-      "norm_label": "test_process_for_ingest_single_pass_cascade_and_skip_thumbnail()",
-      "source_file": "cli/tests/media/test_image.py",
-      "source_location": "L81"
+      "norm_label": "._load_remote_db()",
+      "source_file": "cli/src/photosphere/pipeline/ingest.py",
+      "source_location": "L162"
     },
     {
       "id": "demo_app_composables_usefirebaseauth",
@@ -12446,48 +12446,48 @@
       "source_location": "L93"
     },
     {
-      "id": "cli_src_photosphere_models_database_py_field_validator",
-      "label": "field_validator",
+      "id": "cli_tests_media_test_image",
+      "label": "test_image.py",
       "_origin": "ast",
       "community": 105,
-      "community_name": "MediaRecord",
+      "community_name": "ImageProcessor",
       "file_type": "code",
-      "norm_label": "field_validator",
+      "norm_label": "test_image.py",
+      "source_file": "cli/tests/media/test_image.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_media_test_image_py_path",
+      "label": "Path",
+      "_origin": "ast",
+      "community": 105,
+      "community_name": "ImageProcessor",
+      "file_type": "code",
+      "norm_label": "path",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "cli_src_photosphere_dedup_hashing_rationale_114",
-      "label": "Build an index from an iterable of existing MediaRecord items.",
+      "id": "cli_src_photosphere_media_image_rationale_135",
+      "label": "Extract metadata, 16x16 average_hash, and 280x280 JPEG thumbnails.",
       "_origin": "ast",
       "community": 105,
-      "community_name": "MediaRecord",
+      "community_name": "ImageProcessor",
       "file_type": "rationale",
-      "norm_label": "build an index from an iterable of existing mediarecord items.",
-      "source_file": "cli/src/photosphere/dedup/hashing.py",
-      "source_location": "L114"
+      "norm_label": "extract metadata, 16x16 average_hash, and 280x280 jpeg thumbnails.",
+      "source_file": "cli/src/photosphere/media/image.py",
+      "source_location": "L135"
     },
     {
-      "id": "cli_src_photosphere_models_database_rationale_32",
-      "label": "Single catalog entry stored in photosphere_database_cloud.json.",
+      "id": "cli_tests_media_test_image_rationale_1",
+      "label": "Unit tests for photosphere.media.image.",
       "_origin": "ast",
       "community": 105,
-      "community_name": "MediaRecord",
+      "community_name": "ImageProcessor",
       "file_type": "rationale",
-      "norm_label": "single catalog entry stored in photosphere_database_cloud.json.",
-      "source_file": "cli/src/photosphere/models/database.py",
-      "source_location": "L32"
-    },
-    {
-      "id": "cli_src_photosphere_pipeline_ingest_rationale_593",
-      "label": "Flush en_* dicts before media_db and return updated GCS generations.",
-      "_origin": "ast",
-      "community": 105,
-      "community_name": "MediaRecord",
-      "file_type": "rationale",
-      "norm_label": "flush en_* dicts before media_db and return updated gcs generations.",
-      "source_file": "cli/src/photosphere/pipeline/ingest.py",
-      "source_location": "L593"
+      "norm_label": "unit tests for photosphere.media.image.",
+      "source_file": "cli/tests/media/test_image.py",
+      "source_location": "L1"
     },
     {
       "id": "docs_designs_ingest_latency_reduction_alternative_a_concurrent_threadpoolexecutor_for_caption_and_query_on_mps_photosphere_v2_pattern",
@@ -14786,7 +14786,7 @@
       "source_location": "L1"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_115",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_117",
       "label": "Return (secret_value, reused_existing) for PHOTOSPHERE_SESSION_SECRET.",
       "_origin": "ast",
       "community": 13,
@@ -14794,10 +14794,10 @@
       "file_type": "rationale",
       "norm_label": "return (secret_value, reused_existing) for photosphere_session_secret.",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L115"
+      "source_location": "L117"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_132",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_134",
       "label": "Map PhotosphereConfig + DeployOptions into Cloud Run container env vars.",
       "_origin": "ast",
       "community": 13,
@@ -14805,10 +14805,10 @@
       "file_type": "rationale",
       "norm_label": "map photosphereconfig + deployoptions into cloud run container env vars.",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L132"
+      "source_location": "L134"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_166",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_168",
       "label": "Construct the Cloud Run Admin API v2 Service specification.",
       "_origin": "ast",
       "community": 13,
@@ -14816,10 +14816,10 @@
       "file_type": "rationale",
       "norm_label": "construct the cloud run admin api v2 service specification.",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L166"
+      "source_location": "L168"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_205",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_207",
       "label": "Deploys Photosphere SSR to Cloud Run via Google REST APIs.",
       "_origin": "ast",
       "community": 13,
@@ -14827,10 +14827,10 @@
       "file_type": "rationale",
       "norm_label": "deploys photosphere ssr to cloud run via google rest apis.",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L205"
+      "source_location": "L207"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_211",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_213",
       "label": "Enable run.googleapis.com on the target GCP project.",
       "_origin": "ast",
       "community": 13,
@@ -14838,10 +14838,10 @@
       "file_type": "rationale",
       "norm_label": "enable run.googleapis.com on the target gcp project.",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L211"
+      "source_location": "L213"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_230",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_232",
       "label": "Fetch an existing Cloud Run v2 Service or return None if not found.",
       "_origin": "ast",
       "community": 13,
@@ -14849,10 +14849,10 @@
       "file_type": "rationale",
       "norm_label": "fetch an existing cloud run v2 service or return none if not found.",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L230"
+      "source_location": "L232"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_249",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_251",
       "label": "Create or update the Cloud Run service and return its live HTTPS URI.",
       "_origin": "ast",
       "community": 13,
@@ -14860,10 +14860,10 @@
       "file_type": "rationale",
       "norm_label": "create or update the cloud run service and return its live https uri.",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L249"
+      "source_location": "L251"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_26",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_28",
       "label": "Raised when Cloud Run deployment validation or API calls fail.",
       "_origin": "ast",
       "community": 13,
@@ -14871,10 +14871,10 @@
       "file_type": "rationale",
       "norm_label": "raised when cloud run deployment validation or api calls fail.",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L26"
+      "source_location": "L28"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_290",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_292",
       "label": "Grant roles/run.invoker to allUsers so browsers can load the login page.",
       "_origin": "ast",
       "community": 13,
@@ -14882,10 +14882,10 @@
       "file_type": "rationale",
       "norm_label": "grant roles/run.invoker to allusers so browsers can load the login page.",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L290"
+      "source_location": "L292"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_31",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_33",
       "label": "Parameters controlling a Cloud Run SSR deployment.",
       "_origin": "ast",
       "community": 13,
@@ -14893,10 +14893,10 @@
       "file_type": "rationale",
       "norm_label": "parameters controlling a cloud run ssr deployment.",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L31"
+      "source_location": "L33"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_331",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_333",
       "label": "Add the Cloud Run hostname to Firebase Auth authorizedDomains. Returns\u2026",
       "_origin": "ast",
       "community": 13,
@@ -14904,10 +14904,10 @@
       "file_type": "rationale",
       "norm_label": "add the cloud run hostname to firebase auth authorizeddomains. returns...",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L331"
+      "source_location": "L333"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_365",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_367",
       "label": "Run the full idempotent Cloud Run deployment workflow.",
       "_origin": "ast",
       "community": 13,
@@ -14915,10 +14915,10 @@
       "file_type": "rationale",
       "norm_label": "run the full idempotent cloud run deployment workflow.",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L365"
+      "source_location": "L367"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_51",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_53",
       "label": "Outcome of a Cloud Run deployment.",
       "_origin": "ast",
       "community": 13,
@@ -14926,10 +14926,10 @@
       "file_type": "rationale",
       "norm_label": "outcome of a cloud run deployment.",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L51"
+      "source_location": "L53"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_65",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_67",
       "label": "Validate that a region is a concrete GCP region (not EU/US multi-region).",
       "_origin": "ast",
       "community": 13,
@@ -14937,10 +14937,10 @@
       "file_type": "rationale",
       "norm_label": "validate that a region is a concrete gcp region (not eu/us multi-region).",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L65"
+      "source_location": "L67"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_77",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_79",
       "label": "Validate a Cloud Run service name (RFC 1035 lowercase label, max 49 chars).",
       "_origin": "ast",
       "community": 13,
@@ -14948,10 +14948,10 @@
       "file_type": "rationale",
       "norm_label": "validate a cloud run service name (rfc 1035 lowercase label, max 49 chars).",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L77"
+      "source_location": "L79"
     },
     {
-      "id": "cli_src_photosphere_deploy_deployer_rationale_88",
+      "id": "cli_src_photosphere_deploy_deployer_rationale_90",
       "label": "Extract an environment variable value from an existing Cloud Run v2 Service.",
       "_origin": "ast",
       "community": 13,
@@ -14959,7 +14959,7 @@
       "file_type": "rationale",
       "norm_label": "extract an environment variable value from an existing cloud run v2 service.",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L88"
+      "source_location": "L90"
     },
     {
       "id": "cli_src_photosphere_deploy_init_rationale_1",
@@ -19411,191 +19411,367 @@
       "source_location": "L1"
     },
     {
-      "id": "cli_src_photosphere_media_base",
-      "label": "base.py",
+      "id": "cli_src_photosphere_ai_remote",
+      "label": "remote.py",
       "_origin": "ast",
       "community": 31,
-      "community_name": "FileType",
+      "community_name": "pathlib",
       "file_type": "code",
-      "norm_label": "base.py",
-      "source_file": "cli/src/photosphere/media/base.py",
+      "norm_label": "remote.py",
+      "source_file": "cli/src/photosphere/ai/remote.py",
       "source_location": "L1"
     },
     {
-      "id": "cli_src_photosphere_media_base_py_path",
-      "label": "Path",
+      "id": "cli_src_photosphere_dedup_skipped",
+      "label": "skipped.py",
       "_origin": "ast",
       "community": 31,
-      "community_name": "FileType",
+      "community_name": "pathlib",
+      "file_type": "code",
+      "norm_label": "skipped.py",
+      "source_file": "cli/src/photosphere/dedup/skipped.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_ai_test_remote",
+      "label": "test_remote.py",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "code",
+      "norm_label": "test_remote.py",
+      "source_file": "cli/tests/ai/test_remote.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_ai_test_translator",
+      "label": "test_translator.py",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "code",
+      "norm_label": "test_translator.py",
+      "source_file": "cli/tests/ai/test_translator.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_conftest",
+      "label": "conftest.py",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "code",
+      "norm_label": "conftest.py",
+      "source_file": "cli/tests/conftest.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_dedup_test_skipped",
+      "label": "test_skipped.py",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "code",
+      "norm_label": "test_skipped.py",
+      "source_file": "cli/tests/dedup/test_skipped.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_integration_test_cli_workflows",
+      "label": "test_cli_workflows.py",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "code",
+      "norm_label": "test_cli_workflows.py",
+      "source_file": "cli/tests/integration/test_cli_workflows.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_pipeline_test_annotate",
+      "label": "test_annotate.py",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "code",
+      "norm_label": "test_annotate.py",
+      "source_file": "cli/tests/pipeline/test_annotate.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_pipeline_test_common",
+      "label": "test_common.py",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "code",
+      "norm_label": "test_common.py",
+      "source_file": "cli/tests/pipeline/test_common.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_test_progress",
+      "label": "test_progress.py",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "code",
+      "norm_label": "test_progress.py",
+      "source_file": "cli/tests/test_progress.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_src_photosphere_ai_remote_rationale_1",
+      "label": "Remote Moondream HTTP API provider (Cloud Run or Moondream Cloud API).",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "rationale",
+      "norm_label": "remote moondream http api provider (cloud run or moondream cloud api).",
+      "source_file": "cli/src/photosphere/ai/remote.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_src_photosphere_dedup_skipped_rationale_1",
+      "label": "Collision-safe isolation of unsupported and duplicate files into skipped/.",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "rationale",
+      "norm_label": "collision-safe isolation of unsupported and duplicate files into skipped/.",
+      "source_file": "cli/src/photosphere/dedup/skipped.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_ai_test_remote_rationale_1",
+      "label": "Unit tests for photosphere.ai.remote.",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "rationale",
+      "norm_label": "unit tests for photosphere.ai.remote.",
+      "source_file": "cli/tests/ai/test_remote.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_ai_test_translator_rationale_1",
+      "label": "Unit tests for photosphere.ai.translator.",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "rationale",
+      "norm_label": "unit tests for photosphere.ai.translator.",
+      "source_file": "cli/tests/ai/test_translator.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_conftest_rationale_1",
+      "label": "Shared fixtures for photosphere CLI unit and pipeline tests.",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "rationale",
+      "norm_label": "shared fixtures for photosphere cli unit and pipeline tests.",
+      "source_file": "cli/tests/conftest.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_dedup_test_skipped_rationale_1",
+      "label": "Unit tests for photosphere.dedup.skipped.",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "rationale",
+      "norm_label": "unit tests for photosphere.dedup.skipped.",
+      "source_file": "cli/tests/dedup/test_skipped.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_integration_test_cli_workflows_rationale_1",
+      "label": "End-to-end integration tests across ingest, annotate, translate, and verify-db.",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "rationale",
+      "norm_label": "end-to-end integration tests across ingest, annotate, translate, and verify-db.",
+      "source_file": "cli/tests/integration/test_cli_workflows.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_pipeline_test_annotate_rationale_1",
+      "label": "Unit tests for photosphere.pipeline.annotate.",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "rationale",
+      "norm_label": "unit tests for photosphere.pipeline.annotate.",
+      "source_file": "cli/tests/pipeline/test_annotate.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_pipeline_test_common_rationale_1",
+      "label": "Unit tests for photosphere.pipeline.common.",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "rationale",
+      "norm_label": "unit tests for photosphere.pipeline.common.",
+      "source_file": "cli/tests/pipeline/test_common.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_tests_test_progress_rationale_1",
+      "label": "Unit tests for tqdm progress bar helpers and translator/CLI wiring.",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "pathlib",
+      "file_type": "rationale",
+      "norm_label": "unit tests for tqdm progress bar helpers and translator/cli wiring.",
+      "source_file": "cli/tests/test_progress.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_src_photosphere_ai_moondream2_py_path",
+      "label": "Path",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "main.py",
       "file_type": "code",
       "norm_label": "path",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "cli_tests_media_test_base",
-      "label": "test_base.py",
+      "id": "cli_src_photosphere_config",
+      "label": "config.py",
       "_origin": "ast",
-      "community": 31,
-      "community_name": "FileType",
+      "community": 32,
+      "community_name": "main.py",
       "file_type": "code",
-      "norm_label": "test_base.py",
-      "source_file": "cli/tests/media/test_base.py",
+      "norm_label": "config.py",
+      "source_file": "cli/src/photosphere/config.py",
       "source_location": "L1"
     },
     {
-      "id": "cli_tests_media_test_base_py_path",
-      "label": "Path",
+      "id": "cli_src_photosphere_init",
+      "label": "photosphere/__init__.py",
       "_origin": "ast",
-      "community": 31,
-      "community_name": "FileType",
+      "community": 32,
+      "community_name": "main.py",
       "file_type": "code",
-      "norm_label": "path",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "strenum",
-      "label": "StrEnum",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "FileType",
-      "file_type": "code",
-      "norm_label": "strenum",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "cli_src_photosphere_media_base_rationale_1",
-      "label": "Base media primitives: SHA-1 computation, extension routing, and metadata\u2026",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "FileType",
-      "file_type": "rationale",
-      "norm_label": "base media primitives: sha-1 computation, extension routing, and metadata...",
-      "source_file": "cli/src/photosphere/media/base.py",
+      "norm_label": "photosphere/__init__.py",
+      "source_file": "cli/src/photosphere/__init__.py",
       "source_location": "L1"
     },
     {
-      "id": "cli_src_photosphere_media_base_rationale_26",
-      "label": "Return lowercase hex SHA-1 digest computed over raw file bytes.",
+      "id": "cli_src_photosphere_main",
+      "label": "main.py",
       "_origin": "ast",
-      "community": 31,
-      "community_name": "FileType",
-      "file_type": "rationale",
-      "norm_label": "return lowercase hex sha-1 digest computed over raw file bytes.",
-      "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L26"
-    },
-    {
-      "id": "cli_src_photosphere_media_base_rationale_35",
-      "label": "Classify supported extensions; return None for unsupported files.",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "FileType",
-      "file_type": "rationale",
-      "norm_label": "classify supported extensions; return none for unsupported files.",
-      "source_file": "cli/src/photosphere/media/base.py",
-      "source_location": "L35"
-    },
-    {
-      "id": "cli_src_photosphere_models_database_rationale_24",
-      "label": "Supported cloud catalog media types.",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "FileType",
-      "file_type": "rationale",
-      "norm_label": "supported cloud catalog media types.",
-      "source_file": "cli/src/photosphere/models/database.py",
-      "source_location": "L24"
-    },
-    {
-      "id": "cli_tests_media_test_base_rationale_1",
-      "label": "Unit tests for photosphere.media.base.",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "FileType",
-      "file_type": "rationale",
-      "norm_label": "unit tests for photosphere.media.base.",
-      "source_file": "cli/tests/media/test_base.py",
+      "community": 32,
+      "community_name": "main.py",
+      "file_type": "code",
+      "norm_label": "main.py",
+      "source_file": "cli/src/photosphere/main.py",
       "source_location": "L1"
     },
     {
-      "id": "cli_src_photosphere_config_py_field_validator",
-      "label": "field_validator",
+      "id": "cli_src_photosphere_ai_moondream2_rationale_53",
+      "label": "Return the canonical local snapshot directory for pinned Moondream2.",
       "_origin": "ast",
       "community": 32,
-      "community_name": "PhotosphereSettings",
-      "file_type": "code",
-      "norm_label": "field_validator",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "cli_tests_integration_test_cli_workflows_py_any",
-      "label": "Any",
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "PhotosphereSettings",
-      "file_type": "code",
-      "norm_label": "any",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "cli_tests_integration_test_cli_workflows_py_monkeypatch",
-      "label": "MonkeyPatch",
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "PhotosphereSettings",
-      "file_type": "code",
-      "norm_label": "monkeypatch",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "cli_tests_integration_test_cli_workflows_py_path",
-      "label": "Path",
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "PhotosphereSettings",
-      "file_type": "code",
-      "norm_label": "path",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "cli_src_photosphere_config_rationale_240",
-      "label": "Configuration settings for Photosphere v3 CLI operations.",
-      "_origin": "ast",
-      "community": 32,
-      "community_name": "PhotosphereSettings",
+      "community_name": "main.py",
       "file_type": "rationale",
-      "norm_label": "configuration settings for photosphere v3 cli operations.",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L240"
+      "norm_label": "return the canonical local snapshot directory for pinned moondream2.",
+      "source_file": "cli/src/photosphere/ai/moondream2.py",
+      "source_location": "L53"
     },
     {
-      "id": "cli_src_photosphere_config_rationale_428",
-      "label": "Return path to the local skipped audit manifest JSON.",
+      "id": "cli_src_photosphere_ai_moondream2_rationale_65",
+      "label": "Return the canonical local snapshot directory for the Moondream2 tokenizer.",
       "_origin": "ast",
       "community": 32,
-      "community_name": "PhotosphereSettings",
+      "community_name": "main.py",
       "file_type": "rationale",
-      "norm_label": "return path to the local skipped audit manifest json.",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L428"
+      "norm_label": "return the canonical local snapshot directory for the moondream2 tokenizer.",
+      "source_file": "cli/src/photosphere/ai/moondream2.py",
+      "source_location": "L65"
     },
     {
-      "id": "cli_src_photosphere_config_rationale_433",
-      "label": "Return path to the local NDJSON ingest write-ahead checkpoint.",
+      "id": "cli_src_photosphere_config_rationale_1",
+      "label": "Runtime configuration loaded via pydantic-settings and photosphere.config.json.",
       "_origin": "ast",
       "community": 32,
-      "community_name": "PhotosphereSettings",
+      "community_name": "main.py",
       "file_type": "rationale",
-      "norm_label": "return path to the local ndjson ingest write-ahead checkpoint.",
+      "norm_label": "runtime configuration loaded via pydantic-settings and photosphere.config.json.",
       "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L433"
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_src_photosphere_config_rationale_126",
+      "label": "Discover configured or initialized Photosphere profiles on this machine. Scans\u2026",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "main.py",
+      "file_type": "rationale",
+      "norm_label": "discover configured or initialized photosphere profiles on this machine. scans...",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L126"
+    },
+    {
+      "id": "cli_src_photosphere_config_rationale_54",
+      "label": "Return user-facing display label for a profile ('DEFAULT' for default).",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "main.py",
+      "file_type": "rationale",
+      "norm_label": "return user-facing display label for a profile ('default' for default).",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L54"
+    },
+    {
+      "id": "cli_src_photosphere_config_rationale_72",
+      "label": "Metadata for a discovered Photosphere CLI profile.",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "main.py",
+      "file_type": "rationale",
+      "norm_label": "metadata for a discovered photosphere cli profile.",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L72"
+    },
+    {
+      "id": "cli_src_photosphere_config_rationale_83",
+      "label": "Return non-profile fallback locations checked for the default profile.",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "main.py",
+      "file_type": "rationale",
+      "norm_label": "return non-profile fallback locations checked for the default profile.",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L83"
+    },
+    {
+      "id": "cli_src_photosphere_init_rationale_1",
+      "label": "Photosphere v3 CLI package.",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "main.py",
+      "file_type": "rationale",
+      "norm_label": "photosphere v3 cli package.",
+      "source_file": "cli/src/photosphere/__init__.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cli_src_photosphere_main_rationale_1",
+      "label": "Photosphere v3 Click CLI entrypoint.",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "main.py",
+      "file_type": "rationale",
+      "norm_label": "photosphere v3 click cli entrypoint.",
+      "source_file": "cli/src/photosphere/main.py",
+      "source_location": "L1"
     },
     {
       "id": "cli_src_photosphere_init_provisioner_py_any",
@@ -20376,160 +20552,114 @@
       "source_location": "L332"
     },
     {
-      "id": "docs_designs_cli_routing_mode_and_periodic_commits_11_cli_readme_md_modify",
-      "label": "11. `cli/README.md` (Modify)",
+      "id": "cli_src_photosphere_media_base",
+      "label": "base.py",
       "_origin": "ast",
       "community": 39,
-      "community_name": "Target Files to Create/Modify",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "11. `cli/readme.md` (modify)",
-      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
-      "source_location": "L196"
+      "community_name": "FileType",
+      "file_type": "code",
+      "norm_label": "base.py",
+      "source_file": "cli/src/photosphere/media/base.py",
+      "source_location": "L1"
     },
     {
-      "id": "docs_designs_cli_routing_mode_and_periodic_commits_12_cli_tests_conftest_py_cli_tests_test_models_contracts_py_and_cli_tests_test_ingest_pipeline_py_modify",
-      "label": "12. `cli/tests/conftest.py`, `cli/tests/test_models_contracts.py`, and `cli/tests/test_ingest_pipeline.py` (Modify)",
+      "id": "cli_src_photosphere_media_base_py_path",
+      "label": "Path",
       "_origin": "ast",
       "community": 39,
-      "community_name": "Target Files to Create/Modify",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "12. `cli/tests/conftest.py`, `cli/tests/test_models_contracts.py`, and `cli/tests/test_ingest_pipeline.py` (modify)",
-      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
-      "source_location": "L200"
+      "community_name": "FileType",
+      "file_type": "code",
+      "norm_label": "path",
+      "source_file": "",
+      "source_location": ""
     },
     {
-      "id": "docs_designs_cli_routing_mode_and_periodic_commits_1_contracts_photosphere_config_schema_json_modify",
-      "label": "1. `contracts/photosphere_config.schema.json` (Modify)",
+      "id": "cli_tests_media_test_base",
+      "label": "test_base.py",
       "_origin": "ast",
       "community": 39,
-      "community_name": "Target Files to Create/Modify",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "1. `contracts/photosphere_config.schema.json` (modify)",
-      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
-      "source_location": "L151"
+      "community_name": "FileType",
+      "file_type": "code",
+      "norm_label": "test_base.py",
+      "source_file": "cli/tests/media/test_base.py",
+      "source_location": "L1"
     },
     {
-      "id": "docs_designs_cli_routing_mode_and_periodic_commits_2_contracts_fixtures_valid_photosphere_config_json_and_photosphere_config_json_modify",
-      "label": "2. `contracts/fixtures/valid_photosphere_config.json` and `photosphere.config.json` (Modify)",
+      "id": "cli_tests_media_test_base_py_path",
+      "label": "Path",
       "_origin": "ast",
       "community": 39,
-      "community_name": "Target Files to Create/Modify",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "2. `contracts/fixtures/valid_photosphere_config.json` and `photosphere.config.json` (modify)",
-      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
-      "source_location": "L155"
+      "community_name": "FileType",
+      "file_type": "code",
+      "norm_label": "path",
+      "source_file": "",
+      "source_location": ""
     },
     {
-      "id": "docs_designs_cli_routing_mode_and_periodic_commits_3_scripts_init_models_py_scripts_init_cli_py_and_scripts_init_provisioner_py_modify",
-      "label": "3. `scripts/init/models.py`, `scripts/init/cli.py`, and `scripts/init/provisioner.py` (Modify)",
+      "id": "strenum",
+      "label": "StrEnum",
       "_origin": "ast",
       "community": 39,
-      "community_name": "Target Files to Create/Modify",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "3. `scripts/init/models.py`, `scripts/init/cli.py`, and `scripts/init/provisioner.py` (modify)",
-      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
-      "source_location": "L159"
+      "community_name": "FileType",
+      "file_type": "code",
+      "norm_label": "strenum",
+      "source_file": "",
+      "source_location": ""
     },
     {
-      "id": "docs_designs_cli_routing_mode_and_periodic_commits_5_cli_src_photosphere_config_py_modify",
-      "label": "5. `cli/src/photosphere/config.py` (Modify)",
+      "id": "cli_src_photosphere_media_base_rationale_1",
+      "label": "Base media primitives: SHA-1 computation, extension routing, and metadata\u2026",
       "_origin": "ast",
       "community": 39,
-      "community_name": "Target Files to Create/Modify",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "5. `cli/src/photosphere/config.py` (modify)",
-      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
-      "source_location": "L167"
+      "community_name": "FileType",
+      "file_type": "rationale",
+      "norm_label": "base media primitives: sha-1 computation, extension routing, and metadata...",
+      "source_file": "cli/src/photosphere/media/base.py",
+      "source_location": "L1"
     },
     {
-      "id": "docs_designs_cli_routing_mode_and_periodic_commits_6_cli_src_photosphere_main_py_modify",
-      "label": "6. `cli/src/photosphere/main.py` (Modify)",
+      "id": "cli_src_photosphere_media_base_rationale_26",
+      "label": "Return lowercase hex SHA-1 digest computed over raw file bytes.",
       "_origin": "ast",
       "community": 39,
-      "community_name": "Target Files to Create/Modify",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "6. `cli/src/photosphere/main.py` (modify)",
-      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
-      "source_location": "L171"
+      "community_name": "FileType",
+      "file_type": "rationale",
+      "norm_label": "return lowercase hex sha-1 digest computed over raw file bytes.",
+      "source_file": "cli/src/photosphere/media/base.py",
+      "source_location": "L26"
     },
     {
-      "id": "docs_designs_cli_routing_mode_and_periodic_commits_7_cli_src_photosphere_models_database_py_and_cli_src_photosphere_dedup_skipped_py_modify",
-      "label": "7. `cli/src/photosphere/models/database.py` and `cli/src/photosphere/dedup/skipped.py` (Modify)",
+      "id": "cli_src_photosphere_media_base_rationale_35",
+      "label": "Classify supported extensions; return None for unsupported files.",
       "_origin": "ast",
       "community": 39,
-      "community_name": "Target Files to Create/Modify",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "7. `cli/src/photosphere/models/database.py` and `cli/src/photosphere/dedup/skipped.py` (modify)",
-      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
-      "source_location": "L175"
+      "community_name": "FileType",
+      "file_type": "rationale",
+      "norm_label": "classify supported extensions; return none for unsupported files.",
+      "source_file": "cli/src/photosphere/media/base.py",
+      "source_location": "L35"
     },
     {
-      "id": "docs_designs_cli_routing_mode_and_periodic_commits_8_cli_src_photosphere_storage_checkpoint_py_modify",
-      "label": "8. `cli/src/photosphere/storage/checkpoint.py` (Modify)",
+      "id": "cli_src_photosphere_models_database_rationale_24",
+      "label": "Supported cloud catalog media types.",
       "_origin": "ast",
       "community": 39,
-      "community_name": "Target Files to Create/Modify",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "8. `cli/src/photosphere/storage/checkpoint.py` (modify)",
-      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
-      "source_location": "L179"
+      "community_name": "FileType",
+      "file_type": "rationale",
+      "norm_label": "supported cloud catalog media types.",
+      "source_file": "cli/src/photosphere/models/database.py",
+      "source_location": "L24"
     },
     {
-      "id": "docs_designs_cli_routing_mode_and_periodic_commits_9_cli_src_photosphere_storage_gcs_client_py_modify",
-      "label": "9. `cli/src/photosphere/storage/gcs_client.py` (Modify)",
+      "id": "cli_tests_media_test_base_rationale_1",
+      "label": "Unit tests for photosphere.media.base.",
       "_origin": "ast",
       "community": 39,
-      "community_name": "Target Files to Create/Modify",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "9. `cli/src/photosphere/storage/gcs_client.py` (modify)",
-      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
-      "source_location": "L183"
-    },
-    {
-      "id": "docs_designs_cli_routing_mode_and_periodic_commits_detailed_implementation_plan",
-      "label": "Detailed Implementation Plan",
-      "_origin": "ast",
-      "community": 39,
-      "community_name": "Target Files to Create/Modify",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "detailed implementation plan",
-      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
-      "source_location": "L147"
-    },
-    {
-      "id": "docs_designs_cli_routing_mode_and_periodic_commits_target_files_to_create_modify",
-      "label": "Target Files to Create/Modify",
-      "_origin": "ast",
-      "community": 39,
-      "community_name": "Target Files to Create/Modify",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "target files to create/modify",
-      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
-      "source_location": "L149"
-    },
-    {
-      "id": "docs_designs_cli_routing_mode_and_periodic_commits_verification_plan",
-      "label": "Verification Plan",
-      "_origin": "ast",
-      "community": 39,
-      "community_name": "Target Files to Create/Modify",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "verification plan",
-      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
-      "source_location": "L204"
+      "community_name": "FileType",
+      "file_type": "rationale",
+      "norm_label": "unit tests for photosphere.media.base.",
+      "source_file": "cli/tests/media/test_base.py",
+      "source_location": "L1"
     },
     {
       "id": "cli_src_photosphere_pipeline_annotate",
@@ -22003,224 +22133,81 @@
       "source_location": "L85"
     },
     {
-      "id": "cli_src_photosphere_ai_remote",
-      "label": "remote.py",
+      "id": "cli_src_photosphere_config_py_field_validator",
+      "label": "field_validator",
       "_origin": "ast",
       "community": 47,
-      "community_name": "pathlib",
+      "community_name": "PhotosphereSettings",
       "file_type": "code",
-      "norm_label": "remote.py",
-      "source_file": "cli/src/photosphere/ai/remote.py",
-      "source_location": "L1"
+      "norm_label": "field_validator",
+      "source_file": "",
+      "source_location": ""
     },
     {
-      "id": "cli_src_photosphere_dedup_skipped",
-      "label": "skipped.py",
+      "id": "cli_tests_integration_test_cli_workflows_py_any",
+      "label": "Any",
       "_origin": "ast",
       "community": 47,
-      "community_name": "pathlib",
+      "community_name": "PhotosphereSettings",
       "file_type": "code",
-      "norm_label": "skipped.py",
-      "source_file": "cli/src/photosphere/dedup/skipped.py",
-      "source_location": "L1"
+      "norm_label": "any",
+      "source_file": "",
+      "source_location": ""
     },
     {
-      "id": "cli_tests_ai_test_remote",
-      "label": "test_remote.py",
+      "id": "cli_tests_integration_test_cli_workflows_py_monkeypatch",
+      "label": "MonkeyPatch",
       "_origin": "ast",
       "community": 47,
-      "community_name": "pathlib",
+      "community_name": "PhotosphereSettings",
       "file_type": "code",
-      "norm_label": "test_remote.py",
-      "source_file": "cli/tests/ai/test_remote.py",
-      "source_location": "L1"
+      "norm_label": "monkeypatch",
+      "source_file": "",
+      "source_location": ""
     },
     {
-      "id": "cli_tests_ai_test_translator",
-      "label": "test_translator.py",
+      "id": "cli_tests_integration_test_cli_workflows_py_path",
+      "label": "Path",
       "_origin": "ast",
       "community": 47,
-      "community_name": "pathlib",
+      "community_name": "PhotosphereSettings",
       "file_type": "code",
-      "norm_label": "test_translator.py",
-      "source_file": "cli/tests/ai/test_translator.py",
-      "source_location": "L1"
+      "norm_label": "path",
+      "source_file": "",
+      "source_location": ""
     },
     {
-      "id": "cli_tests_conftest",
-      "label": "conftest.py",
+      "id": "cli_src_photosphere_config_rationale_240",
+      "label": "Configuration settings for Photosphere v3 CLI operations.",
       "_origin": "ast",
       "community": 47,
-      "community_name": "pathlib",
-      "file_type": "code",
-      "norm_label": "conftest.py",
-      "source_file": "cli/tests/conftest.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_tests_dedup_test_skipped",
-      "label": "test_skipped.py",
-      "_origin": "ast",
-      "community": 47,
-      "community_name": "pathlib",
-      "file_type": "code",
-      "norm_label": "test_skipped.py",
-      "source_file": "cli/tests/dedup/test_skipped.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_tests_integration_test_cli_workflows",
-      "label": "test_cli_workflows.py",
-      "_origin": "ast",
-      "community": 47,
-      "community_name": "pathlib",
-      "file_type": "code",
-      "norm_label": "test_cli_workflows.py",
-      "source_file": "cli/tests/integration/test_cli_workflows.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_tests_pipeline_test_annotate",
-      "label": "test_annotate.py",
-      "_origin": "ast",
-      "community": 47,
-      "community_name": "pathlib",
-      "file_type": "code",
-      "norm_label": "test_annotate.py",
-      "source_file": "cli/tests/pipeline/test_annotate.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_tests_pipeline_test_common",
-      "label": "test_common.py",
-      "_origin": "ast",
-      "community": 47,
-      "community_name": "pathlib",
-      "file_type": "code",
-      "norm_label": "test_common.py",
-      "source_file": "cli/tests/pipeline/test_common.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_tests_test_progress",
-      "label": "test_progress.py",
-      "_origin": "ast",
-      "community": 47,
-      "community_name": "pathlib",
-      "file_type": "code",
-      "norm_label": "test_progress.py",
-      "source_file": "cli/tests/test_progress.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_src_photosphere_ai_remote_rationale_1",
-      "label": "Remote Moondream HTTP API provider (Cloud Run or Moondream Cloud API).",
-      "_origin": "ast",
-      "community": 47,
-      "community_name": "pathlib",
+      "community_name": "PhotosphereSettings",
       "file_type": "rationale",
-      "norm_label": "remote moondream http api provider (cloud run or moondream cloud api).",
-      "source_file": "cli/src/photosphere/ai/remote.py",
-      "source_location": "L1"
+      "norm_label": "configuration settings for photosphere v3 cli operations.",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L240"
     },
     {
-      "id": "cli_src_photosphere_dedup_skipped_rationale_1",
-      "label": "Collision-safe isolation of unsupported and duplicate files into skipped/.",
+      "id": "cli_src_photosphere_config_rationale_428",
+      "label": "Return path to the local skipped audit manifest JSON.",
       "_origin": "ast",
       "community": 47,
-      "community_name": "pathlib",
+      "community_name": "PhotosphereSettings",
       "file_type": "rationale",
-      "norm_label": "collision-safe isolation of unsupported and duplicate files into skipped/.",
-      "source_file": "cli/src/photosphere/dedup/skipped.py",
-      "source_location": "L1"
+      "norm_label": "return path to the local skipped audit manifest json.",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L428"
     },
     {
-      "id": "cli_tests_ai_test_remote_rationale_1",
-      "label": "Unit tests for photosphere.ai.remote.",
+      "id": "cli_src_photosphere_config_rationale_433",
+      "label": "Return path to the local NDJSON ingest write-ahead checkpoint.",
       "_origin": "ast",
       "community": 47,
-      "community_name": "pathlib",
+      "community_name": "PhotosphereSettings",
       "file_type": "rationale",
-      "norm_label": "unit tests for photosphere.ai.remote.",
-      "source_file": "cli/tests/ai/test_remote.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_tests_ai_test_translator_rationale_1",
-      "label": "Unit tests for photosphere.ai.translator.",
-      "_origin": "ast",
-      "community": 47,
-      "community_name": "pathlib",
-      "file_type": "rationale",
-      "norm_label": "unit tests for photosphere.ai.translator.",
-      "source_file": "cli/tests/ai/test_translator.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_tests_conftest_rationale_1",
-      "label": "Shared fixtures for photosphere CLI unit and pipeline tests.",
-      "_origin": "ast",
-      "community": 47,
-      "community_name": "pathlib",
-      "file_type": "rationale",
-      "norm_label": "shared fixtures for photosphere cli unit and pipeline tests.",
-      "source_file": "cli/tests/conftest.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_tests_dedup_test_skipped_rationale_1",
-      "label": "Unit tests for photosphere.dedup.skipped.",
-      "_origin": "ast",
-      "community": 47,
-      "community_name": "pathlib",
-      "file_type": "rationale",
-      "norm_label": "unit tests for photosphere.dedup.skipped.",
-      "source_file": "cli/tests/dedup/test_skipped.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_tests_integration_test_cli_workflows_rationale_1",
-      "label": "End-to-end integration tests across ingest, annotate, translate, and verify-db.",
-      "_origin": "ast",
-      "community": 47,
-      "community_name": "pathlib",
-      "file_type": "rationale",
-      "norm_label": "end-to-end integration tests across ingest, annotate, translate, and verify-db.",
-      "source_file": "cli/tests/integration/test_cli_workflows.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_tests_pipeline_test_annotate_rationale_1",
-      "label": "Unit tests for photosphere.pipeline.annotate.",
-      "_origin": "ast",
-      "community": 47,
-      "community_name": "pathlib",
-      "file_type": "rationale",
-      "norm_label": "unit tests for photosphere.pipeline.annotate.",
-      "source_file": "cli/tests/pipeline/test_annotate.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_tests_pipeline_test_common_rationale_1",
-      "label": "Unit tests for photosphere.pipeline.common.",
-      "_origin": "ast",
-      "community": 47,
-      "community_name": "pathlib",
-      "file_type": "rationale",
-      "norm_label": "unit tests for photosphere.pipeline.common.",
-      "source_file": "cli/tests/pipeline/test_common.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_tests_test_progress_rationale_1",
-      "label": "Unit tests for tqdm progress bar helpers and translator/CLI wiring.",
-      "_origin": "ast",
-      "community": 47,
-      "community_name": "pathlib",
-      "file_type": "rationale",
-      "norm_label": "unit tests for tqdm progress bar helpers and translator/cli wiring.",
-      "source_file": "cli/tests/test_progress.py",
-      "source_location": "L1"
+      "norm_label": "return path to the local ndjson ingest write-ahead checkpoint.",
+      "source_file": "cli/src/photosphere/config.py",
+      "source_location": "L433"
     },
     {
       "id": "docs_designs_ingest_latency_reduction",
@@ -29691,191 +29678,204 @@
       "source_location": "L13"
     },
     {
-      "id": "cli_src_photosphere_ai_moondream2_py_path",
-      "label": "Path",
+      "id": "cli_src_photosphere_models_database_py_field_validator",
+      "label": "field_validator",
       "_origin": "ast",
       "community": 98,
-      "community_name": "main.py",
+      "community_name": "MediaRecord",
       "file_type": "code",
-      "norm_label": "path",
+      "norm_label": "field_validator",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "cli_src_photosphere_config",
-      "label": "config.py",
+      "id": "cli_src_photosphere_dedup_hashing_rationale_114",
+      "label": "Build an index from an iterable of existing MediaRecord items.",
       "_origin": "ast",
       "community": 98,
-      "community_name": "main.py",
-      "file_type": "code",
-      "norm_label": "config.py",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_src_photosphere_init",
-      "label": "photosphere/__init__.py",
-      "_origin": "ast",
-      "community": 98,
-      "community_name": "main.py",
-      "file_type": "code",
-      "norm_label": "photosphere/__init__.py",
-      "source_file": "cli/src/photosphere/__init__.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_src_photosphere_main",
-      "label": "main.py",
-      "_origin": "ast",
-      "community": 98,
-      "community_name": "main.py",
-      "file_type": "code",
-      "norm_label": "main.py",
-      "source_file": "cli/src/photosphere/main.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_src_photosphere_ai_moondream2_rationale_53",
-      "label": "Return the canonical local snapshot directory for pinned Moondream2.",
-      "_origin": "ast",
-      "community": 98,
-      "community_name": "main.py",
+      "community_name": "MediaRecord",
       "file_type": "rationale",
-      "norm_label": "return the canonical local snapshot directory for pinned moondream2.",
-      "source_file": "cli/src/photosphere/ai/moondream2.py",
-      "source_location": "L53"
+      "norm_label": "build an index from an iterable of existing mediarecord items.",
+      "source_file": "cli/src/photosphere/dedup/hashing.py",
+      "source_location": "L114"
     },
     {
-      "id": "cli_src_photosphere_ai_moondream2_rationale_65",
-      "label": "Return the canonical local snapshot directory for the Moondream2 tokenizer.",
+      "id": "cli_src_photosphere_models_database_rationale_32",
+      "label": "Single catalog entry stored in photosphere_database_cloud.json.",
       "_origin": "ast",
       "community": 98,
-      "community_name": "main.py",
+      "community_name": "MediaRecord",
       "file_type": "rationale",
-      "norm_label": "return the canonical local snapshot directory for the moondream2 tokenizer.",
-      "source_file": "cli/src/photosphere/ai/moondream2.py",
-      "source_location": "L65"
+      "norm_label": "single catalog entry stored in photosphere_database_cloud.json.",
+      "source_file": "cli/src/photosphere/models/database.py",
+      "source_location": "L32"
     },
     {
-      "id": "cli_src_photosphere_config_rationale_1",
-      "label": "Runtime configuration loaded via pydantic-settings and photosphere.config.json.",
+      "id": "cli_src_photosphere_pipeline_ingest_rationale_593",
+      "label": "Flush en_* dicts before media_db and return updated GCS generations.",
       "_origin": "ast",
       "community": 98,
-      "community_name": "main.py",
+      "community_name": "MediaRecord",
       "file_type": "rationale",
-      "norm_label": "runtime configuration loaded via pydantic-settings and photosphere.config.json.",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L1"
+      "norm_label": "flush en_* dicts before media_db and return updated gcs generations.",
+      "source_file": "cli/src/photosphere/pipeline/ingest.py",
+      "source_location": "L593"
     },
     {
-      "id": "cli_src_photosphere_config_rationale_126",
-      "label": "Discover configured or initialized Photosphere profiles on this machine. Scans\u2026",
-      "_origin": "ast",
-      "community": 98,
-      "community_name": "main.py",
-      "file_type": "rationale",
-      "norm_label": "discover configured or initialized photosphere profiles on this machine. scans...",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L126"
-    },
-    {
-      "id": "cli_src_photosphere_config_rationale_54",
-      "label": "Return user-facing display label for a profile ('DEFAULT' for default).",
-      "_origin": "ast",
-      "community": 98,
-      "community_name": "main.py",
-      "file_type": "rationale",
-      "norm_label": "return user-facing display label for a profile ('default' for default).",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L54"
-    },
-    {
-      "id": "cli_src_photosphere_config_rationale_72",
-      "label": "Metadata for a discovered Photosphere CLI profile.",
-      "_origin": "ast",
-      "community": 98,
-      "community_name": "main.py",
-      "file_type": "rationale",
-      "norm_label": "metadata for a discovered photosphere cli profile.",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L72"
-    },
-    {
-      "id": "cli_src_photosphere_config_rationale_83",
-      "label": "Return non-profile fallback locations checked for the default profile.",
-      "_origin": "ast",
-      "community": 98,
-      "community_name": "main.py",
-      "file_type": "rationale",
-      "norm_label": "return non-profile fallback locations checked for the default profile.",
-      "source_file": "cli/src/photosphere/config.py",
-      "source_location": "L83"
-    },
-    {
-      "id": "cli_src_photosphere_init_rationale_1",
-      "label": "Photosphere v3 CLI package.",
-      "_origin": "ast",
-      "community": 98,
-      "community_name": "main.py",
-      "file_type": "rationale",
-      "norm_label": "photosphere v3 cli package.",
-      "source_file": "cli/src/photosphere/__init__.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_src_photosphere_main_rationale_1",
-      "label": "Photosphere v3 Click CLI entrypoint.",
-      "_origin": "ast",
-      "community": 98,
-      "community_name": "main.py",
-      "file_type": "rationale",
-      "norm_label": "photosphere v3 click cli entrypoint.",
-      "source_file": "cli/src/photosphere/main.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cli_tests_media_test_image",
-      "label": "test_image.py",
+      "id": "docs_designs_cli_routing_mode_and_periodic_commits_11_cli_readme_md_modify",
+      "label": "11. `cli/README.md` (Modify)",
       "_origin": "ast",
       "community": 99,
-      "community_name": "ImageProcessor",
-      "file_type": "code",
-      "norm_label": "test_image.py",
-      "source_file": "cli/tests/media/test_image.py",
-      "source_location": "L1"
+      "community_name": "Target Files to Create/Modify",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "11. `cli/readme.md` (modify)",
+      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
+      "source_location": "L196"
     },
     {
-      "id": "cli_tests_media_test_image_py_path",
-      "label": "Path",
+      "id": "docs_designs_cli_routing_mode_and_periodic_commits_12_cli_tests_conftest_py_cli_tests_test_models_contracts_py_and_cli_tests_test_ingest_pipeline_py_modify",
+      "label": "12. `cli/tests/conftest.py`, `cli/tests/test_models_contracts.py`, and `cli/tests/test_ingest_pipeline.py` (Modify)",
       "_origin": "ast",
       "community": 99,
-      "community_name": "ImageProcessor",
-      "file_type": "code",
-      "norm_label": "path",
-      "source_file": "",
-      "source_location": ""
+      "community_name": "Target Files to Create/Modify",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "12. `cli/tests/conftest.py`, `cli/tests/test_models_contracts.py`, and `cli/tests/test_ingest_pipeline.py` (modify)",
+      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
+      "source_location": "L200"
     },
     {
-      "id": "cli_src_photosphere_media_image_rationale_135",
-      "label": "Extract metadata, 16x16 average_hash, and 280x280 JPEG thumbnails.",
+      "id": "docs_designs_cli_routing_mode_and_periodic_commits_1_contracts_photosphere_config_schema_json_modify",
+      "label": "1. `contracts/photosphere_config.schema.json` (Modify)",
       "_origin": "ast",
       "community": 99,
-      "community_name": "ImageProcessor",
-      "file_type": "rationale",
-      "norm_label": "extract metadata, 16x16 average_hash, and 280x280 jpeg thumbnails.",
-      "source_file": "cli/src/photosphere/media/image.py",
-      "source_location": "L135"
+      "community_name": "Target Files to Create/Modify",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "1. `contracts/photosphere_config.schema.json` (modify)",
+      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
+      "source_location": "L151"
     },
     {
-      "id": "cli_tests_media_test_image_rationale_1",
-      "label": "Unit tests for photosphere.media.image.",
+      "id": "docs_designs_cli_routing_mode_and_periodic_commits_2_contracts_fixtures_valid_photosphere_config_json_and_photosphere_config_json_modify",
+      "label": "2. `contracts/fixtures/valid_photosphere_config.json` and `photosphere.config.json` (Modify)",
       "_origin": "ast",
       "community": 99,
-      "community_name": "ImageProcessor",
-      "file_type": "rationale",
-      "norm_label": "unit tests for photosphere.media.image.",
-      "source_file": "cli/tests/media/test_image.py",
-      "source_location": "L1"
+      "community_name": "Target Files to Create/Modify",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "2. `contracts/fixtures/valid_photosphere_config.json` and `photosphere.config.json` (modify)",
+      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
+      "source_location": "L155"
+    },
+    {
+      "id": "docs_designs_cli_routing_mode_and_periodic_commits_3_scripts_init_models_py_scripts_init_cli_py_and_scripts_init_provisioner_py_modify",
+      "label": "3. `scripts/init/models.py`, `scripts/init/cli.py`, and `scripts/init/provisioner.py` (Modify)",
+      "_origin": "ast",
+      "community": 99,
+      "community_name": "Target Files to Create/Modify",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "3. `scripts/init/models.py`, `scripts/init/cli.py`, and `scripts/init/provisioner.py` (modify)",
+      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
+      "source_location": "L159"
+    },
+    {
+      "id": "docs_designs_cli_routing_mode_and_periodic_commits_5_cli_src_photosphere_config_py_modify",
+      "label": "5. `cli/src/photosphere/config.py` (Modify)",
+      "_origin": "ast",
+      "community": 99,
+      "community_name": "Target Files to Create/Modify",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "5. `cli/src/photosphere/config.py` (modify)",
+      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
+      "source_location": "L167"
+    },
+    {
+      "id": "docs_designs_cli_routing_mode_and_periodic_commits_6_cli_src_photosphere_main_py_modify",
+      "label": "6. `cli/src/photosphere/main.py` (Modify)",
+      "_origin": "ast",
+      "community": 99,
+      "community_name": "Target Files to Create/Modify",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "6. `cli/src/photosphere/main.py` (modify)",
+      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
+      "source_location": "L171"
+    },
+    {
+      "id": "docs_designs_cli_routing_mode_and_periodic_commits_7_cli_src_photosphere_models_database_py_and_cli_src_photosphere_dedup_skipped_py_modify",
+      "label": "7. `cli/src/photosphere/models/database.py` and `cli/src/photosphere/dedup/skipped.py` (Modify)",
+      "_origin": "ast",
+      "community": 99,
+      "community_name": "Target Files to Create/Modify",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "7. `cli/src/photosphere/models/database.py` and `cli/src/photosphere/dedup/skipped.py` (modify)",
+      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
+      "source_location": "L175"
+    },
+    {
+      "id": "docs_designs_cli_routing_mode_and_periodic_commits_8_cli_src_photosphere_storage_checkpoint_py_modify",
+      "label": "8. `cli/src/photosphere/storage/checkpoint.py` (Modify)",
+      "_origin": "ast",
+      "community": 99,
+      "community_name": "Target Files to Create/Modify",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "8. `cli/src/photosphere/storage/checkpoint.py` (modify)",
+      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
+      "source_location": "L179"
+    },
+    {
+      "id": "docs_designs_cli_routing_mode_and_periodic_commits_9_cli_src_photosphere_storage_gcs_client_py_modify",
+      "label": "9. `cli/src/photosphere/storage/gcs_client.py` (Modify)",
+      "_origin": "ast",
+      "community": 99,
+      "community_name": "Target Files to Create/Modify",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "9. `cli/src/photosphere/storage/gcs_client.py` (modify)",
+      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
+      "source_location": "L183"
+    },
+    {
+      "id": "docs_designs_cli_routing_mode_and_periodic_commits_detailed_implementation_plan",
+      "label": "Detailed Implementation Plan",
+      "_origin": "ast",
+      "community": 99,
+      "community_name": "Target Files to Create/Modify",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "detailed implementation plan",
+      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
+      "source_location": "L147"
+    },
+    {
+      "id": "docs_designs_cli_routing_mode_and_periodic_commits_target_files_to_create_modify",
+      "label": "Target Files to Create/Modify",
+      "_origin": "ast",
+      "community": 99,
+      "community_name": "Target Files to Create/Modify",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "target files to create/modify",
+      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
+      "source_location": "L149"
+    },
+    {
+      "id": "docs_designs_cli_routing_mode_and_periodic_commits_verification_plan",
+      "label": "Verification Plan",
+      "_origin": "ast",
+      "community": 99,
+      "community_name": "Target Files to Create/Modify",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "verification plan",
+      "source_file": "docs/designs/cli-routing-mode-and-periodic-commits.md",
+      "source_location": "L204"
     },
     {
       "id": "ref_imports",
@@ -30586,26 +30586,242 @@
       "type": "external"
     },
     {
-      "id": "datetime",
-      "label": "datetime",
+      "id": "base64",
+      "label": "base64",
       "_origin": "semantic",
       "community": 31,
-      "community_name": "FileType",
+      "community_name": "pathlib",
       "external": true,
       "file_type": "concept",
-      "norm_label": "datetime",
+      "norm_label": "base64",
       "source_file": "",
       "type": "external"
     },
     {
-      "id": "hashlib",
-      "label": "hashlib",
+      "id": "email_message",
+      "label": "email_message",
       "_origin": "semantic",
       "community": 31,
-      "community_name": "FileType",
+      "community_name": "pathlib",
       "external": true,
       "file_type": "concept",
-      "norm_label": "hashlib",
+      "norm_label": "email_message",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "io",
+      "label": "io",
+      "_origin": "semantic",
+      "community": 31,
+      "community_name": "pathlib",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "io",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "json",
+      "label": "json",
+      "_origin": "semantic",
+      "community": 31,
+      "community_name": "pathlib",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "json",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "pathlib",
+      "label": "pathlib",
+      "_origin": "semantic",
+      "community": 31,
+      "community_name": "pathlib",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "pathlib",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "pytest",
+      "label": "pytest",
+      "_origin": "semantic",
+      "community": 31,
+      "community_name": "pathlib",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "pytest",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "shutil",
+      "label": "shutil",
+      "_origin": "semantic",
+      "community": 31,
+      "community_name": "pathlib",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "shutil",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "subprocess",
+      "label": "subprocess",
+      "_origin": "semantic",
+      "community": 31,
+      "community_name": "pathlib",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "subprocess",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "sys",
+      "label": "sys",
+      "_origin": "semantic",
+      "community": 31,
+      "community_name": "pathlib",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "sys",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "time",
+      "label": "time",
+      "_origin": "semantic",
+      "community": 31,
+      "community_name": "pathlib",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "time",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "typing",
+      "label": "typing",
+      "_origin": "semantic",
+      "community": 31,
+      "community_name": "pathlib",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "typing",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "urllib_error",
+      "label": "urllib_error",
+      "_origin": "semantic",
+      "community": 31,
+      "community_name": "pathlib",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "urllib_error",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "urllib_request",
+      "label": "urllib_request",
+      "_origin": "semantic",
+      "community": 31,
+      "community_name": "pathlib",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "urllib_request",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "contextvars",
+      "label": "contextvars",
+      "_origin": "semantic",
+      "community": 32,
+      "community_name": "main.py",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "contextvars",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "logging",
+      "label": "logging",
+      "_origin": "semantic",
+      "community": 32,
+      "community_name": "main.py",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "logging",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "pydantic_fields",
+      "label": "pydantic_fields",
+      "_origin": "semantic",
+      "community": 32,
+      "community_name": "main.py",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "pydantic_fields",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "pydantic_settings",
+      "label": "pydantic_settings",
+      "_origin": "semantic",
+      "community": 32,
+      "community_name": "main.py",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "pydantic_settings",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "re",
+      "label": "re",
+      "_origin": "semantic",
+      "community": 32,
+      "community_name": "main.py",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "re",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "rich_console",
+      "label": "rich_console",
+      "_origin": "semantic",
+      "community": 32,
+      "community_name": "main.py",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "rich_console",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "rich_table",
+      "label": "rich_table",
+      "_origin": "semantic",
+      "community": 32,
+      "community_name": "main.py",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "rich_table",
       "source_file": "",
       "type": "external"
     },
@@ -30642,6 +30858,30 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "uuid",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "datetime",
+      "label": "datetime",
+      "_origin": "semantic",
+      "community": 39,
+      "community_name": "FileType",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "datetime",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "hashlib",
+      "label": "hashlib",
+      "_origin": "semantic",
+      "community": 39,
+      "community_name": "FileType",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "hashlib",
       "source_file": "",
       "type": "external"
     },
@@ -30858,162 +31098,6 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "ssr_app_types_index_mediafiletype",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "base64",
-      "label": "base64",
-      "_origin": "semantic",
-      "community": 47,
-      "community_name": "pathlib",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "base64",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "email_message",
-      "label": "email_message",
-      "_origin": "semantic",
-      "community": 47,
-      "community_name": "pathlib",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "email_message",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "io",
-      "label": "io",
-      "_origin": "semantic",
-      "community": 47,
-      "community_name": "pathlib",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "io",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "json",
-      "label": "json",
-      "_origin": "semantic",
-      "community": 47,
-      "community_name": "pathlib",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "json",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "pathlib",
-      "label": "pathlib",
-      "_origin": "semantic",
-      "community": 47,
-      "community_name": "pathlib",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "pathlib",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "pytest",
-      "label": "pytest",
-      "_origin": "semantic",
-      "community": 47,
-      "community_name": "pathlib",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "pytest",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "shutil",
-      "label": "shutil",
-      "_origin": "semantic",
-      "community": 47,
-      "community_name": "pathlib",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "shutil",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "subprocess",
-      "label": "subprocess",
-      "_origin": "semantic",
-      "community": 47,
-      "community_name": "pathlib",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "subprocess",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "sys",
-      "label": "sys",
-      "_origin": "semantic",
-      "community": 47,
-      "community_name": "pathlib",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "sys",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "time",
-      "label": "time",
-      "_origin": "semantic",
-      "community": 47,
-      "community_name": "pathlib",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "time",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "typing",
-      "label": "typing",
-      "_origin": "semantic",
-      "community": 47,
-      "community_name": "pathlib",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "typing",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "urllib_error",
-      "label": "urllib_error",
-      "_origin": "semantic",
-      "community": 47,
-      "community_name": "pathlib",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "urllib_error",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "urllib_request",
-      "label": "urllib_request",
-      "_origin": "semantic",
-      "community": 47,
-      "community_name": "pathlib",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "urllib_request",
       "source_file": "",
       "type": "external"
     },
@@ -31566,88 +31650,6 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "unittest_mock",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "contextvars",
-      "label": "contextvars",
-      "_origin": "semantic",
-      "community": 98,
-      "community_name": "main.py",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "contextvars",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "logging",
-      "label": "logging",
-      "_origin": "semantic",
-      "community": 98,
-      "community_name": "main.py",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "logging",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "pydantic_fields",
-      "label": "pydantic_fields",
-      "_origin": "semantic",
-      "community": 98,
-      "community_name": "main.py",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "pydantic_fields",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "pydantic_settings",
-      "label": "pydantic_settings",
-      "_origin": "semantic",
-      "community": 98,
-      "community_name": "main.py",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "pydantic_settings",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "re",
-      "label": "re",
-      "_origin": "semantic",
-      "community": 98,
-      "community_name": "main.py",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "re",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "rich_console",
-      "label": "rich_console",
-      "community": 98,
-      "community_name": "main.py",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "rich_console",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "rich_table",
-      "label": "rich_table",
-      "community": 98,
-      "community_name": "main.py",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "rich_table",
       "source_file": "",
       "type": "external"
     }
@@ -32766,7 +32768,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L197",
+      "source_location": "L199",
       "weight": 1.0
     },
     {
@@ -32778,7 +32780,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L367",
+      "source_location": "L369",
       "weight": 1.0
     },
     {
@@ -32790,7 +32792,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L368",
+      "source_location": "L370",
       "weight": 1.0
     },
     {
@@ -32802,7 +32804,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L369",
+      "source_location": "L371",
       "weight": 1.0
     },
     {
@@ -32814,36 +32816,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L386",
-      "weight": 1.0
-    },
-    {
-      "source": "cli_src_photosphere_deploy_deployer_cloudrundeployer_deploy",
-      "target": "cli_src_photosphere_deploy_deployer_cloudrundeployer_get_existing_service",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L387",
-      "weight": 1.0
-    },
-    {
-      "source": "cli_src_photosphere_deploy_deployer_cloudrundeployer_deploy",
-      "target": "cli_src_photosphere_deploy_deployer_resolve_session_secret",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "cli/src/photosphere/deploy/deployer.py",
       "source_location": "L388",
       "weight": 1.0
     },
     {
       "source": "cli_src_photosphere_deploy_deployer_cloudrundeployer_deploy",
-      "target": "cli_src_photosphere_deploy_deployer_build_service_payload",
+      "target": "cli_src_photosphere_deploy_deployer_cloudrundeployer_get_existing_service",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -32855,7 +32833,7 @@
     },
     {
       "source": "cli_src_photosphere_deploy_deployer_cloudrundeployer_deploy",
-      "target": "cli_src_photosphere_deploy_deployer_cloudrundeployer_upsert_service",
+      "target": "cli_src_photosphere_deploy_deployer_resolve_session_secret",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -32867,6 +32845,30 @@
     },
     {
       "source": "cli_src_photosphere_deploy_deployer_cloudrundeployer_deploy",
+      "target": "cli_src_photosphere_deploy_deployer_build_service_payload",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "cli/src/photosphere/deploy/deployer.py",
+      "source_location": "L391",
+      "weight": 1.0
+    },
+    {
+      "source": "cli_src_photosphere_deploy_deployer_cloudrundeployer_deploy",
+      "target": "cli_src_photosphere_deploy_deployer_cloudrundeployer_upsert_service",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "cli/src/photosphere/deploy/deployer.py",
+      "source_location": "L392",
+      "weight": 1.0
+    },
+    {
+      "source": "cli_src_photosphere_deploy_deployer_cloudrundeployer_deploy",
       "target": "cli_src_photosphere_deploy_deployer_cloudrundeployer_ensure_public_invoker",
       "relation": "calls",
       "_origin": "ast",
@@ -32874,7 +32876,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L399",
+      "source_location": "L401",
       "weight": 1.0
     },
     {
@@ -32886,7 +32888,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L404",
+      "source_location": "L406",
       "weight": 1.0
     },
     {
@@ -32898,7 +32900,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L410",
+      "source_location": "L412",
       "weight": 1.0
     },
     {
@@ -32910,7 +32912,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L279",
+      "source_location": "L281",
       "weight": 1.0
     },
     {
@@ -32922,7 +32924,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L282",
+      "source_location": "L284",
       "weight": 1.0
     },
     {
@@ -32934,7 +32936,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L119",
+      "source_location": "L121",
       "weight": 1.0
     },
     {
@@ -32946,7 +32948,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L68",
+      "source_location": "L70",
       "weight": 1.0
     },
     {
@@ -32958,7 +32960,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L80",
+      "source_location": "L82",
       "weight": 1.0
     },
     {
@@ -42926,7 +42928,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L161",
+      "source_location": "L163",
       "weight": 1.0
     },
     {
@@ -42938,7 +42940,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L227",
+      "source_location": "L229",
       "weight": 1.0
     },
     {
@@ -42950,7 +42952,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L240",
+      "source_location": "L242",
       "weight": 1.0
     },
     {
@@ -42962,7 +42964,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L87",
+      "source_location": "L89",
       "weight": 1.0
     },
     {
@@ -42974,7 +42976,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L111",
+      "source_location": "L113",
       "weight": 1.0
     },
     {
@@ -69563,7 +69565,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L161",
+      "source_location": "L163",
       "weight": 1.0
     },
     {
@@ -69575,7 +69577,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L127",
+      "source_location": "L129",
       "weight": 1.0
     },
     {
@@ -69587,7 +69589,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L364",
+      "source_location": "L366",
       "weight": 1.0
     },
     {
@@ -69599,7 +69601,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L207",
+      "source_location": "L209",
       "weight": 1.0
     },
     {
@@ -69611,7 +69613,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L111",
+      "source_location": "L113",
       "weight": 1.0
     },
     {
@@ -74454,7 +74456,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L111",
+      "source_location": "L113",
       "weight": 1.0
     },
     {
@@ -74465,7 +74467,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L127",
+      "source_location": "L129",
       "weight": 1.0
     },
     {
@@ -74476,7 +74478,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L161",
+      "source_location": "L163",
       "weight": 1.0
     },
     {
@@ -74487,7 +74489,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L204",
+      "source_location": "L206",
       "weight": 1.0
     },
     {
@@ -74498,7 +74500,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L25",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -74509,7 +74511,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L30",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -74520,7 +74522,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L50",
+      "source_location": "L52",
       "weight": 1.0
     },
     {
@@ -74531,7 +74533,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L64",
+      "source_location": "L66",
       "weight": 1.0
     },
     {
@@ -74542,7 +74544,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L76",
+      "source_location": "L78",
       "weight": 1.0
     },
     {
@@ -74553,7 +74555,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L87",
+      "source_location": "L89",
       "weight": 1.0
     },
     {
@@ -92048,7 +92050,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L25",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -92818,7 +92820,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L207",
+      "source_location": "L209",
       "weight": 1.0
     },
     {
@@ -92829,7 +92831,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L210",
+      "source_location": "L212",
       "weight": 1.0
     },
     {
@@ -92840,7 +92842,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L227",
+      "source_location": "L229",
       "weight": 1.0
     },
     {
@@ -92851,7 +92853,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L240",
+      "source_location": "L242",
       "weight": 1.0
     },
     {
@@ -92862,7 +92864,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L287",
+      "source_location": "L289",
       "weight": 1.0
     },
     {
@@ -92873,7 +92875,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L328",
+      "source_location": "L330",
       "weight": 1.0
     },
     {
@@ -92884,7 +92886,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L364",
+      "source_location": "L366",
       "weight": 1.0
     },
     {
@@ -95099,179 +95101,179 @@
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_115",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_117",
       "target": "cli_src_photosphere_deploy_deployer_resolve_session_secret",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L115",
+      "source_location": "L117",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_132",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_134",
       "target": "cli_src_photosphere_deploy_deployer_build_ssr_env_vars",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L132",
+      "source_location": "L134",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_166",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_168",
       "target": "cli_src_photosphere_deploy_deployer_build_service_payload",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L166",
+      "source_location": "L168",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_205",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_207",
       "target": "cli_src_photosphere_deploy_deployer_cloudrundeployer",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L205",
+      "source_location": "L207",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_211",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_213",
       "target": "cli_src_photosphere_deploy_deployer_cloudrundeployer_enable_cloud_run_api",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L211",
+      "source_location": "L213",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_230",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_232",
       "target": "cli_src_photosphere_deploy_deployer_cloudrundeployer_get_existing_service",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L230",
+      "source_location": "L232",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_249",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_251",
       "target": "cli_src_photosphere_deploy_deployer_cloudrundeployer_upsert_service",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L249",
+      "source_location": "L251",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_26",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_28",
       "target": "cli_src_photosphere_deploy_deployer_deployerror",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L26",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_290",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_292",
       "target": "cli_src_photosphere_deploy_deployer_cloudrundeployer_ensure_public_invoker",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L290",
+      "source_location": "L292",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_31",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_33",
       "target": "cli_src_photosphere_deploy_deployer_deployoptions",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L31",
+      "source_location": "L33",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_331",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_333",
       "target": "cli_src_photosphere_deploy_deployer_cloudrundeployer_ensure_firebase_authorized_domain",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L331",
+      "source_location": "L333",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_365",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_367",
       "target": "cli_src_photosphere_deploy_deployer_cloudrundeployer_deploy",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L365",
+      "source_location": "L367",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_51",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_53",
       "target": "cli_src_photosphere_deploy_deployer_deployresult",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L51",
+      "source_location": "L53",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_65",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_67",
       "target": "cli_src_photosphere_deploy_deployer_validate_cloud_run_region",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L65",
+      "source_location": "L67",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_77",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_79",
       "target": "cli_src_photosphere_deploy_deployer_validate_service_name",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L77",
+      "source_location": "L79",
       "weight": 1.0
     },
     {
-      "source": "cli_src_photosphere_deploy_deployer_rationale_88",
+      "source": "cli_src_photosphere_deploy_deployer_rationale_90",
       "target": "cli_src_photosphere_deploy_deployer_extract_existing_env_var",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L88",
+      "source_location": "L90",
       "weight": 1.0
     },
     {
@@ -102216,7 +102218,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L162",
+      "source_location": "L164",
       "weight": 0.8
     },
     {
@@ -102228,7 +102230,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L128",
+      "source_location": "L130",
       "weight": 0.8
     },
     {
@@ -103877,7 +103879,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L207",
+      "source_location": "L209",
       "weight": 0.8
     },
     {
@@ -103888,7 +103890,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L353",
+      "source_location": "L355",
       "weight": 0.8
     },
     {
@@ -103899,7 +103901,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "cli/src/photosphere/deploy/deployer.py",
-      "source_location": "L364",
+      "source_location": "L366",
       "weight": 0.8
     },
     {
@@ -106412,5 +106414,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "d9918c52e34fd71716a4bb117545f8bb58641072"
+  "built_at_commit": "163a7d2ef2d9e8c3e742fa23af27288f2b6f6e91"
 }
