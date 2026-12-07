@@ -10,6 +10,7 @@ import pytest
 from photosphere.config import (
     ConfigFileError,
     PhotosphereSettings,
+    discover_profiles,
     normalize_profile_name,
     resolve_photosphere_config_path,
 )
@@ -166,3 +167,111 @@ def test_profile_isolation_shared_models_and_emulator_safety(
 
     with pytest.raises(ValueError, match="Invalid profile name"):
         normalize_profile_name("../bad")
+
+
+def test_discover_profiles_handles_empty_fallbacks_and_corrupt_configs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    monkeypatch.chdir(tmp_path)
+    # Stale PHOTOSPHERE_CONFIG_PATH must never crash or pollute discover_profiles().
+    monkeypatch.setenv("PHOTOSPHERE_CONFIG_PATH", str(tmp_path / "does-not-exist.json"))
+
+    assert discover_profiles() == []
+
+    def _valid_cfg(project_id: str) -> str:
+        return json.dumps(
+            {
+                "version": 1,
+                "gcp": {"project_id": project_id, "location": "europe-west8"},
+                "storage": {
+                    "media_bucket": "m-bkt",
+                    "media_storage_class": "ARCHIVE",
+                    "data_bucket": "d-bkt",
+                    "data_storage_class": "STANDARD",
+                },
+                "firebase": {},
+                "auth": {},
+                "pipeline": {"default_lang": "en", "target_lang": "it"},
+            }
+        )
+
+    # Fallback default config in ~/.photosphere/photosphere.config.json
+    home_cfg = tmp_path / ".photosphere" / "photosphere.config.json"
+    home_cfg.parent.mkdir(parents=True)
+    home_cfg.write_text(_valid_cfg("fallback-proj"), encoding="utf-8")
+
+    profiles_dir = tmp_path / ".photosphere" / "profiles"
+    profiles_dir.mkdir(parents=True)
+    # Stray file and invalid directory name should be ignored
+    (profiles_dir / ".DS_Store").write_text("x", encoding="utf-8")
+    (profiles_dir / "Invalid Name").mkdir()
+
+    # Valid named profile
+    work_dir = profiles_dir / "work"
+    work_dir.mkdir()
+    (work_dir / "photosphere.config.json").write_text(
+        _valid_cfg("work-proj"), encoding="utf-8"
+    )
+
+    # Incomplete profile directory (no config file)
+    (profiles_dir / "incomplete").mkdir()
+
+    # Corrupt profile with null section (TypeError)
+    null_dir = profiles_dir / "broken_null"
+    null_dir.mkdir()
+    (null_dir / "photosphere.config.json").write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "gcp": None,
+                "storage": {},
+                "firebase": {},
+                "auth": {},
+                "pipeline": {},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    # Corrupt profile with invalid UTF-8 bytes (UnicodeDecodeError)
+    bin_dir = profiles_dir / "broken_utf8"
+    bin_dir.mkdir()
+    (bin_dir / "photosphere.config.json").write_bytes(b"\xff\xfe\x00")
+
+    found = discover_profiles()
+    by_name = {item.name: item for item in found}
+    assert [item.name for item in found] == [
+        "default",
+        "broken_null",
+        "broken_utf8",
+        "incomplete",
+        "work",
+    ]
+
+    assert by_name["default"].display_name == "DEFAULT"
+    assert by_name["default"].status == "ok"
+    assert by_name["default"].gcp_project_id == "fallback-proj"
+    assert by_name["default"].config_path == home_cfg.resolve()
+
+    assert by_name["work"].status == "ok"
+    assert by_name["work"].gcp_project_id == "work-proj"
+
+    assert by_name["incomplete"].status == "missing_config"
+    assert by_name["incomplete"].config_path is None
+
+    assert by_name["broken_null"].status == "invalid_config"
+    assert by_name["broken_utf8"].status == "invalid_config"
+
+    # Explicit ~/.photosphere/profiles/default/photosphere.config.json wins and
+    # does not duplicate the default entry.
+    default_dir = profiles_dir / "default"
+    default_dir.mkdir()
+    explicit_default = default_dir / "photosphere.config.json"
+    explicit_default.write_text(_valid_cfg("explicit-default-proj"), encoding="utf-8")
+
+    found_dedup = discover_profiles()
+    defaults = [item for item in found_dedup if item.name == "default"]
+    assert len(defaults) == 1
+    assert defaults[0].gcp_project_id == "explicit-default-proj"
+    assert defaults[0].config_path == explicit_default.resolve()

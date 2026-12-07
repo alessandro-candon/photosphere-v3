@@ -44,9 +44,9 @@ def test_version_and_doctor_cli(
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     monkeypatch.chdir(tmp_path)
 
-    doc = runner.invoke(cli, ["doctor"])
-    assert doc.exit_code == 1
-    payload = json.loads(doc.output)
+    doc_json = runner.invoke(cli, ["doctor", "--json"])
+    assert doc_json.exit_code == 1
+    payload = json.loads(doc_json.output)
     assert payload["cache_dir"] == str(cache_dir)
     assert payload["ai_offline"] is True
     assert payload["cached_models"] == {
@@ -55,6 +55,14 @@ def test_version_and_doctor_cli(
         "moondream2_modules": True,
         "easynmt_models": ["models--Helsinki-NLP--opus-mt-en-it"],
     }
+
+    doc_table = runner.invoke(cli, ["doctor"])
+    assert doc_table.exit_code == 1
+    assert "Photosphere Doctor" in doc_table.output
+    assert "Cache Dir" in doc_table.output
+    assert "Skipped Dir" in doc_table.output
+    assert "Models Dir" in doc_table.output
+    assert "Errors" in doc_table.output
 
 
 def test_translate_and_verify_db_catch_storage_sync_error(
@@ -296,7 +304,9 @@ def test_profile_confirmation_prompt_and_doctor_propagation(
     assert 'Do you want to continue with profile "DEFAULT"?' in aborted.output
 
     # Answering 'y' to explicit profile proceeds and propagates to doctor report.
-    confirmed = runner.invoke(cli, ["--profile", "work", "doctor"], input="y\n")
+    confirmed = runner.invoke(
+        cli, ["--profile", "work", "doctor", "--json"], input="y\n"
+    )
     assert 'Do you want to continue with profile "work"?' in confirmed.output
     json_start = confirmed.output.index("{")
     payload = json.loads(confirmed.output[json_start:])
@@ -318,3 +328,60 @@ def test_profile_confirmation_prompt_and_doctor_propagation(
     bad = runner.invoke(cli, ["--profile", "bad/name", "version"])
     assert bad.exit_code != 0
     assert "Invalid profile name" in bad.output
+
+
+def test_profiles_cli_table_json_empty_and_tty_skip(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("photosphere.main._is_interactive_tty", lambda: True)
+
+    runner = CliRunner()
+
+    # Empty state skips TTY confirmation prompt and prints helpful message.
+    empty = runner.invoke(cli, ["profiles"])
+    assert empty.exit_code == 0, empty.output
+    assert "Do you want to continue" not in empty.output
+    assert "No profiles found" in empty.output
+
+    # Create two profiles (default + work)
+    profiles_dir = tmp_path / ".photosphere" / "profiles"
+    for name, proj in (("default", "def-proj"), ("work", "work-proj")):
+        pdir = profiles_dir / name
+        pdir.mkdir(parents=True)
+        (pdir / "photosphere.config.json").write_text(
+            json.dumps(
+                {
+                    "version": 1,
+                    "gcp": {"project_id": proj, "location": "europe-west8"},
+                    "storage": {
+                        "media_bucket": "m-bkt",
+                        "media_storage_class": "ARCHIVE",
+                        "data_bucket": "d-bkt",
+                        "data_storage_class": "STANDARD",
+                    },
+                    "firebase": {},
+                    "auth": {},
+                    "pipeline": {"default_lang": "en", "target_lang": "it"},
+                }
+            ),
+            encoding="utf-8",
+        )
+
+    table_res = runner.invoke(cli, ["--profile", "work", "profiles"])
+    assert table_res.exit_code == 0, table_res.output
+    assert "Do you want to continue" not in table_res.output
+    assert "Photosphere Profiles" in table_res.output
+    assert "DEFAULT" in table_res.output
+    assert "work" in table_res.output
+    assert "work-proj" in table_res.output
+
+    json_res = runner.invoke(cli, ["--profile", "work", "profiles", "--json"])
+    assert json_res.exit_code == 0, json_res.output
+    data = json.loads(json_res.output)
+    assert data["active_profile"] == "work"
+    assert [p["name"] for p in data["profiles"]] == ["default", "work"]
+    assert data["profiles"][0]["active"] is False
+    assert data["profiles"][1]["active"] is True
+    assert data["profiles"][1]["gcp_project_id"] == "work-proj"

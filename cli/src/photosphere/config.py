@@ -6,6 +6,7 @@ import contextvars
 import json
 import os
 import re
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
 
@@ -23,6 +24,7 @@ _PROFILE_NAME_RE = re.compile(r"^[a-z0-9_-]+$")
 StorageClass = Literal["ARCHIVE", "STANDARD"]
 RoutingMode = Literal["chronological", "preserve"]
 AIProviderMode = Literal["local", "remote"]
+ProfileStatus = Literal["ok", "missing_config", "invalid_config"]
 _CONFIG_PATH_OVERRIDE: contextvars.ContextVar[Path | None] = contextvars.ContextVar(
     "_CONFIG_PATH_OVERRIDE", default=None
 )
@@ -54,10 +56,101 @@ def profile_display_name(profile: str) -> str:
     return "DEFAULT" if normalized == DEFAULT_PROFILE else normalized
 
 
+def profiles_root_dir() -> Path:
+    """Return the root directory containing per-profile subdirectories."""
+    return Path.home() / ".photosphere" / "profiles"
+
+
 def profile_root_dir(profile: str | None = None) -> Path:
     """Return the per-profile root directory under ~/.photosphere/profiles."""
     normalized = normalize_profile_name(profile)
-    return Path.home() / ".photosphere" / "profiles" / normalized
+    return profiles_root_dir() / normalized
+
+
+@dataclass(frozen=True)
+class ProfileInfo:
+    """Metadata for a discovered Photosphere CLI profile."""
+
+    name: str
+    display_name: str
+    config_path: Path | None
+    status: ProfileStatus
+    gcp_project_id: str | None = None
+    error: str | None = None
+
+
+def _default_fallback_config_candidates() -> list[Path]:
+    """Return non-profile fallback locations checked for the default profile."""
+    return [
+        Path.cwd() / DEFAULT_CONFIG_FILENAME,
+        Path.cwd().parent / DEFAULT_CONFIG_FILENAME,
+        Path.home() / ".photosphere" / DEFAULT_CONFIG_FILENAME,
+    ]
+
+
+def _inspect_profile_config(name: str, config_path: Path | None) -> ProfileInfo:
+    display = profile_display_name(name)
+    if config_path is None or not config_path.exists():
+        return ProfileInfo(
+            name=name,
+            display_name=display,
+            config_path=None,
+            status="missing_config",
+            gcp_project_id=None,
+            error="photosphere.config.json not found",
+        )
+    resolved = config_path.resolve()
+    try:
+        extracted = _extract_settings_from_json(resolved)
+    except (ConfigFileError, OSError, KeyError, TypeError, ValueError) as exc:
+        return ProfileInfo(
+            name=name,
+            display_name=display,
+            config_path=resolved,
+            status="invalid_config",
+            gcp_project_id=None,
+            error=str(exc),
+        )
+    project_id = extracted.get("gcp_project_id")
+    return ProfileInfo(
+        name=name,
+        display_name=display,
+        config_path=resolved,
+        status="ok",
+        gcp_project_id=str(project_id) if project_id else None,
+        error=None,
+    )
+
+
+def discover_profiles() -> list[ProfileInfo]:
+    """Discover configured or initialized Photosphere profiles on this machine.
+
+    Scans ``~/.photosphere/profiles/<name>/`` and checks default-profile fallback
+    locations without consulting ``PHOTOSPHERE_CONFIG_PATH``.
+    """
+    discovered: dict[str, Path | None] = {}
+    root = profiles_root_dir()
+    if root.is_dir():
+        for entry in root.iterdir():
+            if not entry.is_dir():
+                continue
+            raw_name = entry.name
+            if not _PROFILE_NAME_RE.match(raw_name):
+                continue
+            cfg_file = entry / DEFAULT_CONFIG_FILENAME
+            discovered[raw_name] = cfg_file if cfg_file.is_file() else None
+
+    if discovered.get(DEFAULT_PROFILE) is None:
+        for candidate in _default_fallback_config_candidates():
+            if candidate.is_file():
+                discovered[DEFAULT_PROFILE] = candidate
+                break
+
+    ordered_names = sorted(
+        discovered.keys(),
+        key=lambda n: (0 if n == DEFAULT_PROFILE else 1, n),
+    )
+    return [_inspect_profile_config(name, discovered[name]) for name in ordered_names]
 
 
 def default_models_dir() -> Path:
