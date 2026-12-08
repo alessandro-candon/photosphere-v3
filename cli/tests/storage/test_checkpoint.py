@@ -21,6 +21,8 @@ def test_checkpoint_store_survives_trailing_truncated_line(tmp_path: Path) -> No
         sha1="a" * 40,
         routing_mode="chronological",
         source_bucket_uri="gs://media/2024/01/01/a.jpg",
+        labels=["sky"],
+        caption="A clear sky.",
     )
     store.record(entry)
     # Append a truncated trailing line simulating power loss mid-write.
@@ -28,7 +30,9 @@ def test_checkpoint_store_survives_trailing_truncated_line(tmp_path: Path) -> No
         handle.write('{"sha1": "partial-truncated\n')
 
     reloaded = CheckpointStore(cp_path)
-    assert reloaded.is_completed("a" * 40)
+    assert ("a" * 40) in reloaded.entries
+    assert reloaded.entries["a" * 40].labels == ["sky"]
+    assert reloaded.entries["a" * 40].caption == "A clear sky."
     assert len(reloaded.entries) == 1
 
 

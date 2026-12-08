@@ -106,8 +106,8 @@ def test_ingest_pipeline_resumes_from_checkpoint_without_ai_or_reupload(
             sha1=sha1,
             source_bucket_uri=f"gs://{cli_settings.media_bucket}/no_datetime/resumed.jpg",
             thumbnail_bucket_uri=f"gs://{cli_settings.media_bucket}/thumbnails/resumed.jpg.{sha1}.thumbnail.jpg",
-            label_indexes=[0],
-            caption_index=0,
+            labels=["sky"],
+            caption="A sky.",
         )
     )
 
@@ -247,7 +247,7 @@ def test_ingest_caches_provider_uses_source_path_and_handles_retry_fallback(
         return CountingProvider()
 
     monkeypatch.setattr(
-        "photosphere.pipeline.ingest.load_optional_ai_provider", fake_loader
+        "photosphere.ai.protocol.load_optional_ai_provider", fake_loader
     )
     pipeline = IngestPipeline(cli_settings, gcs, translator=fake_translator)
     summary = pipeline.run(media_dir, init_db=True)
@@ -288,7 +288,7 @@ def test_ingest_skips_thumbnails_on_duplicates_and_batches_kv_flushes(
 ) -> None:
     from PIL import Image, ImageDraw
 
-    from photosphere.ai.translator import KeyValueStore
+    from photosphere.storage.kv_store import KeyValueStore
 
     media_dir = tmp_path / "media"
     img1 = create_sample_jpeg(
@@ -391,3 +391,137 @@ def test_chronological_routing_prefixes_dated_media_with_result(
         _build_remote_object_key(undated, tmp_path, cli_settings, "chronological")
         == "no_datetime/undated.jpg"
     )
+
+
+def test_ingest_exact_commit_multiple_releases_ai_and_runs_translation(
+    cli_settings: PhotosphereSettings,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    media_dir = tmp_path / "media"
+    create_sample_jpeg(media_dir / "a.jpg", color=(10, 20, 30))
+    create_sample_jpeg(media_dir / "b.jpg", color=(200, 100, 50))
+    gcs, _, data_bkt = make_gcs()
+
+    released = False
+
+    class ReleasingProvider:
+        def analyze(self, image_path: Path) -> MediaAnnotation:
+            return MediaAnnotation(
+                labels=[image_path.stem], caption=f"Cap {image_path.stem}"
+            )
+
+        def release(self) -> None:
+            nonlocal released
+            released = True
+
+    class StubOpusMT:
+        def __init__(self, *_args: Any, **_kwargs: Any) -> None:
+            self.released = False
+
+        def translate_missing_entries(
+            self, src: Any, tgt: Any, lang: str, **_kwargs: Any
+        ) -> int:
+            for k, v in src.store.items():
+                if k not in tgt.store:
+                    tgt.set_value_at_index(k, f"{lang}:{v}")
+            return len(src.store)
+
+        def release(self) -> None:
+            self.released = True
+
+    monkeypatch.setattr("photosphere.ai.translator.OpusMTTranslator", StubOpusMT)
+    summary = IngestPipeline(cli_settings, gcs, ai_provider=ReleasingProvider()).run(
+        media_dir, init_db=True, commit_every=2, show_progress=False
+    )
+
+    assert summary.ingested == 2
+    assert summary.periodic_commits == 1
+    assert released is True
+    assert summary.translated_entries > 0
+    assert f"it_{LABELS_DB_SUFFIX}" in data_bkt.objects
+
+
+def test_ingest_checkpoint_resume_preserves_strings_and_translates(
+    cli_settings: PhotosphereSettings,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from photosphere.media.base import compute_sha1
+    from photosphere.storage.checkpoint import CheckpointEntry, CheckpointStore
+
+    media_dir = tmp_path / "media"
+    img = create_sample_jpeg(media_dir / "crashed.jpg", color=(40, 80, 120))
+    sha1 = compute_sha1(img)
+    gcs, _, data_bkt = make_gcs()
+
+    # Remote DBs exist with unrelated entries at index 0; checkpoint has string
+    # labels/caption from an interrupted run prior to commit_every.
+    gcs.upload_json_atomic(cli_settings.data_bucket, MEDIA_DB_FILENAME, {})
+    gcs.upload_json_atomic(
+        cli_settings.data_bucket, f"en_{LABELS_DB_SUFFIX}", {"0": "existing-tag"}
+    )
+    gcs.upload_json_atomic(
+        cli_settings.data_bucket, f"en_{CAPTIONS_DB_SUFFIX}", {"0": "Existing cap."}
+    )
+    CheckpointStore(cli_settings.checkpoint_path).record(
+        CheckpointEntry(
+            sha1=sha1,
+            routing_mode="chronological",
+            source_bucket_uri=f"gs://{cli_settings.media_bucket}/result/2024/01/01/crashed.jpg",
+            labels=["resumed-tag"],
+            caption="Resumed caption.",
+        )
+    )
+
+    class StubOpusMT:
+        def __init__(self, *_args: Any, **_kwargs: Any) -> None:
+            pass
+
+        def translate_missing_entries(
+            self, src: Any, tgt: Any, lang: str, **_kwargs: Any
+        ) -> int:
+            count = 0
+            for k, v in src.store.items():
+                if k not in tgt.store:
+                    tgt.set_value_at_index(k, f"{lang}:{v}")
+                    count += 1
+            return count
+
+        def release(self) -> None:
+            pass
+
+    monkeypatch.setattr("photosphere.ai.translator.OpusMTTranslator", StubOpusMT)
+    summary = IngestPipeline(cli_settings, gcs).run(media_dir, show_progress=False)
+
+    assert summary.resumed_from_checkpoint == 1
+    assert summary.translated_entries == 4
+    labels_raw, _ = gcs.download_json(
+        cli_settings.data_bucket, f"en_{LABELS_DB_SUFFIX}"
+    )
+    assert labels_raw == {"0": "existing-tag", "1": "resumed-tag"}
+    it_labels, _ = gcs.download_json(cli_settings.data_bucket, f"it_{LABELS_DB_SUFFIX}")
+    assert it_labels["1"] == "it:resumed-tag"
+
+
+def test_ingest_dry_run_writes_no_kv_cache_or_thumbnails(
+    cli_settings: PhotosphereSettings,
+    tmp_path: Path,
+) -> None:
+    media_dir = tmp_path / "media"
+    create_sample_jpeg(media_dir / "pic.jpg", color=(100, 110, 120))
+    gcs, _, _ = make_gcs()
+    gcs.upload_json_atomic(cli_settings.data_bucket, MEDIA_DB_FILENAME, {})
+    gcs.upload_json_atomic(
+        cli_settings.data_bucket, f"en_{LABELS_DB_SUFFIX}", {"0": "sky"}
+    )
+    gcs.upload_json_atomic(
+        cli_settings.data_bucket, f"en_{CAPTIONS_DB_SUFFIX}", {"0": "Sky."}
+    )
+
+    summary = IngestPipeline(cli_settings, gcs).run(
+        media_dir, dry_run=True, show_progress=False
+    )
+    assert summary.ingested == 1
+    assert not (cli_settings.cache_dir / f"en_{LABELS_DB_SUFFIX}").exists()
+    assert not (cli_settings.cache_dir / "thumbnails").exists()

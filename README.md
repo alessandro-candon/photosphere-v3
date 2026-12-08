@@ -193,7 +193,6 @@ photosphere init \
 | `--allowed-emails <emails>` | Comma-separated list of allowed Google accounts. |
 | `--admin-email <email>` | Admin Google account email. |
 | `--target-lang <code>` | Default translation language code (default: `it`). |
-| `--config-path <path>` | Custom output path for `photosphere.config.json`. |
 | `--force` | Re-run provisioning if config already exists. |
 | `--non-interactive` | Fail instead of prompting for missing options. |
 
@@ -300,7 +299,7 @@ photosphere prefetch-models --no-vision --lang de
 | `--lang <code>` | `it` | Translation language(s) to download (can be passed multiple times). |
 | `--no-vision` | off | Skip downloading the vision AI model. |
 | `--no-translate` | off | Skip downloading translation models. |
-| `--cache-dir <dir>` | `~/.photosphere/cache` | Custom cache directory. |
+| `--models-dir <dir>` | `~/.photosphere/cache` | Custom models cache directory. |
 | `--device <auto\|cuda\|mps\|cpu>` | `cpu` | Device used while verifying downloaded weights. |
 
 ---
@@ -420,10 +419,10 @@ The CLI searches in this order and uses the first file it finds:
 1. `--config-file <path>` flag
 2. `PHOTOSPHERE_CONFIG_PATH` environment variable
 3. `~/.photosphere/profiles/<profile>/photosphere.config.json`
-4. When `--profile` is `default` (omitted): `./photosphere.config.json`, `../photosphere.config.json`, then legacy `~/.photosphere/photosphere.config.json`
+4. When `--profile` is `default` (omitted): `./photosphere.config.json`, `../photosphere.config.json`
 
 ### Shared vs. Profile-Scoped Directories (`~/.photosphere/`)
-- **Shared across all profiles:** `~/.photosphere/cache/` (`huggingface/`, `easynmt/` AI weights) and `~/.photosphere/credentials.json`.
+- **Shared across all profiles:** `~/.photosphere/cache/` (`huggingface/`, `opus_mt/` AI weights) and `~/.photosphere/credentials.json`.
 - **Isolated per profile (`~/.photosphere/profiles/<profile>/`):** `photosphere.config.json`, `cache/` (`thumbnails/`, `ingest_checkpoint.ndjson`, and `.json` DB snapshots), and `skipped/` (`skipped_manifest.json`).
 
 ### Where Photosphere Looks for Google Cloud Credentials
@@ -438,7 +437,7 @@ The CLI searches in this order and uses the first file it finds:
 | :--- | :--- | :--- |
 | `PHOTOSPHERE_PROFILE` | `default` | Active profile name for isolated ingestion state. |
 | `PHOTOSPHERE_CONFIG_PATH` | *(auto-discovered)* | Path to `photosphere.config.json`. |
-| `PHOTOSPHERE_MODELS_DIR` | `~/.photosphere/cache` | Shared cache for Hugging Face and EasyNMT AI models. |
+| `PHOTOSPHERE_MODELS_DIR` | `~/.photosphere/cache` | Shared cache for Hugging Face and Opus-MT AI models. |
 | `PHOTOSPHERE_CACHE_DIR` | `~/.photosphere/profiles/<profile>/cache` | Per-profile cache for thumbnails, checkpoints, and DB snapshots. |
 | `PHOTOSPHERE_SKIPPED_DIR` | `~/.photosphere/profiles/<profile>/skipped` | Per-profile folder where duplicates and unsupported files are moved. |
 | `PHOTOSPHERE_AI_OFFLINE` | `0` | Set to `1` to always load AI/translation models strictly from local cache. |

@@ -43,9 +43,18 @@ def _parse_iso6709_location(raw: object) -> tuple[float | None, float | None]:
     if not match:
         return None, None
     try:
-        return float(match.group(1)), float(match.group(2))
+        lat = float(match.group(1))
+        lon = float(match.group(2))
     except ValueError:
         return None, None
+    if not (
+        math.isfinite(lat)
+        and math.isfinite(lon)
+        and -90.0 <= lat <= 90.0
+        and -180.0 <= lon <= 180.0
+    ):
+        return None, None
+    return lat, lon
 
 
 def _apply_frame_rotation(
@@ -88,28 +97,6 @@ def _first_frame_from_container(container: Any, destination: Path) -> Path | Non
         img = _apply_frame_rotation(frame.to_image(), frame, stream_rotate)
         return create_jpeg_thumbnail_from_pil(img, destination)
     return None
-
-
-def _extract_video_metadata(
-    video_path: Path,
-) -> tuple[datetime | None, float | None, float | None]:
-    """Read creation timestamp and ISO-6709 GPS coordinates via PyAV."""
-    try:
-        with av.open(str(video_path)) as container:
-            return _metadata_from_container(container)
-    except (FFmpegError, ValueError, OSError, KeyError) as exc:
-        logger.warning("video_metadata_failed", path=str(video_path), error=str(exc))
-        return None, None, None
-
-
-def _extract_first_frame_jpeg(video_path: Path, destination: Path) -> Path | None:
-    """Decode frame at t=0 via PyAV and process identically to image thumbnails."""
-    try:
-        with av.open(str(video_path)) as container:
-            return _first_frame_from_container(container, destination)
-    except (FFmpegError, ValueError, OSError, StopIteration) as exc:
-        logger.warning("video_thumbnail_failed", path=str(video_path), error=str(exc))
-        return None
 
 
 def _build_collage(frames: list[Image.Image]) -> Image.Image:
@@ -189,8 +176,9 @@ class VideoProcessor:
         thumbnail_dir: Path,
         *,
         sha1: str | None = None,
+        generate_thumbnail: bool = True,
     ) -> MediaMetadata:
-        """Process a video file and generate its local first-frame JPEG thumbnail."""
+        """Process a video file and optionally generate its first-frame thumbnail."""
         digest = sha1 if sha1 is not None else compute_sha1(video_path)
         thumb_path = thumbnail_dir / f"{video_path.name}.{digest}.thumbnail.jpg"
         created_at: datetime | None = None
@@ -206,13 +194,18 @@ class VideoProcessor:
                     logger.warning(
                         "video_metadata_failed", path=str(video_path), error=str(exc)
                     )
-                try:
-                    generated_thumb = _first_frame_from_container(container, thumb_path)
-                except (FFmpegError, ValueError, OSError, StopIteration) as exc:
-                    logger.warning(
-                        "video_thumbnail_failed", path=str(video_path), error=str(exc)
-                    )
-        except FFmpegError as exc:
+                if generate_thumbnail:
+                    try:
+                        generated_thumb = _first_frame_from_container(
+                            container, thumb_path
+                        )
+                    except (FFmpegError, ValueError, OSError, StopIteration) as exc:
+                        logger.warning(
+                            "video_thumbnail_failed",
+                            path=str(video_path),
+                            error=str(exc),
+                        )
+        except (FFmpegError, OSError, ValueError) as exc:
             raise MediaDecodeError(
                 f"Failed to open video container {video_path}: {exc}"
             ) from exc

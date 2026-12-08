@@ -1,6 +1,6 @@
 # cli
 
-Python 3.12 CLI package (`photosphere`) for local media scanning, EXIF/`ffprobe` extraction, `280x280` JPEG thumbnail generation, cryptographic/perceptual hashing, `skipped/` duplicate isolation, modular AI labeling/captioning (`AIProvider` `Protocol`), `EasyNMT` translation, and dual-bucket GCS synchronization.
+Python 3.12 CLI package (`photosphere`) for local media scanning, EXIF/PyAV metadata extraction, `280x280` JPEG thumbnail generation, cryptographic/perceptual hashing, `skipped/` duplicate isolation, modular AI labeling/captioning (`AIProvider` `Protocol`), `OpusMTTranslator` translation, and dual-bucket GCS synchronization.
 
 ## Package Boundary & Ownership
 
@@ -14,11 +14,11 @@ Python 3.12 CLI package (`photosphere`) for local media scanning, EXIF/`ffprobe`
   - Novel files with `>= 90.0%` `average_hash` Hamming similarity reuse existing `label_indexes` and `caption_index`.
 - **AI & Translation ([src/photosphere/ai/](./src/photosphere/ai/)):**
   - `AIProvider` `Protocol` decouples vision inference (`[ai]` optional extras; concrete model selected in phase 2).
-  - `KeyValueStore` writes deterministic minified JSON (no random flushes); `EasyNMTTranslator` translates new `en_` entries with MT meta-note sanitization.
+  - `OpusMTTranslator` translates new `en_` entries with MT meta-note sanitization (`KeyValueStore` lives in `storage/kv_store.py`).
 - **Project Bootstrap ([src/photosphere/init/](./src/photosphere/init/)):**
   - `photosphere init` provisions GCP/Firebase APIs, dual GCS buckets, CORS, empty JSON database seeds, Firebase Storage links, email-gated `storage.rules` (using `./infra/` or bundled `templates/`), Firebase Web App SDK config, and Firebase Auth into `photosphere.config.json`.
 - **Storage & Pipeline ([src/photosphere/storage/](./src/photosphere/storage/), [src/photosphere/pipeline/](./src/photosphere/pipeline/)):**
-  - Supports isolated profiles via `--profile <name>` / `PHOTOSPHERE_PROFILE` (default `default`, with an interactive confirmation prompt unless `-y`/`--yes` or non-TTY). Loads `photosphere.config.json` via `--config-file` > `PHOTOSPHERE_CONFIG_PATH` > `~/.photosphere/profiles/<profile>/photosphere.config.json` (plus CWD/parent/legacy `~/.photosphere/photosphere.config.json` fallback for `default`), resolves GCP credentials (`STORAGE_EMULATOR_HOST` > `--creds` > `GOOGLE_APPLICATION_CREDENTIALS` > `~/.photosphere/credentials.json` > `gcloud` ADC), verifies bucket classes, logs progress to a per-profile NDJSON checkpoint, uploads originals and `thumbnails/` to the media bucket, and updates JSON databases in the data bucket using `if_generation_match`.
+  - Supports isolated profiles via `--profile <name>` / `PHOTOSPHERE_PROFILE` (default `default`, with an interactive confirmation prompt unless `-y`/`--yes` or non-TTY). Loads `photosphere.config.json` via `--config-file` > `PHOTOSPHERE_CONFIG_PATH` > `~/.photosphere/profiles/<profile>/photosphere.config.json` (plus CWD/parent read fallback for `default`), resolves GCP credentials (`STORAGE_EMULATOR_HOST` > `--creds` > `GOOGLE_APPLICATION_CREDENTIALS` > `~/.photosphere/credentials.json` > `gcloud` ADC), verifies bucket classes, logs progress to a per-profile NDJSON checkpoint, uploads originals and `thumbnails/` to the media bucket, and updates JSON databases in the data bucket using `if_generation_match`.
 
 ## Host-Native Install & Diagnostics
 
@@ -37,7 +37,7 @@ photosphere reconcile-deletions --dry-run
 photosphere reconcile-deletions
 ```
 
-- Shared AI model cache: `~/.photosphere/cache` (override with `PHOTOSPHERE_MODELS_DIR`); stores Hugging Face weights, `transformers_modules`, and EasyNMT models across all profiles.
+- Shared AI model cache: `~/.photosphere/cache` (override with `PHOTOSPHERE_MODELS_DIR` or `photosphere prefetch-models --models-dir`); stores Hugging Face weights, `transformers_modules`, and `opus_mt/` models across all profiles.
 - Per-profile runtime state: `~/.photosphere/profiles/<profile>/{photosphere.config.json,cache/,skipped/}` (override with `PHOTOSPHERE_CACHE_DIR` and `PHOTOSPHERE_SKIPPED_DIR`); isolates thumbnails, `ingest_checkpoint.ndjson`, DB snapshots, and skipped files per profile.
 - `--offline` (or `PHOTOSPHERE_AI_OFFLINE=1`): Loads local AI and translation models with `local_files_only=True` without contacting `huggingface.co`.
 - `PHOTOSPHERE_AI_MAX_IMAGE_SIZE`: Max pixel dimension for in-memory AI image resizing (default `378`, matching Moondream2's native single tile; set `1024` for multi-crop detail).

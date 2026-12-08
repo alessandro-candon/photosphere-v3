@@ -1,4 +1,4 @@
-"""Perceptual hash comparison ported from photosphere-v2."""
+"""Perceptual hash comparison and index."""
 
 from __future__ import annotations
 
@@ -30,77 +30,6 @@ def _similarity_from_decoded(
     distance_pct = (raw_distance / total_bits) * 100.0 if total_bits else 0.0
     similarity_pct = 100.0 - distance_pct
     return raw_distance, distance_pct, similarity_pct
-
-
-def hamming_distance_percentage(
-    hash1: str | None,
-    hash2: str | None,
-) -> tuple[int, float, float]:
-    """Return (bit_distance, distance_pct, similarity_pct) for two hashes."""
-    if not hash1 or not hash2 or len(hash1) != len(hash2):
-        fallback_bits = max(len(hash1 or ""), len(hash2 or "")) * 4
-        return fallback_bits, 100.0, 0.0
-
-    if hash1.startswith("0b") != hash2.startswith("0b"):
-        return len(hash1) * 4, 100.0, 0.0
-
-    try:
-        decoded_1 = _decode_hash_bits(hash1)
-        decoded_2 = _decode_hash_bits(hash2)
-    except ValueError:
-        return len(hash1) * 4, 100.0, 0.0
-
-    if decoded_1 is None or decoded_2 is None:
-        return 0, 100.0, 0.0
-
-    int_1, total_bits = decoded_1
-    int_2, _ = decoded_2
-    return _similarity_from_decoded(int_1, int_2, total_bits)
-
-
-def find_similar_annotated_record(
-    average_hash: str | None,
-    records: Iterable[MediaRecord],
-    threshold_pct: float = DEFAULT_SIMILARITY_THRESHOLD_PCT,
-) -> MediaRecord | None:
-    """Return the closest annotated record meeting similarity threshold, if any."""
-    if not average_hash:
-        return None
-    try:
-        target_decoded = _decode_hash_bits(average_hash)
-    except ValueError:
-        return None
-    if target_decoded is None:
-        return None
-
-    target_int, total_bits = target_decoded
-    target_len = len(average_hash)
-    is_binary = average_hash.startswith("0b")
-
-    best_match: MediaRecord | None = None
-    best_similarity = threshold_pct
-    for record in records:
-        cand = record.average_hash
-        has_annotations = bool(record.label_indexes or record.caption_index is not None)
-        if (
-            not cand
-            or not has_annotations
-            or len(cand) != target_len
-            or cand.startswith("0b") != is_binary
-        ):
-            continue
-        try:
-            cand_decoded = _decode_hash_bits(cand)
-        except ValueError:
-            continue
-        if cand_decoded is None:
-            continue
-        cand_int, _ = cand_decoded
-        _, _, similarity = _similarity_from_decoded(target_int, cand_int, total_bits)
-        if similarity >= best_similarity:
-            best_similarity = similarity
-            best_match = record
-    return best_match
 
 
 class PerceptualHashIndex:

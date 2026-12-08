@@ -8,8 +8,8 @@ from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import urlparse
 
-from photosphere.init.models import PhotosphereConfig
-from photosphere.init.rest_client import GoogleRestClient, RestApiError
+from photosphere.models.config import PhotosphereConfig
+from photosphere.storage.rest_client import GoogleRestClient, RestApiError
 
 DEFAULT_SSR_IMAGE = (
     "europe-west8-docker.pkg.dev/photosphere-public/photosphere/photosphere-ssr:latest"
@@ -246,22 +246,9 @@ class CloudRunDeployer:
 
     def enable_cloud_run_api(self, project_id: str) -> None:
         """Enable run.googleapis.com and identitytoolkit.googleapis.com."""
-        url = (
-            f"https://serviceusage.googleapis.com/v1/projects/{project_id}"
-            "/services:batchEnable"
+        self._rest.enable_services(
+            project_id, ["run.googleapis.com", "identitytoolkit.googleapis.com"]
         )
-        _, data = self._rest.request_json(
-            "POST",
-            url,
-            json_body={
-                "serviceIds": ["run.googleapis.com", "identitytoolkit.googleapis.com"]
-            },
-            retry_without_quota_header=True,
-        )
-        if not data.get("done") and data.get("name"):
-            self._rest.poll_lro(
-                f"https://serviceusage.googleapis.com/v1/{data['name']}"
-            )
 
     def get_existing_service(
         self, project_id: str, region: str, service_name: str
@@ -433,15 +420,6 @@ class CloudRunDeployer:
                 f"Could not automatically add '{joined}' to Firebase Auth "
                 f"authorized domains ({exc}). Add manually at {console_url}",
             )
-
-    def ensure_firebase_authorized_domain(
-        self, project_id: str, service_url: str
-    ) -> tuple[bool, str | None]:
-        """Add a single Cloud Run URL hostname to Firebase Auth authorizedDomains."""
-        added, _, warning = self.ensure_firebase_authorized_domains(
-            project_id, [service_url]
-        )
-        return bool(added), warning
 
     def deploy(self, config: PhotosphereConfig, options: DeployOptions) -> DeployResult:
         """Run the full idempotent Cloud Run deployment workflow."""

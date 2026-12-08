@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "cli/pyproject.toml": {
-    "mtime": 1795365534.3538516,
-    "seen": 1796469278.5582438,
-    "ast_hash": "9b421088875c34881e43a67480661f46",
+    "mtime": 1796723791.5755608,
+    "seen": 1796724233.4632192,
+    "ast_hash": "f5253d424d8f7b560fb4aae3e427c243",
     "semantic_hash": ""
   },
   "cli/pyrightconfig.json": {
@@ -24,57 +24,57 @@
     "semantic_hash": ""
   },
   "cli/src/photosphere/ai/__init__.py": {
-    "mtime": 1795119598.9093559,
-    "seen": 1796469278.5583065,
-    "ast_hash": "e393f150045d72297b7beee022abef06",
+    "mtime": 1796723884.4141326,
+    "seen": 1796724233.463229,
+    "ast_hash": "6b536003292e309c578a9b5fe0f0cb67",
     "semantic_hash": ""
   },
   "cli/src/photosphere/ai/moondream2.py": {
-    "mtime": 1795192939.3159742,
-    "seen": 1796469278.558308,
-    "ast_hash": "8532e25250051143865aad8b3cdadb4a",
+    "mtime": 1796723884.3691323,
+    "seen": 1796724233.4632306,
+    "ast_hash": "12f4a304617cfd24c6a783fb88598eb0",
     "semantic_hash": ""
   },
   "cli/src/photosphere/ai/normalize.py": {
-    "mtime": 1795163643.132734,
-    "seen": 1796469278.5583096,
-    "ast_hash": "010fa0c1e36ad7a5d5501bdc880c720b",
+    "mtime": 1796723884.35127,
+    "seen": 1796724233.463233,
+    "ast_hash": "c3af9d5f8525f861eec12ee574300c04",
     "semantic_hash": ""
   },
   "cli/src/photosphere/ai/protocol.py": {
-    "mtime": 1795193383.4379585,
-    "seen": 1796469278.558311,
-    "ast_hash": "f9c7ec70a2dddebdee3a169d7690789d",
+    "mtime": 1796723884.332132,
+    "seen": 1796724233.4632373,
+    "ast_hash": "d54c42ca2fcaf2df2dad08ea4c66a168",
     "semantic_hash": ""
   },
   "cli/src/photosphere/ai/remote.py": {
-    "mtime": 1795190073.0315855,
-    "seen": 1796469278.5583124,
-    "ast_hash": "86e3131a0a822750fb5ec04b3dfb26d6",
+    "mtime": 1796723884.3871102,
+    "seen": 1796724233.463239,
+    "ast_hash": "3b91a55cee9dc1822de2f16f9044acae",
     "semantic_hash": ""
   },
   "cli/src/photosphere/ai/translator.py": {
-    "mtime": 1795163643.132964,
-    "seen": 1796469278.5583138,
-    "ast_hash": "8044bdfe799642ea15ff80c55392c371",
+    "mtime": 1796723884.4001324,
+    "seen": 1796724233.4632404,
+    "ast_hash": "856b493f26078444a6ff2fb074430e37",
     "semantic_hash": ""
   },
   "cli/src/photosphere/config.py": {
-    "mtime": 1796630472.6553872,
-    "seen": 1796630554.2108722,
-    "ast_hash": "47696d319c791efaa22ae237358e6d3b",
+    "mtime": 1796724187.020001,
+    "seen": 1796724233.4632576,
+    "ast_hash": "0bf4219d78b2fd7e33827ed3e5a8a322",
     "semantic_hash": ""
   },
   "cli/src/photosphere/dedup/__init__.py": {
-    "mtime": 1795190175.1302962,
-    "seen": 1796469278.5583167,
-    "ast_hash": "d8d077361eb0943410f7e76a2bec734c",
+    "mtime": 1796723854.8769505,
+    "seen": 1796724233.46326,
+    "ast_hash": "5467e02b9b024545b9de91c491716e91",
     "semantic_hash": ""
   },
   "cli/src/photosphere/dedup/hashing.py": {
-    "mtime": 1795190113.120865,
-    "seen": 1796469278.5583184,
-    "ast_hash": "3c9d90e4dcc196e9076b4bcf5e3a36e2",
+    "mtime": 1796723854.8647275,
+    "seen": 1796724233.4632614,
+    "ast_hash": "3c6f0cfddbd913bdbd8f05d7861a5386",
     "semantic_hash": ""
   },
   "cli/src/photosphere/dedup/skipped.py": {
@@ -84,33 +84,21 @@
     "semantic_hash": ""
   },
   "cli/src/photosphere/init/__init__.py": {
-    "mtime": 1795365457.4739883,
-    "seen": 1796469278.5583205,
-    "ast_hash": "672e80bc3f457ca4995910e93a8dcd70",
+    "mtime": 1796723970.8496656,
+    "seen": 1796724233.4632716,
+    "ast_hash": "43816f43a67e53fc6fe915d643e9e64c",
     "semantic_hash": ""
   },
   "cli/src/photosphere/init/command.py": {
-    "mtime": 1795850725.736127,
-    "seen": 1796469278.5583222,
-    "ast_hash": "028e30ef4b57db1be6201aca156d0986",
-    "semantic_hash": ""
-  },
-  "cli/src/photosphere/init/models.py": {
-    "mtime": 1795850763.1603816,
-    "seen": 1796469278.5583236,
-    "ast_hash": "358c0f08ea4576ce649eb1e96504b66b",
+    "mtime": 1796723997.5578303,
+    "seen": 1796724233.4632735,
+    "ast_hash": "5899579e9706e334d07ae2d03fbbdbe1",
     "semantic_hash": ""
   },
   "cli/src/photosphere/init/provisioner.py": {
-    "mtime": 1795963312.9641414,
-    "seen": 1796469278.558325,
-    "ast_hash": "2dda149947c00d6b64ef05d2632b76e3",
-    "semantic_hash": ""
-  },
-  "cli/src/photosphere/init/rest_client.py": {
-    "mtime": 1796657166.6397455,
-    "seen": 1796657184.1622694,
-    "ast_hash": "242c22cd2a9e292ae29057ec71a9d2f1",
+    "mtime": 1796724187.0270011,
+    "seen": 1796724233.463275,
+    "ast_hash": "e1d64538a142772276911e01402d38cc",
     "semantic_hash": ""
   },
   "cli/src/photosphere/init/templates/__init__.py": {
@@ -126,9 +114,9 @@
     "semantic_hash": ""
   },
   "cli/src/photosphere/main.py": {
-    "mtime": 1796630493.7855062,
-    "seen": 1796630554.2108994,
-    "ast_hash": "297f182c73aa75561655f8ee41f3d3a6",
+    "mtime": 1796724178.5059483,
+    "seen": 1796724233.4632807,
+    "ast_hash": "fc6451c240adef26be3ba0173c065bed",
     "semantic_hash": ""
   },
   "cli/src/photosphere/media/__init__.py": {
@@ -150,27 +138,27 @@
     "semantic_hash": ""
   },
   "cli/src/photosphere/media/image.py": {
-    "mtime": 1795190364.6936057,
-    "seen": 1796469278.558335,
-    "ast_hash": "7c99b25b7827aca38bfd999fd56c2e58",
+    "mtime": 1796724187.0235734,
+    "seen": 1796724233.463288,
+    "ast_hash": "1a858d232669d20753883529e199e607",
     "semantic_hash": ""
   },
   "cli/src/photosphere/media/video.py": {
-    "mtime": 1795163643.1336067,
-    "seen": 1796469278.5583363,
-    "ast_hash": "8cefc0ea61022f73bc40abed7b751f15",
+    "mtime": 1796723854.8449504,
+    "seen": 1796724233.4632897,
+    "ast_hash": "7c9585fe03dbaeb5bae90b9f4f794803",
     "semantic_hash": ""
   },
   "cli/src/photosphere/models/__init__.py": {
-    "mtime": 1795963308.9599683,
-    "seen": 1796469278.5583372,
-    "ast_hash": "0dddce46086153501588e5dc77bdc54b",
+    "mtime": 1796723816.0247114,
+    "seen": 1796724233.4632916,
+    "ast_hash": "f0f5b802ca00ea2f733e1bf331263a0c",
     "semantic_hash": ""
   },
   "cli/src/photosphere/models/database.py": {
-    "mtime": 1795963307.910766,
-    "seen": 1796469278.5583389,
-    "ast_hash": "301ee325192d60e891d0bdf1196665bf",
+    "mtime": 1796723816.0137112,
+    "seen": 1796724233.4632945,
+    "ast_hash": "f961f452110dc57fec42ec63fe4abea6",
     "semantic_hash": ""
   },
   "cli/src/photosphere/pipeline/__init__.py": {
@@ -180,27 +168,27 @@
     "semantic_hash": ""
   },
   "cli/src/photosphere/pipeline/annotate.py": {
-    "mtime": 1795163643.1337454,
-    "seen": 1796469278.558341,
-    "ast_hash": "466e27fe3746d7edc2130cb996266b24",
+    "mtime": 1796723951.2055442,
+    "seen": 1796724233.463298,
+    "ast_hash": "a44203a46c6ce66cd604ac798dafe3d2",
     "semantic_hash": ""
   },
   "cli/src/photosphere/pipeline/common.py": {
-    "mtime": 1795963310.7797856,
-    "seen": 1796469278.5583425,
-    "ast_hash": "191757c9ea277cba225a89b9f488e44b",
+    "mtime": 1796723903.9272528,
+    "seen": 1796724233.4632998,
+    "ast_hash": "871f6a603601c2ec410059ed9a4b3efe",
     "semantic_hash": ""
   },
   "cli/src/photosphere/pipeline/ingest.py": {
-    "mtime": 1795876538.3603735,
-    "seen": 1796469278.5583436,
-    "ast_hash": "ecc320a10c4e0d5374a18385a96dd44f",
+    "mtime": 1796723951.1795442,
+    "seen": 1796724233.4633017,
+    "ast_hash": "b462ce73dc0a3e26f31d9a099ab121d4",
     "semantic_hash": ""
   },
   "cli/src/photosphere/pipeline/reconcile.py": {
-    "mtime": 1795963619.768907,
-    "seen": 1796469278.5583446,
-    "ast_hash": "2c669ab07ff2d663746e72ae1c110ea3",
+    "mtime": 1796724036.534071,
+    "seen": 1796724233.463303,
+    "ast_hash": "cf0ce9114c23e94d14ebe5dde563312c",
     "semantic_hash": ""
   },
   "cli/src/photosphere/progress.py": {
@@ -210,21 +198,21 @@
     "semantic_hash": ""
   },
   "cli/src/photosphere/storage/__init__.py": {
-    "mtime": 1794775568.2219377,
-    "seen": 1796469278.5583472,
-    "ast_hash": "e6c73af586d085830722313b4290cbb1",
+    "mtime": 1796723835.2648296,
+    "seen": 1796724233.463308,
+    "ast_hash": "3bbf1b42b8b85ccad52ceb9dbc5e2390",
     "semantic_hash": ""
   },
   "cli/src/photosphere/storage/checkpoint.py": {
-    "mtime": 1795163643.1341145,
-    "seen": 1796469278.5583487,
-    "ast_hash": "dbe63a09052cab468424239823c0d748",
+    "mtime": 1796723835.2318296,
+    "seen": 1796724233.4633095,
+    "ast_hash": "aabde0bf682fe57f6c8c3095e16ca469",
     "semantic_hash": ""
   },
   "cli/src/photosphere/storage/gcs_client.py": {
-    "mtime": 1795963603.5309858,
-    "seen": 1796469278.5583496,
-    "ast_hash": "f3660733807400d1fca703e0a4b04600",
+    "mtime": 1796723835.2428296,
+    "seen": 1796724233.4633112,
+    "ast_hash": "431414ed81217aa112ce3c5f3755f1eb",
     "semantic_hash": ""
   },
   "cli/tests/__init__.py": {
@@ -252,27 +240,27 @@
     "semantic_hash": ""
   },
   "cli/tests/ai/test_protocol.py": {
-    "mtime": 1795193387.0119827,
-    "seen": 1796469278.5583558,
-    "ast_hash": "59302e6d5053c9ef303e919d1102b92d",
+    "mtime": 1796724097.216446,
+    "seen": 1796724233.4633229,
+    "ast_hash": "09510c56d9ff9407d9ddfa18fd36921d",
     "semantic_hash": ""
   },
   "cli/tests/ai/test_remote.py": {
-    "mtime": 1795190253.0068355,
-    "seen": 1796469278.5583642,
-    "ast_hash": "2c8dff888b7d54f4bbe09d4ffed0b1dc",
+    "mtime": 1796724187.015001,
+    "seen": 1796724233.4633243,
+    "ast_hash": "9cbc412132a07d5a0181b5c25ad888f9",
     "semantic_hash": ""
   },
   "cli/tests/ai/test_translator.py": {
-    "mtime": 1795163643.134696,
-    "seen": 1796469278.558365,
-    "ast_hash": "47883f7509013dc04c64981faee764f6",
+    "mtime": 1796724097.26608,
+    "seen": 1796724233.463326,
+    "ast_hash": "c36089312f47b2bdbf651056afc17f72",
     "semantic_hash": ""
   },
   "cli/tests/conftest.py": {
-    "mtime": 1795963527.0412705,
-    "seen": 1796469278.5583665,
-    "ast_hash": "848f2eb7e0061d3c55f766a5535c758b",
+    "mtime": 1796724122.2096002,
+    "seen": 1796724233.4633274,
+    "ast_hash": "1e95c4eba719dff2e6bffc23c56e75f3",
     "semantic_hash": ""
   },
   "cli/tests/dedup/__init__.py": {
@@ -282,9 +270,9 @@
     "semantic_hash": ""
   },
   "cli/tests/dedup/test_hashing.py": {
-    "mtime": 1795190277.3280036,
-    "seen": 1796469278.558369,
-    "ast_hash": "3a10e357226bf12774bc501ff66e207a",
+    "mtime": 1796724070.7942827,
+    "seen": 1796724233.4633307,
+    "ast_hash": "e388a729ca63ac21641385e2acf4c6e0",
     "semantic_hash": ""
   },
   "cli/tests/dedup/test_skipped.py": {
@@ -300,9 +288,9 @@
     "semantic_hash": ""
   },
   "cli/tests/init/test_bootstrap.py": {
-    "mtime": 1795872078.993459,
-    "seen": 1796469278.5583725,
-    "ast_hash": "a4a71419dc6a11fc7b913b6ade8f8966",
+    "mtime": 1796724187.0191047,
+    "seen": 1796724233.463338,
+    "ast_hash": "b431726970f7a63ff41725a76e2fca94",
     "semantic_hash": ""
   },
   "cli/tests/integration/__init__.py": {
@@ -336,15 +324,15 @@
     "semantic_hash": ""
   },
   "cli/tests/media/test_image.py": {
-    "mtime": 1795941153.731991,
-    "seen": 1796469278.5584047,
-    "ast_hash": "3643be0e880724cf3748c400ef0cb16f",
+    "mtime": 1796724187.0198107,
+    "seen": 1796724233.463349,
+    "ast_hash": "3337f519c3d5414100ea8258e6613c91",
     "semantic_hash": ""
   },
   "cli/tests/media/test_video.py": {
-    "mtime": 1795876541.224394,
-    "seen": 1796469278.5584059,
-    "ast_hash": "6da2b9740f6959659b2fe29beb466b57",
+    "mtime": 1796724097.1784456,
+    "seen": 1796724233.4633505,
+    "ast_hash": "2540bc4b713d18fc39c207220fe0ee8d",
     "semantic_hash": ""
   },
   "cli/tests/models/__init__.py": {
@@ -354,9 +342,9 @@
     "semantic_hash": ""
   },
   "cli/tests/models/test_database.py": {
-    "mtime": 1795963529.8372896,
-    "seen": 1796469278.5584087,
-    "ast_hash": "1545f2e00d412bf1efc076f4027cedd6",
+    "mtime": 1796724070.7492824,
+    "seen": 1796724233.463354,
+    "ast_hash": "68e9f6c15b588813ff38c82da1ec31ff",
     "semantic_hash": ""
   },
   "cli/tests/pipeline/__init__.py": {
@@ -366,27 +354,27 @@
     "semantic_hash": ""
   },
   "cli/tests/pipeline/test_annotate.py": {
-    "mtime": 1795163643.135786,
-    "seen": 1796469278.5584111,
-    "ast_hash": "a44046062b482e6125d55d936b821ca1",
+    "mtime": 1796724122.3726013,
+    "seen": 1796724233.4633577,
+    "ast_hash": "57931a472506ec7105df332326278a92",
     "semantic_hash": ""
   },
   "cli/tests/pipeline/test_common.py": {
-    "mtime": 1795163643.1358678,
-    "seen": 1796469278.5584126,
-    "ast_hash": "41c2aeb9e14bc751204c2d9f23cd8290",
+    "mtime": 1796724122.2736008,
+    "seen": 1796724233.4633596,
+    "ast_hash": "edeb6fecdf96ca2db508dcd516d5fb13",
     "semantic_hash": ""
   },
   "cli/tests/pipeline/test_ingest.py": {
-    "mtime": 1795252635.1538088,
-    "seen": 1796469278.5584137,
-    "ast_hash": "e8caa8ba8b050ca0fb8ccef77d238614",
+    "mtime": 1796724202.8060987,
+    "seen": 1796724233.463361,
+    "ast_hash": "4277880621c937ed55590087690844f8",
     "semantic_hash": ""
   },
   "cli/tests/pipeline/test_reconcile.py": {
-    "mtime": 1795963606.1708136,
-    "seen": 1796469278.558415,
-    "ast_hash": "d2da24f786b96e7fbcf5736a02fd1ea4",
+    "mtime": 1796724122.4146016,
+    "seen": 1796724233.4633625,
+    "ast_hash": "bf859faf73f7d839150d513c8d1b8f6b",
     "semantic_hash": ""
   },
   "cli/tests/storage/__init__.py": {
@@ -396,9 +384,9 @@
     "semantic_hash": ""
   },
   "cli/tests/storage/test_checkpoint.py": {
-    "mtime": 1795163643.1360836,
-    "seen": 1796469278.5584173,
-    "ast_hash": "eb13bba5043b29dbee02694a09cad881",
+    "mtime": 1796724070.7712824,
+    "seen": 1796724233.4633658,
+    "ast_hash": "188906ea8e7f9c5907f4eb423d5b36bf",
     "semantic_hash": ""
   },
   "cli/tests/storage/test_gcs_client.py": {
@@ -408,21 +396,21 @@
     "semantic_hash": ""
   },
   "cli/tests/test_config.py": {
-    "mtime": 1796630526.0096877,
-    "seen": 1796630554.2109914,
-    "ast_hash": "8b5e5eebaaa7068d7746dcca292c1901",
+    "mtime": 1796724187.021001,
+    "seen": 1796724233.4633691,
+    "ast_hash": "a84d99519175635a1e0ef40e74a5b6ce",
     "semantic_hash": ""
   },
   "cli/tests/test_main.py": {
-    "mtime": 1796630526.0266876,
-    "seen": 1796630554.210993,
-    "ast_hash": "4e3252182d3a7ff88b83a7154d4b96f1",
+    "mtime": 1796724187.0223773,
+    "seen": 1796724233.4633708,
+    "ast_hash": "6691d467de0d9e89e6a7b17e943392aa",
     "semantic_hash": ""
   },
   "cli/tests/test_progress.py": {
-    "mtime": 1794923717.356133,
-    "seen": 1796469278.5584228,
-    "ast_hash": "aab4271f541edd042107c1b3a58cc290",
+    "mtime": 1796724097.2927158,
+    "seen": 1796724233.4633722,
+    "ast_hash": "62131c6b513cdb2bfb906b25e7c66506",
     "semantic_hash": ""
   },
   "contracts/albums.schema.json": {
@@ -1458,15 +1446,15 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795941147.9029565,
-    "seen": 1796469278.5586314,
-    "ast_hash": "a7a11c43fbece0d6795e210ebd0fcc0f",
+    "mtime": 1796724036.5810714,
+    "seen": 1796724233.4636977,
+    "ast_hash": "f0a264ecd969536fbda68bfd75b56767",
     "semantic_hash": ""
   },
   "cli/README.md": {
-    "mtime": 1795963341.8979993,
-    "seen": 1796469278.5586324,
-    "ast_hash": "b6964cb970673965dd17990e698e6704",
+    "mtime": 1796724036.559071,
+    "seen": 1796724233.4636993,
+    "ast_hash": "546ead56e4bef71c0a0f4abe8147d80c",
     "semantic_hash": ""
   },
   "contracts/README.md": {
@@ -1488,9 +1476,9 @@
     "semantic_hash": ""
   },
   "docker-compose.yml": {
-    "mtime": 1795365531.047221,
-    "seen": 1796469278.5586376,
-    "ast_hash": "5e9e3652dcc3b6d0e64ca3f8ff55bc81",
+    "mtime": 1796723791.586561,
+    "seen": 1796724233.463706,
+    "ast_hash": "062988f9f557c89e21366a66e9fb556a",
     "semantic_hash": ""
   },
   "docs/designs/ai-tagging-and-captioning.md": {
@@ -2010,27 +1998,27 @@
     "semantic_hash": ""
   },
   "cli/src/photosphere/deploy/__init__.py": {
-    "mtime": 1796544598.0096605,
-    "seen": 1796544691.6832085,
-    "ast_hash": "a200f4d4b10009bfdd6adbbc25b997b7",
+    "mtime": 1796723970.8906658,
+    "seen": 1796724233.4632652,
+    "ast_hash": "73fcc88d52d5f2e180b92255f42b2068",
     "semantic_hash": ""
   },
   "cli/src/photosphere/deploy/command.py": {
-    "mtime": 1796657110.7783747,
-    "seen": 1796657184.1622572,
-    "ast_hash": "8931c652c0d739a5993e074dcbf8c8a2",
+    "mtime": 1796724187.013001,
+    "seen": 1796724233.4632668,
+    "ast_hash": "d45980a5bb8a9c635e2a782ca3c209a5",
     "semantic_hash": ""
   },
   "cli/src/photosphere/deploy/deployer.py": {
-    "mtime": 1796657075.3898926,
-    "seen": 1796657184.1622598,
-    "ast_hash": "c3e605f3b0e6c335e7d44a08226d8fb8",
+    "mtime": 1796723970.8726656,
+    "seen": 1796724233.4632685,
+    "ast_hash": "1f259607984739e9a31f8c921cb1b123",
     "semantic_hash": ""
   },
   "cli/tests/deploy/test_deploy.py": {
-    "mtime": 1796657134.7415338,
-    "seen": 1796657184.1623316,
-    "ast_hash": "68c567c6771036161e4137e2685e92dd",
+    "mtime": 1796724187.017001,
+    "seen": 1796724233.4633346,
+    "ast_hash": "41e8bac03e662026d696ecdd713177e7",
     "semantic_hash": ""
   },
   "ssr/test/server/photosphere-config.test.ts": {
@@ -2043,6 +2031,66 @@
     "mtime": 1796656308.8720384,
     "seen": 1796656341.9976635,
     "ast_hash": "5d455f82b6749406835750b11bbb8972",
+    "semantic_hash": ""
+  },
+  "cli/src/photosphere/ai/prefetch.py": {
+    "mtime": 1796723884.4281325,
+    "seen": 1796724233.463235,
+    "ast_hash": "13298cef3a9306afdb53fe8083075583",
+    "semantic_hash": ""
+  },
+  "cli/src/photosphere/cli_context.py": {
+    "mtime": 1796723970.9100153,
+    "seen": 1796724233.4632428,
+    "ast_hash": "45d603780807ec6300e58bfd3a292ead",
+    "semantic_hash": ""
+  },
+  "cli/src/photosphere/commands/__init__.py": {
+    "mtime": 1796724020.339971,
+    "seen": 1796724233.4632444,
+    "ast_hash": "70b7d4466f2c827ca458d7d38c6314e7",
+    "semantic_hash": ""
+  },
+  "cli/src/photosphere/commands/pipeline.py": {
+    "mtime": 1796724020.3779712,
+    "seen": 1796724233.4632547,
+    "ast_hash": "b5c5ad95e91e0d48478abf0a2f747d27",
+    "semantic_hash": ""
+  },
+  "cli/src/photosphere/commands/system.py": {
+    "mtime": 1796724020.359971,
+    "seen": 1796724233.4632561,
+    "ast_hash": "a6eabb67d3eea09f074fffa72ba2214e",
+    "semantic_hash": ""
+  },
+  "cli/src/photosphere/doctor.py": {
+    "mtime": 1796723903.957253,
+    "seen": 1796724233.4632702,
+    "ast_hash": "87c565fe6d1c2ec6199b0ef14bbf44c0",
+    "semantic_hash": ""
+  },
+  "cli/src/photosphere/models/config.py": {
+    "mtime": 1796723791.596561,
+    "seen": 1796724233.4632928,
+    "ast_hash": "301e01ab9ad31ab7b77b9b9961f6c312",
+    "semantic_hash": ""
+  },
+  "cli/src/photosphere/pipeline/verify.py": {
+    "mtime": 1796723903.9422529,
+    "seen": 1796724233.4633043,
+    "ast_hash": "70e4482a9e9de35d6a132200715b8312",
+    "semantic_hash": ""
+  },
+  "cli/src/photosphere/storage/kv_store.py": {
+    "mtime": 1796723835.2108295,
+    "seen": 1796724233.4633126,
+    "ast_hash": "a6421ea80a4c57df1a999d4148ebf910",
+    "semantic_hash": ""
+  },
+  "cli/src/photosphere/storage/rest_client.py": {
+    "mtime": 1796723835.2538297,
+    "seen": 1796724233.4633143,
+    "ast_hash": "fabd1c38fb5b2e5eb418efa400cf4196",
     "semantic_hash": ""
   }
 }

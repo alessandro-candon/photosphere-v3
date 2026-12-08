@@ -11,7 +11,7 @@ import pytest
 from PIL import Image
 
 from photosphere.ai.protocol import MediaAnnotation
-from photosphere.ai.translator import EasyNMTTranslator
+from photosphere.ai.translator import OpusMTTranslator
 from photosphere.config import PhotosphereSettings
 from photosphere.storage.gcs_client import GCSStorageClient
 
@@ -213,15 +213,16 @@ def cli_settings(tmp_path: Path) -> PhotosphereSettings:
         data_storage_class="STANDARD",
         skipped_dir=tmp_path / "skipped",
         cache_dir=tmp_path / "cache",
+        models_dir=tmp_path / "models",
         target_lang="it",
         device="cpu",
     )
 
 
 @pytest.fixture
-def fake_translator(tmp_path: Path) -> EasyNMTTranslator:
-    """Return deterministic offline EasyNMTTranslator for tests."""
-    return EasyNMTTranslator(
-        cache_dir=tmp_path / "easynmt",
+def fake_translator(tmp_path: Path) -> OpusMTTranslator:
+    """Return deterministic offline OpusMTTranslator for tests."""
+    return OpusMTTranslator(
+        cache_dir=tmp_path / "opus_mt",
         translator_fn=lambda text, lang: f"[{lang}] {text}",
     )

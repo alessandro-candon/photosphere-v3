@@ -11,7 +11,7 @@ from typing import Any
 import structlog
 from PIL import Image
 
-from photosphere.ai.normalize import normalize_caption, parse_tags_response
+from photosphere.ai.normalize import TAGS_PROMPT, normalize_caption, parse_tags_response
 from photosphere.ai.protocol import (
     AIInferenceError,
     AINotConfiguredError,
@@ -31,11 +31,6 @@ MOONDREAM2_REVISION = "2025-06-21"
 MOONDREAM2_COMMIT_SHA = "9a7d4024050840e001defacec2b00727e89149e6"
 MOONDREAM2_TOKENIZER_ID = "moondream/starmie-v1"
 MOONDREAM2_TOKENIZER_REVISION = "35192e10a54e36eabe0a7cc57a2c1aab371cafc5"
-
-TAGS_PROMPT = (
-    "Return 3 to 5 concise (1-2 word) descriptive tags for this image "
-    "as a JSON array of strings, with no extra text."
-)
 CAPTION_SETTINGS: dict[str, Any] = {
     "max_tokens": 55,
     "temperature": 0.1,

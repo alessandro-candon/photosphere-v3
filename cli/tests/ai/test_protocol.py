@@ -192,3 +192,27 @@ def test_analyze_with_retry_prefers_analyze_image_when_supported(
     assert retries_path == 0
     assert seen[0][0] == "image"
     assert seen[1][0] == "path_only"
+
+
+def test_configure_hf_cache_env_clears_offline_flags_when_disabled(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import os
+
+    from photosphere.ai.protocol import configure_hf_cache_env
+
+    monkeypatch.delenv("HF_HOME", raising=False)
+    monkeypatch.delenv("HF_HUB_CACHE", raising=False)
+    monkeypatch.delenv("HF_MODULES_CACHE", raising=False)
+    monkeypatch.delenv("HF_HUB_OFFLINE", raising=False)
+    monkeypatch.delenv("TRANSFORMERS_OFFLINE", raising=False)
+
+    cache_dir = tmp_path / "hf"
+    configure_hf_cache_env(cache_dir, offline=True)
+    assert os.environ["HF_HUB_OFFLINE"] == "1"
+    assert os.environ["TRANSFORMERS_OFFLINE"] == "1"
+
+    configure_hf_cache_env(cache_dir, offline=False)
+    assert "HF_HUB_OFFLINE" not in os.environ
+    assert "TRANSFORMERS_OFFLINE" not in os.environ
+    assert os.environ["HF_HOME"] == str(cache_dir)

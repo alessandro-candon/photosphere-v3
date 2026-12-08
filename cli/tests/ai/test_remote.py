@@ -129,3 +129,75 @@ def test_remote_provider_auth_and_transient_errors(
     monkeypatch.setattr(urllib.request, "urlopen", raise_url_err)
     with pytest.raises(AIInferenceError, match="request failed"):
         provider.analyze(img_path)
+
+
+def test_remote_provider_analyze_image_preserves_caller_image_across_retries(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from PIL import Image
+
+    from photosphere.ai.protocol import analyze_with_retry
+
+    calls = 0
+
+    class _Resp:
+        def __init__(self, body: str) -> None:
+            self._body = body
+
+        def __enter__(self) -> _Resp:
+            return self
+
+        def __exit__(self, *_args: Any) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return self._body.encode("utf-8")
+
+    def fake_urlopen(req: Any, timeout: float = 0) -> _Resp:
+        nonlocal calls
+        _ = timeout
+        calls += 1
+        if calls == 1:
+            raise urllib.error.URLError("transient")
+        if req.full_url.endswith("/caption"):
+            return _Resp('{"caption": "Mountain view."}')
+        return _Resp('{"answer": "[\\"mountain\\", \\"view\\"]"}')
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    provider = RemoteMoondreamProvider(
+        api_url="https://example.com/v1", api_key="k", max_image_size=64
+    )
+    caller_img = Image.new("RGB", (128, 128), color=(10, 20, 30))
+    try:
+        ann, retries = analyze_with_retry(
+            provider, Path("photo.jpg"), image=caller_img, max_retries=1
+        )
+        assert ann is not None
+        assert ann.caption == "Mountain view."
+        assert ann.labels == ["mountain", "view"]
+        assert retries == 1
+        # Caller's image must remain open and unmutated.
+        assert caller_img.size == (128, 128)
+        caller_img.load()
+    finally:
+        caller_img.close()
+
+
+def test_remote_provider_raises_on_empty_caption_and_tags(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class _EmptyResp:
+        def __enter__(self) -> _EmptyResp:
+            return self
+
+        def __exit__(self, *_args: Any) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return b'{"caption": "", "answer": ""}'
+
+    monkeypatch.setattr(urllib.request, "urlopen", lambda req, timeout=0: _EmptyResp())
+    img_path = create_sample_jpeg(tmp_path / "empty.jpg")
+    provider = RemoteMoondreamProvider(api_url="https://example.com/v1", api_key="k")
+    with pytest.raises(AIInferenceError, match="empty caption and tags"):
+        provider.analyze(img_path)

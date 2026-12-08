@@ -5,13 +5,15 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import google.auth
 from google.api_core.exceptions import GoogleAPICallError, NotFound, PreconditionFailed
 from google.auth.credentials import AnonymousCredentials
 from google.auth.exceptions import DefaultCredentialsError, RefreshError
-from google.cloud import storage
+
+if TYPE_CHECKING:
+    from google.cloud import storage
 
 _GCS_SCOPES = ["https://www.googleapis.com/auth/devstorage.read_write"]
 
@@ -83,10 +85,12 @@ def _build_storage_client(
 ) -> storage.Client:
     if client is not None:
         return client
+    from google.cloud import storage as gcs_storage
+
     source, creds = resolve_credentials_source(credentials_path)
     if source == "emulator":
-        return storage.Client(credentials=creds, project="photosphere-local")
-    return storage.Client(project=project, credentials=creds)
+        return gcs_storage.Client(credentials=creds, project="photosphere-local")
+    return gcs_storage.Client(project=project, credentials=creds)
 
 
 class GCSStorageClient:

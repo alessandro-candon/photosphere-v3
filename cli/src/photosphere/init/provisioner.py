@@ -10,10 +10,9 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
-from photosphere.config import DEFAULT_CONFIG_FILENAME, StorageClass
-from photosphere.init.models import (
+from photosphere.config import DEFAULT_CONFIG_FILENAME, ConfigFileError, StorageClass
+from photosphere.models.config import (
     AuthConfig,
-    BootstrapConfigError,
     FirebaseConfig,
     GcpConfig,
     PhotosphereConfig,
@@ -21,14 +20,14 @@ from photosphere.init.models import (
     StorageConfig,
     build_config_metadata,
 )
-from photosphere.init.rest_client import GoogleRestClient, RestApiError
-from photosphere.pipeline.common import (
+from photosphere.models.database import (
     ALBUMS_DB_FILENAME,
     CAPTIONS_DB_SUFFIX,
     DELETED_DB_FILENAME,
     LABELS_DB_SUFFIX,
     MEDIA_DB_FILENAME,
 )
+from photosphere.storage.rest_client import GoogleRestClient, RestApiError
 
 REQUIRED_APIS = [
     "storage.googleapis.com",
@@ -81,7 +80,7 @@ class BootstrapProvisioner:
         if self._templates_dir is not None:
             path = self._templates_dir / filename
             if not path.exists():
-                raise BootstrapConfigError(f"Missing template at {path}")
+                raise ConfigFileError(f"Missing template at {path}")
             return path.read_text(encoding="utf-8")
         resource = resources.files("photosphere.init.templates").joinpath(filename)
         return resource.read_text(encoding="utf-8")
@@ -89,13 +88,13 @@ class BootstrapProvisioner:
     def _load_cors_rules(self) -> list[dict[str, Any]]:
         raw = json.loads(self._read_template("cors.json"))
         if not isinstance(raw, list):
-            raise BootstrapConfigError("Invalid CORS JSON array in cors.json template")
+            raise ConfigFileError("Invalid CORS JSON array in cors.json template")
         return raw
 
     def _compile_storage_rules(self, allowed_emails: list[str]) -> str:
         template = self._read_template("storage.rules")
         if _RULES_EMAIL_PLACEHOLDER not in template:
-            raise BootstrapConfigError(
+            raise ConfigFileError(
                 f"Expected placeholder {_RULES_EMAIL_PLACEHOLDER} in "
                 "storage.rules template"
             )
@@ -104,17 +103,8 @@ class BootstrapProvisioner:
 
     def enable_required_apis(self, project_id: str) -> None:
         """Enable all required GCP and Firebase APIs on the target project."""
-        url = (
-            f"https://serviceusage.googleapis.com/v1/projects/{project_id}"
-            "/services:batchEnable"
-        )
         try:
-            _, data = self._rest.request_json(
-                "POST",
-                url,
-                json_body={"serviceIds": REQUIRED_APIS},
-                retry_without_quota_header=True,
-            )
+            self._rest.enable_services(project_id, REQUIRED_APIS)
         except RestApiError as exc:
             if (
                 exc.status_code != 403
@@ -129,16 +119,7 @@ class BootstrapProvisioner:
                 console_url,
                 f"Enable the Service Usage API on project '{project_id}'.",
             )
-            _, data = self._rest.request_json(
-                "POST",
-                url,
-                json_body={"serviceIds": REQUIRED_APIS},
-                retry_without_quota_header=True,
-            )
-        if not data.get("done") and data.get("name"):
-            self._rest.poll_lro(
-                f"https://serviceusage.googleapis.com/v1/{data['name']}"
-            )
+            self._rest.enable_services(project_id, REQUIRED_APIS)
 
     def ensure_firebase_project(self, project_id: str) -> None:
         """Attach Firebase to the GCP project if it is not yet enabled."""
@@ -213,7 +194,7 @@ class BootstrapProvisioner:
         _, existing = self._rest.request_json("GET", bucket_url)
         found_class = existing.get("storageClass")
         if found_class and found_class != storage_class:
-            raise BootstrapConfigError(
+            raise ConfigFileError(
                 f"Existing bucket '{bucket_name}' has storageClass '{found_class}', "
                 f"expected '{storage_class}'."
             )
@@ -383,7 +364,7 @@ class BootstrapProvisioner:
             "Authentication -> Sign-in method.",
         )
         if not self._is_google_idp_enabled(f"{idp_base}/google.com"):
-            raise BootstrapConfigError(
+            raise ConfigFileError(
                 "Google Sign-In provider is still disabled in Firebase Auth."
             )
 
@@ -465,9 +446,7 @@ class BootstrapProvisioner:
             metadata=build_config_metadata(),
         )
 
-    def upload_config_backup(
-        self, data_bucket: str, config: PhotosphereConfig
-    ) -> None:
+    def upload_config_backup(self, data_bucket: str, config: PhotosphereConfig) -> None:
         """Upload photosphere.config.json to data_bucket for cross-machine recovery."""
         upload_url = (
             f"https://storage.googleapis.com/upload/storage/v1/b/{data_bucket}"

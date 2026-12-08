@@ -177,3 +177,31 @@ def test_video_processor_propagates_unexpected_exceptions(
     monkeypatch.setattr(video_mod, "_metadata_from_container", raise_bug)
     with pytest.raises(RuntimeError, match="unexpected bug"):
         VideoProcessor().process(clip_path, tmp_path / "thumbs")
+
+
+def test_video_gps_bounds_and_skip_thumbnail(tmp_path: Path) -> None:
+    import av
+    import numpy as np
+
+    from photosphere.media.video import _parse_iso6709_location
+
+    assert _parse_iso6709_location("+99.0000+009.0000/") == (None, None)
+    assert _parse_iso6709_location("+45.0000-250.0000/") == (None, None)
+
+    clip_path = tmp_path / "no_thumb.mp4"
+    with av.open(str(clip_path), mode="w") as container:
+        stream = container.add_stream("mpeg4", rate=2)
+        stream.width = 64
+        stream.height = 64
+        stream.pix_fmt = "yuv420p"
+        arr = np.zeros((64, 64, 3), dtype=np.uint8)
+        frame = av.VideoFrame.from_ndarray(arr, format="rgb24")
+        for packet in stream.encode(frame):
+            container.mux(packet)
+        for packet in stream.encode():
+            container.mux(packet)
+
+    thumb_dir = tmp_path / "thumbs"
+    meta = VideoProcessor().process(clip_path, thumb_dir, generate_thumbnail=False)
+    assert meta.thumbnail_path is None
+    assert not thumb_dir.exists() or list(thumb_dir.iterdir()) == []

@@ -11,10 +11,11 @@ from typing import Any
 import pytest
 from click.testing import CliRunner
 
-from photosphere.init.command import init_command
-from photosphere.init.models import (
+from photosphere.config import ConfigFileError
+from photosphere.init.provisioner import BootstrapOptions, BootstrapProvisioner
+from photosphere.main import cli
+from photosphere.models.config import (
     AuthConfig,
-    BootstrapConfigError,
     FirebaseConfig,
     GcpConfig,
     PhotosphereConfig,
@@ -23,9 +24,7 @@ from photosphere.init.models import (
     load_and_validate_config,
     write_config_atomic,
 )
-from photosphere.init.provisioner import BootstrapOptions, BootstrapProvisioner
-from photosphere.init.rest_client import GoogleRestClient
-from photosphere.main import cli
+from photosphere.storage.rest_client import GoogleRestClient, RestApiError
 
 
 @dataclass
@@ -234,7 +233,9 @@ def test_fast_path_prints_existing_config_without_network(
     def _fail_client(*args: Any, **kwargs: Any) -> Any:
         raise AssertionError("GoogleRestClient must not be called on fast path")
 
-    monkeypatch.setattr("photosphere.init.command.GoogleRestClient", _fail_client)
+    monkeypatch.setattr(
+        "photosphere.storage.rest_client.GoogleRestClient", _fail_client
+    )
     runner = CliRunner()
     result = runner.invoke(cli, ["--config-file", str(cfg_path), "init"])
     assert result.exit_code == 0, result.output
@@ -378,9 +379,11 @@ def test_init_backup_upload_and_remote_recovery_flow(
             cfg.storage.data_bucket = options.data_bucket
             return cfg
 
-    monkeypatch.setattr("photosphere.init.command.GoogleRestClient", _FakeRestClient)
     monkeypatch.setattr(
-        "photosphere.init.command.BootstrapProvisioner", _FakeProvisioner
+        "photosphere.storage.rest_client.GoogleRestClient", _FakeRestClient
+    )
+    monkeypatch.setattr(
+        "photosphere.init.provisioner.BootstrapProvisioner", _FakeProvisioner
     )
 
     runner = CliRunner()
@@ -440,13 +443,13 @@ def test_init_backup_upload_and_remote_recovery_flow(
 
 
 def test_missing_config_and_non_interactive_cli_errors(tmp_path: Path) -> None:
-    with pytest.raises(BootstrapConfigError, match="photosphere init"):
+    with pytest.raises(ConfigFileError, match="photosphere init"):
         load_and_validate_config(tmp_path / "missing.json")
 
     runner = CliRunner()
     res = runner.invoke(
-        init_command,
-        ["--config-path", str(tmp_path / "out.json"), "--non-interactive"],
+        cli,
+        ["--config-file", str(tmp_path / "out.json"), "init", "--non-interactive"],
     )
     assert res.exit_code != 0
     assert "non-interactive" in res.output
@@ -489,9 +492,11 @@ def test_root_cli_forwards_creds_to_init_rest_client(
             captured["uploaded_backup_profile"] = config.profile
 
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr("photosphere.init.command.GoogleRestClient", _StubRestClient)
     monkeypatch.setattr(
-        "photosphere.init.command.BootstrapProvisioner", _StubProvisioner
+        "photosphere.storage.rest_client.GoogleRestClient", _StubRestClient
+    )
+    monkeypatch.setattr(
+        "photosphere.init.provisioner.BootstrapProvisioner", _StubProvisioner
     )
 
     runner = CliRunner()
@@ -557,7 +562,7 @@ def test_google_rest_client_overrides_adc_quota_project_and_retries_propagation(
         lambda scopes: (_FakeAdcCreds("staging-255"), "staging-255"),
     )
     monkeypatch.setattr(
-        "photosphere.init.rest_client.AuthorizedSession", _FakeAuthSession
+        "photosphere.storage.rest_client.AuthorizedSession", _FakeAuthSession
     )
 
     GoogleRestClient("target-project")
@@ -661,3 +666,55 @@ def test_request_json_still_raises_on_invalid_json_for_2xx() -> None:
     client = GoogleRestClient("proj-dev", session=_FakeSession(_handler))
     with pytest.raises(json.JSONDecodeError):
         client.request_json("GET", "https://example.com/resource")
+
+
+def test_init_fast_path_corrupt_config_and_missing_creds_are_click_errors(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    bad_cfg = tmp_path / "bad.json"
+    bad_cfg.write_text("{corrupt", encoding="utf-8")
+
+    runner = CliRunner()
+    res_bad = runner.invoke(cli, ["--config-file", str(bad_cfg), "init"])
+    assert res_bad.exit_code != 0
+    assert res_bad.exception is not None
+    assert "Invalid configuration" in res_bad.output
+
+    from photosphere.storage.gcs_client import StorageSyncError
+
+    def _raise_creds(*_args: Any, **_kwargs: Any) -> Any:
+        raise StorageSyncError("No valid GCP credentials found.")
+
+    monkeypatch.setattr(
+        "photosphere.storage.rest_client.GoogleRestClient", _raise_creds
+    )
+    monkeypatch.setattr("photosphere.cli_context.is_interactive_tty", lambda: True)
+    res_creds = runner.invoke(
+        cli,
+        [
+            "--config-file",
+            str(tmp_path / "new.json"),
+            "init",
+            "--project-id",
+            "p",
+            "--data-bucket",
+            "d",
+            "--non-interactive",
+        ],
+    )
+    assert res_creds.exit_code != 0
+    assert "Do you want to continue with profile" not in res_creds.output
+    assert "No valid GCP credentials found." in res_creds.output
+
+
+def test_poll_lro_timeout_raises_rest_api_error_504() -> None:
+    def _handler(_call: dict[str, Any]) -> _FakeResponse:
+        return _FakeResponse(200, {"done": False})
+
+    client = GoogleRestClient("proj-dev", session=_FakeSession(_handler))
+    with pytest.raises(RestApiError) as exc_info:
+        client.poll_lro(
+            "https://example.com/ops/1", timeout_seconds=0.0, interval_seconds=0.0
+        )
+    assert exc_info.value.status_code == 504
+    assert exc_info.value.reason == "DEADLINE_EXCEEDED"

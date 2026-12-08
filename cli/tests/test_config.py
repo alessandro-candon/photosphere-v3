@@ -12,6 +12,7 @@ from photosphere.config import (
     PhotosphereSettings,
     discover_profiles,
     normalize_profile_name,
+    resolve_init_target_config_path,
     resolve_photosphere_config_path,
 )
 
@@ -45,9 +46,13 @@ def test_default_cache_dir_uses_home_photosphere_cache(
     monkeypatch.setenv("PHOTOSPHERE_AI_DTYPE", "bfloat16")
     overridden = PhotosphereSettings()
     assert overridden.cache_dir == custom_cache
-    assert overridden.models_dir == custom_cache
+    assert overridden.models_dir == Path.home() / ".photosphere" / "cache"
     assert overridden.ai_offline is True
     assert overridden.ai_dtype == "bfloat16"
+
+    custom_models = tmp_path / "custom-models"
+    monkeypatch.setenv("PHOTOSPHERE_MODELS_DIR", str(custom_models))
+    assert PhotosphereSettings().models_dir == custom_models
 
 
 def test_require_runtime_config_missing_and_invalid(
@@ -66,11 +71,36 @@ def test_require_runtime_config_missing_and_invalid(
     with pytest.raises(ConfigFileError, match="Missing required section 'gcp'"):
         PhotosphereSettings.require_runtime_config(config_path=bad_cfg)
 
+    null_section_cfg = tmp_path / "null_section.json"
+    null_section_cfg.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "gcp": None,
+                "storage": {},
+                "firebase": {},
+                "auth": {},
+                "pipeline": {},
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ConfigFileError, match="Invalid photosphere.config.json"):
+        PhotosphereSettings.require_runtime_config(config_path=null_section_cfg)
+
+    # Direct PhotosphereSettings(profile=...) must never parse disk JSON or fail
+    # even when PHOTOSPHERE_CONFIG_PATH points to a missing file.
+    monkeypatch.setenv("PHOTOSPHERE_CONFIG_PATH", str(tmp_path / "missing.json"))
+    direct = PhotosphereSettings(profile="work")
+    assert direct.gcp_project_id is None
+    assert direct.profile == "work"
+    monkeypatch.delenv("PHOTOSPHERE_CONFIG_PATH", raising=False)
+
     with pytest.raises(ConfigFileError, match="Config file not found"):
         resolve_photosphere_config_path(tmp_path / "missing.json")
 
 
-def test_require_runtime_config_reads_explicit_and_home_fallback(
+def test_legacy_home_config_ignored_and_init_targets_profile_dir(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.delenv("STORAGE_EMULATOR_HOST", raising=False)
@@ -78,14 +108,45 @@ def test_require_runtime_config_reads_explicit_and_home_fallback(
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     monkeypatch.chdir(tmp_path)
 
-    home_cfg_dir = tmp_path / ".photosphere"
-    home_cfg_dir.mkdir(parents=True)
-    home_cfg = home_cfg_dir / "photosphere.config.json"
-    home_cfg.write_text(
+    # Legacy ~/.photosphere/photosphere.config.json is no longer discovered.
+    legacy_dir = tmp_path / ".photosphere"
+    legacy_dir.mkdir(parents=True)
+    (legacy_dir / "photosphere.config.json").write_text(
         json.dumps(
             {
                 "version": 1,
-                "gcp": {"project_id": "home-proj", "location": "europe-west1"},
+                "gcp": {"project_id": "legacy-proj", "location": "europe-west1"},
+                "storage": {
+                    "media_bucket": "m-bkt",
+                    "media_storage_class": "ARCHIVE",
+                    "data_bucket": "d-bkt",
+                    "data_storage_class": "STANDARD",
+                },
+                "firebase": {},
+                "auth": {},
+                "pipeline": {"default_lang": "en", "target_lang": "fr"},
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert resolve_photosphere_config_path() is None
+    assert (
+        resolve_init_target_config_path(profile="default")
+        == (
+            tmp_path
+            / ".photosphere"
+            / "profiles"
+            / "default"
+            / "photosphere.config.json"
+        ).resolve()
+    )
+
+    # CWD config is still a read fallback for default profile.
+    (tmp_path / "photosphere.config.json").write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "gcp": {"project_id": "cwd-proj", "location": "europe-west1"},
                 "storage": {
                     "media_bucket": "m-bkt",
                     "media_storage_class": "ARCHIVE",
@@ -100,7 +161,7 @@ def test_require_runtime_config_reads_explicit_and_home_fallback(
         encoding="utf-8",
     )
     loaded = PhotosphereSettings.require_runtime_config()
-    assert loaded.gcp_project_id == "home-proj"
+    assert loaded.gcp_project_id == "cwd-proj"
     assert loaded.target_lang == "fr"
 
 
@@ -150,8 +211,7 @@ def test_profile_isolation_shared_models_and_emulator_safety(
     assert work_settings.cache_dir == work_dir / "cache"
     assert work_settings.skipped_dir == work_dir / "skipped"
     assert (
-        work_settings.checkpoint_path
-        == work_dir / "cache" / "ingest_checkpoint.ndjson"
+        work_settings.checkpoint_path == work_dir / "cache" / "ingest_checkpoint.ndjson"
     )
     assert default_settings.models_dir == tmp_path / ".photosphere" / "cache"
     assert work_settings.models_dir == default_settings.models_dir
@@ -196,10 +256,9 @@ def test_discover_profiles_handles_empty_fallbacks_and_corrupt_configs(
             }
         )
 
-    # Fallback default config in ~/.photosphere/photosphere.config.json
-    home_cfg = tmp_path / ".photosphere" / "photosphere.config.json"
-    home_cfg.parent.mkdir(parents=True)
-    home_cfg.write_text(_valid_cfg("fallback-proj"), encoding="utf-8")
+    # CWD config in parent/cwd is a read fallback for default profile
+    cwd_cfg = tmp_path / "photosphere.config.json"
+    cwd_cfg.write_text(_valid_cfg("fallback-proj"), encoding="utf-8")
 
     profiles_dir = tmp_path / ".photosphere" / "profiles"
     profiles_dir.mkdir(parents=True)
@@ -252,7 +311,7 @@ def test_discover_profiles_handles_empty_fallbacks_and_corrupt_configs(
     assert by_name["default"].display_name == "DEFAULT"
     assert by_name["default"].status == "ok"
     assert by_name["default"].gcp_project_id == "fallback-proj"
-    assert by_name["default"].config_path == home_cfg.resolve()
+    assert by_name["default"].config_path == cwd_cfg.resolve()
 
     assert by_name["work"].status == "ok"
     assert by_name["work"].gcp_project_id == "work-proj"

@@ -1,11 +1,10 @@
-"""Google Auth REST client with LRO polling and interactive console fallback."""
+"""Google Auth REST client with LRO polling and Service Usage helpers."""
 
 from __future__ import annotations
 
 import json
-import sys
 import time
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -13,8 +12,7 @@ from google.auth.credentials import CredentialsWithQuotaProject
 from google.auth.transport.requests import AuthorizedSession
 from requests import Response
 
-from photosphere.init.models import BootstrapConfigError
-from photosphere.storage.gcs_client import StorageSyncError, resolve_credentials_source
+from photosphere.storage.gcs_client import resolve_credentials_source
 
 CLOUD_PLATFORM_SCOPES = ["https://www.googleapis.com/auth/cloud-platform"]
 
@@ -54,23 +52,6 @@ def _parse_error_details(response: Response) -> tuple[str, str]:
     return reason, message
 
 
-def prompt_console_step(
-    url: str,
-    instruction: str,
-    *,
-    non_interactive: bool = False,
-) -> None:
-    """Pause for a manual browser step in the Firebase Console and wait for Enter."""
-    if non_interactive or not sys.stdin.isatty():
-        raise BootstrapConfigError(
-            f"Manual action required in Firebase Console ({url}): {instruction}"
-        )
-    print(
-        f"\nAction required in Firebase Console:\n  URL: {url}\n  Step: {instruction}"
-    )
-    input("Press Enter once completed...")
-
-
 class GoogleRestClient:
     """Minimal authenticated REST client for GCP and Firebase APIs."""
 
@@ -89,14 +70,11 @@ class GoogleRestClient:
         if session is not None:
             self._session = session
         else:
-            try:
-                _, creds = resolve_credentials_source(
-                    credentials_path,
-                    scopes=CLOUD_PLATFORM_SCOPES,
-                    allow_emulator=False,
-                )
-            except StorageSyncError as exc:
-                raise BootstrapConfigError(str(exc)) from exc
+            _, creds = resolve_credentials_source(
+                credentials_path,
+                scopes=CLOUD_PLATFORM_SCOPES,
+                allow_emulator=False,
+            )
             if isinstance(creds, CredentialsWithQuotaProject):
                 self._no_quota_creds = creds.with_quota_project(None)
                 creds = creds.with_quota_project(project_id)
@@ -245,7 +223,24 @@ class GoogleRestClient:
                 response_obj = data.get("response")
                 return response_obj if isinstance(response_obj, dict) else data
             if time.monotonic() >= deadline:
-                raise BootstrapConfigError(
-                    f"Timed out waiting for operation {operation_url}"
+                raise RestApiError(
+                    504,
+                    f"Timed out waiting for operation {operation_url}",
+                    reason="DEADLINE_EXCEEDED",
                 )
             time.sleep(interval_seconds)
+
+    def enable_services(self, project_id: str, service_ids: Sequence[str]) -> None:
+        """Batch-enable GCP APIs via Service Usage and wait for LRO completion."""
+        url = (
+            f"https://serviceusage.googleapis.com/v1/projects/{project_id}"
+            "/services:batchEnable"
+        )
+        _, data = self.request_json(
+            "POST",
+            url,
+            json_body={"serviceIds": list(service_ids)},
+            retry_without_quota_header=True,
+        )
+        if not data.get("done") and data.get("name"):
+            self.poll_lro(f"https://serviceusage.googleapis.com/v1/{data['name']}")

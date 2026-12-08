@@ -8,8 +8,9 @@ from typing import Any
 import pytest
 
 from photosphere import progress as progress_mod
-from photosphere.ai.translator import EasyNMTTranslator, KeyValueStore
+from photosphere.ai.translator import OpusMTTranslator
 from photosphere.progress import TqdmPrintLogger, tqdm_progress, truncate_label
+from photosphere.storage.kv_store import KeyValueStore
 
 
 def test_truncate_label_keeps_short_and_truncates_long() -> None:
@@ -72,7 +73,7 @@ def test_translator_progress_tracks_only_missing_entries(
     it_store = KeyValueStore(tmp_path / "it_labels.json")
     it_store.store = {"0": "gatto"}
 
-    translator = EasyNMTTranslator(
+    translator = OpusMTTranslator(
         tmp_path / "cache", translator_fn=lambda text, lang: f"{lang}:{text}"
     )
     count = translator.translate_missing_entries(

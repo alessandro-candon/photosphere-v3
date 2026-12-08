@@ -9,14 +9,24 @@ from pathlib import Path
 from typing import Any
 
 import imagehash
-from PIL import ExifTags, Image, ImageOps, UnidentifiedImageError
-from pillow_heif import register_heif_opener
+from PIL import Image, ImageOps, UnidentifiedImageError
+from PIL.ExifTags import TAGS as EXIF_TAGS
 
 from photosphere.media.base import MediaDecodeError, MediaMetadata, compute_sha1
 from photosphere.media.gps import dms_to_decimal
 from photosphere.models.database import FileType
 
-register_heif_opener()
+_HEIF_REGISTERED = False
+
+
+def _ensure_heif_registered() -> None:
+    global _HEIF_REGISTERED
+    if not _HEIF_REGISTERED:
+        from pillow_heif import register_heif_opener
+
+        register_heif_opener()
+        _HEIF_REGISTERED = True
+
 
 THUMBNAIL_PIXEL_SIZE = 280
 THUMBNAIL_JPEG_QUALITY = 75
@@ -43,6 +53,7 @@ def create_jpeg_thumbnail_from_pil(
 
 def load_capped_rgb_image(image_path: Path, max_size: int = 1024) -> Image.Image:
     """Open an image with EXIF orientation applied, convert to RGB, and cap max edge."""
+    _ensure_heif_registered()
     with Image.open(image_path) as opened:
         oriented = ImageOps.exif_transpose(opened)
         rgb = oriented.convert("RGB") if oriented.mode != "RGB" else oriented.copy()
@@ -98,7 +109,12 @@ def _extract_gps_pair(gps_info: object) -> tuple[float | None, float | None]:
         lon = dms_to_decimal(lon_dms[0], lon_dms[1], lon_dms[2], str(gps_info[3]))
     except (TypeError, ValueError, IndexError, ZeroDivisionError):
         return None, None
-    if math.isnan(lat) or math.isnan(lon):
+    if not (
+        math.isfinite(lat)
+        and math.isfinite(lon)
+        and -90.0 <= lat <= 90.0
+        and -180.0 <= lon <= 180.0
+    ):
         return None, None
     return lat, lon
 
@@ -116,7 +132,7 @@ def _extract_exif_metadata(
     lon: float | None = None
 
     for tag_id, value in exif_raw.items():
-        tag = ExifTags.TAGS.get(tag_id, tag_id)
+        tag = EXIF_TAGS.get(tag_id, tag_id)
         if tag == "DateTimeOriginal":
             created_at = _parse_exif_datetime(value) or created_at
         elif tag == "DateTime":
@@ -154,6 +170,7 @@ class ImageProcessor:
         ai_image: Image.Image | None = None
 
         try:
+            _ensure_heif_registered()
             with Image.open(image_path) as opened:
                 created_at, lat, lon = (
                     _extract_exif_metadata(opened)
@@ -205,21 +222,3 @@ class ImageProcessor:
             thumbnail_path=thumb_path,
         )
         return metadata, ai_image
-
-    def process(
-        self,
-        image_path: Path,
-        thumbnail_dir: Path,
-        *,
-        sha1: str | None = None,
-    ) -> MediaMetadata:
-        """Process an image file and generate its local thumbnail."""
-        metadata, _ = self.process_for_ingest(
-            image_path,
-            thumbnail_dir,
-            sha1=sha1,
-            generate_thumbnail=True,
-            extract_exif=True,
-            ai_max_image_size=None,
-        )
-        return metadata

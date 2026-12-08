@@ -2,23 +2,24 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 import structlog
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from photosphere.config import PhotosphereSettings
 from photosphere.models.database import (
+    ALBUMS_DB_FILENAME,
+    DELETED_DB_FILENAME,
+    MEDIA_DB_FILENAME,
     AlbumRecord,
     DeletedDatabase,
     MediaDatabase,
     MediaRecord,
+    parse_gs_uri,
 )
 from photosphere.pipeline.common import (
-    ALBUMS_DB_FILENAME,
-    DELETED_DB_FILENAME,
-    MEDIA_DB_FILENAME,
     load_remote_media_db,
+    serialize_media_db,
+    verify_buckets,
 )
 from photosphere.progress import tqdm_progress, truncate_label
 from photosphere.storage.gcs_client import (
@@ -52,15 +53,11 @@ class ReconcileSummary(BaseModel):
     planned_deletions: list[PlannedDeletion] = Field(default_factory=list)
 
 
-def _parse_gs_uri(uri: str) -> tuple[str, str]:
-    """Parse a gs://<bucket>/<object> URI into (bucket_name, object_name)."""
-    if not uri.startswith("gs://"):
-        raise StorageSyncError(f"Invalid GCS URI: {uri!r}")
-    without_scheme = uri[5:]
-    bucket, sep, obj = without_scheme.partition("/")
-    if not sep or not bucket or not obj:
-        raise StorageSyncError(f"Invalid GCS URI: {uri!r}")
-    return bucket, obj
+def _parse_gs_uri_or_raise(uri: str) -> tuple[str, str]:
+    try:
+        return parse_gs_uri(uri)
+    except ValueError as exc:
+        raise StorageSyncError(str(exc)) from exc
 
 
 def _deduplicate_preserving_order(hashes: list[str]) -> list[str]:
@@ -115,12 +112,12 @@ class ReconcileDeletionsPipeline:
                 summary.deleted_thumbnail_blobs += 1
             return
 
-        src_bkt, src_key = _parse_gs_uri(rec.source_bucket_uri)
+        src_bkt, src_key = _parse_gs_uri_or_raise(rec.source_bucket_uri)
         if self.gcs.delete_blob(src_bkt, src_key, ignore_missing=True):
             summary.deleted_source_blobs += 1
 
         if rec.thumbnail_bucket_uri is not None:
-            th_bkt, th_key = _parse_gs_uri(rec.thumbnail_bucket_uri)
+            th_bkt, th_key = _parse_gs_uri_or_raise(rec.thumbnail_bucket_uri)
             if self.gcs.delete_blob(th_bkt, th_key, ignore_missing=True):
                 summary.deleted_thumbnail_blobs += 1
 
@@ -170,9 +167,7 @@ class ReconcileDeletionsPipeline:
         summary: ReconcileSummary,
     ) -> None:
         if summary.deleted_media_records > 0:
-            serialized_db: dict[str, Any] = {
-                sha1: rec.model_dump(mode="json") for sha1, rec in db_records.items()
-            }
+            serialized_db = serialize_media_db(db_records)
             MediaDatabase.model_validate(serialized_db)
             self.gcs.upload_json_atomic(
                 self.settings.data_bucket,
@@ -199,18 +194,20 @@ class ReconcileDeletionsPipeline:
         show_progress: bool = True,
     ) -> ReconcileSummary:
         """Delete GCS media/thumbnail blobs and prune DBs for marked hashes."""
-        self.gcs.verify_bucket_classes(
-            self.settings.media_bucket,
-            self.settings.data_bucket,
-            expected_media_class=self.settings.media_storage_class,
-            expected_data_class=self.settings.data_storage_class,
-            strict=not dry_run,
-        )
+        verify_buckets(self.gcs, self.settings, strict=not dry_run)
 
         deleted_raw, deleted_gen = self.gcs.download_json(
             self.settings.data_bucket, DELETED_DB_FILENAME, init_db=True
         )
-        deleted_db = DeletedDatabase.model_validate(deleted_raw or [])
+        try:
+            deleted_db = DeletedDatabase.model_validate(
+                [] if deleted_raw is None else deleted_raw
+            )
+        except (ValidationError, TypeError) as exc:
+            raise StorageSyncError(
+                f"Invalid {DELETED_DB_FILENAME} in "
+                f"gs://{self.settings.data_bucket}: {exc}"
+            ) from exc
         target_hashes = _deduplicate_preserving_order(list(deleted_db.root))
 
         summary = ReconcileSummary(dry_run=dry_run, requested=len(target_hashes))
@@ -218,11 +215,24 @@ class ReconcileDeletionsPipeline:
             logger.info("reconcile_deletions_finished", **summary.model_dump())
             return summary
 
-        db_records, db_gen = load_remote_media_db(self.gcs, self.settings, init_db=True)
+        db_records, db_gen = load_remote_media_db(
+            self.gcs, self.settings, init_db=False
+        )
         albums_raw, albums_gen = self.gcs.download_json(
             self.settings.data_bucket, ALBUMS_DB_FILENAME, init_db=True
         )
-        albums = [AlbumRecord.model_validate(item) for item in (albums_raw or [])]
+        try:
+            if albums_raw is not None and not isinstance(albums_raw, list):
+                raise TypeError(
+                    f"Expected JSON array in {ALBUMS_DB_FILENAME}, "
+                    f"got {type(albums_raw).__name__}."
+                )
+            albums = [AlbumRecord.model_validate(item) for item in (albums_raw or [])]
+        except (ValidationError, TypeError) as exc:
+            raise StorageSyncError(
+                f"Invalid {ALBUMS_DB_FILENAME} in "
+                f"gs://{self.settings.data_bucket}: {exc}"
+            ) from exc
 
         reconciled_set: set[str] = set()
         with tqdm_progress(

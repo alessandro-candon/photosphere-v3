@@ -1,4 +1,4 @@
-"""Unit tests for photosphere.ai.translator."""
+"""Unit tests for photosphere.ai.translator and photosphere.storage.kv_store."""
 
 from __future__ import annotations
 
@@ -8,12 +8,14 @@ from types import ModuleType, SimpleNamespace
 from typing import Any
 
 import pytest
+from pydantic import ValidationError
 
 from photosphere.ai.protocol import AINotConfiguredError
-from photosphere.ai.translator import EasyNMTTranslator, KeyValueStore, translate_text
+from photosphere.ai.translator import OpusMTTranslator, translate_text
+from photosphere.storage.kv_store import KeyValueStore
 
 
-def test_key_value_store_o1_index_from_mapping_and_load_file(tmp_path: Path) -> None:
+def test_key_value_store_o1_index_and_from_mapping(tmp_path: Path) -> None:
     db_path = tmp_path / "en_labels.json"
     store = KeyValueStore(db_path)
     idx0 = store.add_unique_value("dog")
@@ -24,12 +26,7 @@ def test_key_value_store_o1_index_from_mapping_and_load_file(tmp_path: Path) -> 
     assert store.add_unique_value("river") == 5
     assert store.next_index == 6
     store.flush_to_disk()
-
-    reloaded = KeyValueStore(db_path)
-    reloaded.load_file()
-    assert reloaded.add_unique_value("dog") == 0
-    assert reloaded.add_unique_value("river") == 5
-    assert reloaded.add_unique_value("forest") == 6
+    assert db_path.exists()
 
     mapped = KeyValueStore.from_mapping(
         tmp_path / "mapped.json", {"0": "alpha", "2": "beta"}, flush=True
@@ -37,6 +34,11 @@ def test_key_value_store_o1_index_from_mapping_and_load_file(tmp_path: Path) -> 
     assert mapped.db_path.exists()
     assert mapped.add_unique_value("beta") == 2
     assert mapped.add_unique_value("gamma") == 3
+
+    with pytest.raises(ValidationError):
+        KeyValueStore.from_mapping(tmp_path / "bad.json", {"-1": "x"})
+    with pytest.raises(ValidationError):
+        KeyValueStore.from_mapping(tmp_path / "empty.json", {"0": ""})
 
 
 def test_translate_text_cleans_meta_notes() -> None:
@@ -55,7 +57,7 @@ def test_translate_text_cleans_meta_notes() -> None:
     assert cleaned_trailing == "Milano"
 
 
-def test_translator_offline_flag_and_error_wrapping(
+def test_translator_offline_flag_error_wrapping_and_release(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     fake_torch = ModuleType("torch")
@@ -79,11 +81,15 @@ def test_translator_offline_flag_and_error_wrapping(
     monkeypatch.setitem(sys.modules, "torch", fake_torch)
     monkeypatch.setitem(sys.modules, "transformers", fake_transformers)
 
-    translator = EasyNMTTranslator(tmp_path / "easynmt", offline=True)
+    translator = OpusMTTranslator(tmp_path / "opus_mt", device="cpu", offline=True)
     with pytest.raises(AINotConfiguredError, match="Offline mode is enabled"):
         translator.prefetch("it")
     assert seen["model_id"] == "Helsinki-NLP/opus-mt-en-it"
     assert seen["kwargs"]["local_files_only"] is True
+
+    translator._models["it"] = ("tok", "mod", fake_torch, "cpu")  # noqa: SLF001
+    translator.release()
+    assert translator._models == {}  # noqa: SLF001
 
 
 def test_key_value_store_index_consistency_across_all_mutations(tmp_path: Path) -> None:
@@ -98,11 +104,6 @@ def test_key_value_store_index_consistency_across_all_mutations(tmp_path: Path) 
     assert_synced(store)
     store.set_value_at_index(10, "mountain")
     assert_synced(store)
-    store.flush_to_disk()
-
-    reloaded = KeyValueStore(tmp_path / "labels.json")
-    reloaded.load_file()
-    assert_synced(reloaded)
 
     mapped = KeyValueStore.from_mapping(
         tmp_path / "mapped.json", {"0": "a", "3": "b"}, flush=False

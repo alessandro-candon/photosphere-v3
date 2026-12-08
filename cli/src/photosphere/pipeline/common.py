@@ -3,27 +3,84 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from photosphere.ai.protocol import AIProvider, load_optional_ai_provider
-from photosphere.ai.translator import EasyNMTTranslator, KeyValueStore
+from pydantic import BaseModel, ValidationError
+
 from photosphere.config import PhotosphereSettings
-from photosphere.models.database import MediaDatabase, MediaRecord
-from photosphere.storage.gcs_client import GCSStorageClient
+from photosphere.models.database import (
+    ALBUMS_DB_FILENAME,
+    CAPTIONS_DB_SUFFIX,
+    DELETED_DB_FILENAME,
+    LABELS_DB_SUFFIX,
+    MEDIA_DB_FILENAME,
+    MediaDatabase,
+    MediaRecord,
+)
+from photosphere.storage.gcs_client import GCSStorageClient, StorageSyncError
+from photosphere.storage.kv_store import KeyValueStore
 
-MEDIA_DB_FILENAME = "photosphere_database_cloud.json"
-LABELS_DB_SUFFIX = "photosphere_image_labelling_database_cloud.json"
-CAPTIONS_DB_SUFFIX = "photosphere_image_caption_database_cloud.json"
-ALBUMS_DB_FILENAME = "photosphere_albums.json"
-DELETED_DB_FILENAME = "photosphere_deleted.json"
+if TYPE_CHECKING:
+    from photosphere.ai.protocol import AIProvider
+    from photosphere.ai.translator import OpusMTTranslator
+
+__all__ = [
+    "ALBUMS_DB_FILENAME",
+    "CAPTIONS_DB_SUFFIX",
+    "DELETED_DB_FILENAME",
+    "LABELS_DB_SUFFIX",
+    "MEDIA_DB_FILENAME",
+    "TranslateSummary",
+    "commit_media_and_english_dbs",
+    "create_ai_provider",
+    "load_remote_kv_store",
+    "load_remote_media_db",
+    "serialize_media_db",
+    "sync_target_language_dictionaries",
+    "verify_buckets",
+]
+
+
+class TranslateSummary(BaseModel):
+    """Summary returned by sync_target_language_dictionaries()."""
+
+    target_lang: str
+    labels_translated: int = 0
+    captions_translated: int = 0
+    total_translated: int = 0
+
+
+def verify_buckets(
+    gcs: GCSStorageClient,
+    settings: PhotosphereSettings,
+    *,
+    strict: bool = True,
+) -> None:
+    """Verify configured media and data GCS buckets match expected storage classes."""
+    gcs.verify_bucket_classes(
+        settings.media_bucket,
+        settings.data_bucket,
+        expected_media_class=settings.media_storage_class,
+        expected_data_class=settings.data_storage_class,
+        strict=strict,
+    )
+
+
+def serialize_media_db(db_records: dict[str, MediaRecord]) -> dict[str, Any]:
+    """Serialize MediaRecord mapping into JSON-ready dict."""
+    return {sha1: rec.model_dump(mode="json") for sha1, rec in db_records.items()}
 
 
 def create_ai_provider(
     settings: PhotosphereSettings,
     *,
-    loader: Callable[..., AIProvider] = load_optional_ai_provider,
+    loader: Callable[..., AIProvider] | None = None,
 ) -> AIProvider:
     """Instantiate the configured vision AI provider from runtime settings."""
+    if loader is None:
+        from photosphere.ai.protocol import load_optional_ai_provider
+
+        loader = load_optional_ai_provider
     return loader(
         settings.device,
         dtype=settings.ai_dtype,
@@ -49,7 +106,12 @@ def load_remote_media_db(
     )
     if raw_db is None:
         return {}, generation
-    validated = MediaDatabase.model_validate(raw_db)
+    try:
+        validated = MediaDatabase.model_validate(raw_db)
+    except (ValidationError, TypeError) as exc:
+        raise StorageSyncError(
+            f"Invalid {MEDIA_DB_FILENAME} in gs://{settings.data_bucket}: {exc}"
+        ) from exc
     return dict(validated.root), generation
 
 
@@ -66,8 +128,18 @@ def load_remote_kv_store(
     raw, gen = gcs.download_json(
         settings.data_bucket, object_name, init_db=allow_missing
     )
-    mapping = raw if isinstance(raw, dict) else None
-    store = KeyValueStore.from_mapping(local_path, mapping, flush=flush)
+    if raw is not None and not isinstance(raw, dict):
+        raise StorageSyncError(
+            f"Expected JSON object in gs://{settings.data_bucket}/{object_name}, "
+            f"got {type(raw).__name__}."
+        )
+    try:
+        store = KeyValueStore.from_mapping(local_path, raw, flush=flush)
+    except (ValidationError, ValueError, TypeError) as exc:
+        raise StorageSyncError(
+            f"Invalid dictionary schema in "
+            f"gs://{settings.data_bucket}/{object_name}: {exc}"
+        ) from exc
     return store, gen
 
 
@@ -82,9 +154,7 @@ def commit_media_and_english_dbs(
     en_captions_gen: int | None,
 ) -> tuple[int | None, int | None, int | None]:
     """Flush en_* dictionaries, validate media_db, and upload atomically to GCS."""
-    serialized_db: dict[str, Any] = {
-        sha1: rec.model_dump(mode="json") for sha1, rec in db_records.items()
-    }
+    serialized_db = serialize_media_db(db_records)
     MediaDatabase.model_validate(serialized_db)
     en_labels.flush_to_disk()
     en_captions.flush_to_disk()
@@ -109,57 +179,120 @@ def commit_media_and_english_dbs(
     return new_db_gen, new_labels_gen, new_captions_gen
 
 
+def _translate_store(
+    active_translator: Any,
+    source_store: KeyValueStore,
+    target_store: KeyValueStore,
+    lang: str,
+    *,
+    show_progress: bool,
+) -> int:
+    from photosphere.ai.translator import OpusMTTranslator
+
+    if isinstance(active_translator, OpusMTTranslator):
+        return active_translator.translate_missing_entries(
+            source_store, target_store, lang, show_progress=show_progress
+        )
+    return int(
+        active_translator.translate_missing_entries(source_store, target_store, lang)
+    )
+
+
 def sync_target_language_dictionaries(
     gcs: GCSStorageClient,
     settings: PhotosphereSettings,
-    en_labels: KeyValueStore,
-    en_captions: KeyValueStore,
+    en_labels: KeyValueStore | None = None,
+    en_captions: KeyValueStore | None = None,
     *,
-    translator: EasyNMTTranslator | None = None,
+    translator: OpusMTTranslator | Any | None = None,
     target_lang: str | None = None,
+    verify_bucket_classes: bool | None = None,
     show_progress: bool = True,
-) -> int:
+) -> TranslateSummary:
     """Translate missing en_ label/caption entries into target_lang and upload."""
-    lang = target_lang or settings.target_lang
-    active_translator = translator or EasyNMTTranslator(
-        settings.models_dir / "easynmt",
-        offline=settings.ai_offline,
-    )
-    tgt_labels, tgt_l_gen = load_remote_kv_store(
-        gcs, settings, f"{lang}_{LABELS_DB_SUFFIX}", allow_missing=True
-    )
-    tgt_captions, tgt_c_gen = load_remote_kv_store(
-        gcs, settings, f"{lang}_{CAPTIONS_DB_SUFFIX}", allow_missing=True
-    )
+    raw_lang = target_lang if target_lang is not None else settings.target_lang
+    lang = raw_lang.strip().lower()
+    if not lang:
+        raise ValueError("target_lang must be a non-empty language code.")
 
-    translated_count = 0
-    if isinstance(active_translator, EasyNMTTranslator):
-        translated_count += active_translator.translate_missing_entries(
-            en_labels, tgt_labels, lang, show_progress=show_progress
+    should_verify = (
+        (en_labels is None or en_captions is None)
+        if verify_bucket_classes is None
+        else verify_bucket_classes
+    )
+    if should_verify:
+        verify_buckets(gcs, settings)
+
+    if lang == "en":
+        return TranslateSummary(target_lang="en")
+
+    if en_labels is None:
+        en_labels, _ = load_remote_kv_store(
+            gcs, settings, f"en_{LABELS_DB_SUFFIX}", allow_missing=False
         )
-        translated_count += active_translator.translate_missing_entries(
-            en_captions, tgt_captions, lang, show_progress=show_progress
+    if en_captions is None:
+        en_captions, _ = load_remote_kv_store(
+            gcs, settings, f"en_{CAPTIONS_DB_SUFFIX}", allow_missing=False
+        )
+
+    owns_translator = translator is None
+    if owns_translator:
+        from photosphere.ai.translator import OpusMTTranslator
+
+        active_translator: Any = OpusMTTranslator(
+            settings.models_dir / "opus_mt",
+            device=settings.device,
+            offline=settings.ai_offline,
         )
     else:
-        translated_count += active_translator.translate_missing_entries(
-            en_labels, tgt_labels, lang
+        active_translator = translator
+
+    try:
+        tgt_labels, tgt_l_gen = load_remote_kv_store(
+            gcs, settings, f"{lang}_{LABELS_DB_SUFFIX}", allow_missing=True
         )
-        translated_count += active_translator.translate_missing_entries(
-            en_captions, tgt_captions, lang
+        tgt_captions, tgt_c_gen = load_remote_kv_store(
+            gcs, settings, f"{lang}_{CAPTIONS_DB_SUFFIX}", allow_missing=True
         )
 
-    tgt_labels.flush_to_disk()
-    tgt_captions.flush_to_disk()
-    gcs.upload_json_atomic(
-        settings.data_bucket,
-        f"{lang}_{LABELS_DB_SUFFIX}",
-        tgt_labels.store,
-        if_generation_match=tgt_l_gen if tgt_l_gen is not None else 0,
+        labels_count = _translate_store(
+            active_translator,
+            en_labels,
+            tgt_labels,
+            lang,
+            show_progress=show_progress,
+        )
+        captions_count = _translate_store(
+            active_translator,
+            en_captions,
+            tgt_captions,
+            lang,
+            show_progress=show_progress,
+        )
+
+        tgt_labels.flush_to_disk()
+        tgt_captions.flush_to_disk()
+        gcs.upload_json_atomic(
+            settings.data_bucket,
+            f"{lang}_{LABELS_DB_SUFFIX}",
+            tgt_labels.store,
+            if_generation_match=tgt_l_gen if tgt_l_gen is not None else 0,
+        )
+        gcs.upload_json_atomic(
+            settings.data_bucket,
+            f"{lang}_{CAPTIONS_DB_SUFFIX}",
+            tgt_captions.store,
+            if_generation_match=tgt_c_gen if tgt_c_gen is not None else 0,
+        )
+    finally:
+        if owns_translator:
+            release_fn = getattr(active_translator, "release", None)
+            if callable(release_fn):
+                release_fn()
+
+    return TranslateSummary(
+        target_lang=lang,
+        labels_translated=labels_count,
+        captions_translated=captions_count,
+        total_translated=labels_count + captions_count,
     )
-    gcs.upload_json_atomic(
-        settings.data_bucket,
-        f"{lang}_{CAPTIONS_DB_SUFFIX}",
-        tgt_captions.store,
-        if_generation_match=tgt_c_gen if tgt_c_gen is not None else 0,
-    )
-    return translated_count

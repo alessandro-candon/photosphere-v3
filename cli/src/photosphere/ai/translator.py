@@ -1,22 +1,23 @@
-"""Deterministic KeyValueStore and Opus-MT (transformers) dictionary translator."""
+"""Opus-MT (transformers Marian) dictionary translator with meta-note sanitization."""
 
 from __future__ import annotations
 
+import gc
 import importlib
-import json
 import re
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 from photosphere.ai.protocol import (
     AINotConfiguredError,
     configure_hf_cache_env,
+    empty_device_cache,
     format_hf_load_hint,
     resolve_device,
 )
-from photosphere.models.database import KeyValueDictionary
 from photosphere.progress import tqdm_progress
+from photosphere.storage.kv_store import KeyValueStore
 
 _META_NOTE_MARKERS = (
     "optional",
@@ -33,85 +34,6 @@ _META_NOTE_MARKERS = (
 _LANG_CODE_RE = re.compile(r"\b[a-z]{2}(-[a-z]{2})?\b", re.IGNORECASE)
 _PAREN_INNERMOST_RE = re.compile(r"\([^()]*\)")
 _TRAILING_PUNCT_RE = re.compile(r"[\s\-—:;,.|]+$")
-
-
-class KeyValueStore:
-    """Minified integer-key JSON store with O(1) reverse lookup and atomic flush."""
-
-    def __init__(self, db_path: Path) -> None:
-        self.db_path = db_path
-        self.store: dict[str, str] = {}
-        self.next_index = 0
-        self._value_to_index: dict[str, int] = {}
-
-    def _rebuild_index(self) -> None:
-        self._value_to_index = {}
-        for idx_str, stored in self.store.items():
-            self._value_to_index.setdefault(stored, int(idx_str))
-
-    @classmethod
-    def from_mapping(
-        cls,
-        db_path: Path,
-        raw: Mapping[str, Any] | None,
-        *,
-        flush: bool = False,
-    ) -> KeyValueStore:
-        """Construct a KeyValueStore from an existing mapping and optionally flush."""
-        instance = cls(db_path)
-        if raw:
-            instance.store = {str(k): str(v) for k, v in raw.items()}
-            instance.next_index = max((int(k) for k in instance.store), default=-1) + 1
-            instance._rebuild_index()
-            if flush:
-                instance.flush_to_disk()
-        return instance
-
-    def load_file(self) -> None:
-        """Load dictionary entries from disk when present and valid."""
-        if not self.db_path.exists():
-            self.store = {}
-            self.next_index = 0
-            self._value_to_index = {}
-            return
-        loaded = json.loads(self.db_path.read_text(encoding="utf-8"))
-        validated = KeyValueDictionary.model_validate(loaded)
-        self.store = dict(validated.root)
-        self.next_index = max((int(key) for key in self.store), default=-1) + 1
-        self._rebuild_index()
-
-    def add_unique_value(self, value: str) -> int:
-        """Return existing index for value in O(1) or allocate a sequential key."""
-        existing = self._value_to_index.get(value)
-        if existing is not None:
-            return existing
-        assigned = self.next_index
-        self.store[str(assigned)] = value
-        self._value_to_index[value] = assigned
-        self.next_index += 1
-        return assigned
-
-    def add_unique_multiple_values(self, values: list[str]) -> list[int]:
-        """Insert a list of tag values and return their integer dictionary indexes."""
-        return [self.add_unique_value(item) for item in values]
-
-    def set_value_at_index(self, index: int | str, value: str) -> None:
-        """Set translation entry at an explicit index without altering next_index."""
-        key = str(index)
-        if key not in self.store:
-            self.store[key] = value
-            numeric = int(key)
-            self._value_to_index.setdefault(value, numeric)
-            if numeric >= self.next_index:
-                self.next_index = numeric + 1
-
-    def flush_to_disk(self) -> None:
-        """Atomically write minified JSON dictionary matching v2 format."""
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp_path = self.db_path.with_suffix(".json.tmp")
-        serialized = json.dumps(self.store, separators=(",", ":"), ensure_ascii=False)
-        tmp_path.write_text(serialized, encoding="utf-8")
-        tmp_path.replace(self.db_path)
 
 
 def _should_drop_parenthetical(content: str) -> bool:
@@ -180,7 +102,7 @@ def translate_text(
     return _normalize_whitespace(translated)
 
 
-class EasyNMTTranslator:
+class OpusMTTranslator:
     """Translates missing canonical en_ entries into a target language via Opus-MT."""
 
     def __init__(
@@ -188,10 +110,12 @@ class EasyNMTTranslator:
         cache_dir: Path,
         translator_fn: Callable[[str, str], str] | None = None,
         *,
+        device: str = "auto",
         offline: bool = False,
     ) -> None:
         self.cache_dir = cache_dir
         self._translator_fn = translator_fn
+        self.device = resolve_device(device)
         self.offline = offline
         self._models: dict[str, tuple[Any, Any, Any, str]] = {}
 
@@ -209,7 +133,7 @@ class EasyNMTTranslator:
 
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         model_id = f"Helsinki-NLP/opus-mt-en-{target_lang}"
-        device = resolve_device("auto")
+        device = self.device
         try:
             tokenizer = transformers.MarianTokenizer.from_pretrained(
                 model_id,
@@ -236,8 +160,17 @@ class EasyNMTTranslator:
 
     def prefetch(self, target_lang: str) -> None:
         """Download and verify the Opus-MT translation model for target_lang."""
-        self._load_opus_mt(target_lang)
-        self._models.pop(target_lang, None)
+        try:
+            self._load_opus_mt(target_lang)
+        finally:
+            self.release()
+
+    def release(self) -> None:
+        """Release loaded translation models and free accelerator cache."""
+        if self._models:
+            self._models.clear()
+            gc.collect()
+            empty_device_cache(self.device)
 
     def _translate_opus_mt(self, text: str, target_lang: str) -> str:
         tokenizer, model, torch, device = self._load_opus_mt(target_lang)

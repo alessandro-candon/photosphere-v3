@@ -1,6 +1,23 @@
-"""Database and audit manifest Pydantic models."""
+"""Database, configuration, and audit manifest Pydantic models."""
 
+from photosphere.models.config import (
+    AuthConfig,
+    ConfigMetadata,
+    FirebaseConfig,
+    GcpConfig,
+    PhotosphereConfig,
+    PipelineConfig,
+    StorageConfig,
+    build_config_metadata,
+    load_and_validate_config,
+    write_config_atomic,
+)
 from photosphere.models.database import (
+    ALBUMS_DB_FILENAME,
+    CAPTIONS_DB_SUFFIX,
+    DELETED_DB_FILENAME,
+    LABELS_DB_SUFFIX,
+    MEDIA_DB_FILENAME,
     AlbumRecord,
     DeletedDatabase,
     FileType,
@@ -9,17 +26,32 @@ from photosphere.models.database import (
     MediaRecord,
     SkippedEntry,
     SkippedManifest,
-    validate_against_contract,
+    parse_gs_uri,
 )
 
 __all__ = [
+    "ALBUMS_DB_FILENAME",
     "AlbumRecord",
+    "AuthConfig",
+    "CAPTIONS_DB_SUFFIX",
+    "ConfigMetadata",
+    "DELETED_DB_FILENAME",
     "DeletedDatabase",
     "FileType",
+    "FirebaseConfig",
+    "GcpConfig",
     "KeyValueDictionary",
+    "LABELS_DB_SUFFIX",
+    "MEDIA_DB_FILENAME",
     "MediaDatabase",
     "MediaRecord",
+    "PhotosphereConfig",
+    "PipelineConfig",
     "SkippedEntry",
     "SkippedManifest",
-    "validate_against_contract",
+    "StorageConfig",
+    "build_config_metadata",
+    "load_and_validate_config",
+    "parse_gs_uri",
+    "write_config_atomic",
 ]

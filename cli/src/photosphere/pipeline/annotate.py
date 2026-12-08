@@ -4,19 +4,14 @@ from __future__ import annotations
 
 import tempfile
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import structlog
 from pydantic import BaseModel
 
-from photosphere.ai.protocol import (
-    AIProvider,
-    analyze_with_retry,
-    release_ai_provider,
-)
-from photosphere.ai.translator import EasyNMTTranslator, KeyValueStore
 from photosphere.config import PhotosphereSettings
-from photosphere.dedup.hashing import find_similar_annotated_record
-from photosphere.models.database import FileType, MediaRecord
+from photosphere.dedup.hashing import PerceptualHashIndex
+from photosphere.models.database import FileType, MediaRecord, parse_gs_uri
 from photosphere.pipeline.common import (
     CAPTIONS_DB_SUFFIX,
     LABELS_DB_SUFFIX,
@@ -25,9 +20,15 @@ from photosphere.pipeline.common import (
     load_remote_kv_store,
     load_remote_media_db,
     sync_target_language_dictionaries,
+    verify_buckets,
 )
 from photosphere.progress import tqdm_progress
-from photosphere.storage.gcs_client import GCSStorageClient
+from photosphere.storage.gcs_client import GCSStorageClient, StorageSyncError
+from photosphere.storage.kv_store import KeyValueStore
+
+if TYPE_CHECKING:
+    from photosphere.ai.protocol import AIProvider
+    from photosphere.ai.translator import OpusMTTranslator
 
 logger = structlog.get_logger(__name__)
 
@@ -47,13 +48,8 @@ class AnnotateSummary(BaseModel):
     translated_entries: int = 0
 
 
-def _parse_gs_uri(uri: str) -> tuple[str, str]:
-    if not uri.startswith("gs://"):
-        raise ValueError(f"Expected gs:// URI, got {uri!r}")
-    bucket, _, object_name = uri[5:].partition("/")
-    if not bucket or not object_name:
-        raise ValueError(f"Malformed gs:// URI: {uri!r}")
-    return bucket, object_name
+def _is_fully_annotated(record: MediaRecord) -> bool:
+    return bool(record.label_indexes) and record.caption_index is not None
 
 
 def _needs_annotation(record: MediaRecord, *, include_partial: bool) -> bool:
@@ -70,7 +66,7 @@ class AnnotatePipeline:
         settings: PhotosphereSettings,
         gcs_client: GCSStorageClient,
         ai_provider: AIProvider | None = None,
-        translator: EasyNMTTranslator | None = None,
+        translator: OpusMTTranslator | None = None,
     ) -> None:
         self.settings = settings
         self.gcs = gcs_client
@@ -117,7 +113,7 @@ class AnnotatePipeline:
         local_media_dir: Path | None,
         use_source_bucket: bool,
     ) -> Path | None:
-        _, source_obj = _parse_gs_uri(record.source_bucket_uri)
+        _, source_obj = parse_gs_uri(record.source_bucket_uri)
         if local_media_dir is not None and record.file_type == FileType.IMAGE:
             for candidate in (
                 local_media_dir / source_obj,
@@ -131,11 +127,11 @@ class AnnotatePipeline:
             if use_source_bucket and record.file_type == FileType.IMAGE
             else (record.thumbnail_bucket_uri or record.source_bucket_uri)
         )
-        bucket, obj_name = _parse_gs_uri(target_uri)
+        bucket, obj_name = parse_gs_uri(target_uri)
         dest = temp_dir / f"{record.hash}_{Path(obj_name).name}"
         try:
             return self.gcs.download_blob(bucket, obj_name, dest)
-        except Exception as exc:
+        except (StorageSyncError, OSError, ValueError) as exc:
             logger.warning(
                 "annotate_download_failed",
                 sha1=record.hash,
@@ -157,20 +153,22 @@ class AnnotatePipeline:
             self.translator is None and summary.ai_annotated == 0
         ):
             return
-        summary.translated_entries += sync_target_language_dictionaries(
+        result = sync_target_language_dictionaries(
             self.gcs,
             self.settings,
             en_labels,
             en_captions,
             translator=self.translator,
             target_lang=target_lang,
+            verify_bucket_classes=False,
             show_progress=show_progress,
         )
+        summary.translated_entries += result.total_translated
 
     def _annotate_record(
         self,
         record: MediaRecord,
-        db_records: dict[str, MediaRecord],
+        hash_index: PerceptualHashIndex,
         en_labels: KeyValueStore,
         en_captions: KeyValueStore,
         temp_dir: Path,
@@ -179,14 +177,14 @@ class AnnotatePipeline:
         use_source_bucket: bool,
         summary: AnnotateSummary,
     ) -> bool:
-        similar = find_similar_annotated_record(
-            record.average_hash, db_records.values()
-        )
+        similar = hash_index.find_similar(record.average_hash)
         if similar is not None:
             if not record.label_indexes:
                 record.label_indexes = list(similar.label_indexes)
             if record.caption_index is None:
                 record.caption_index = similar.caption_index
+            if _is_fully_annotated(record):
+                hash_index.add(record)
             summary.reused_annotations += 1
             return True
 
@@ -199,6 +197,8 @@ class AnnotatePipeline:
         if input_path is None:
             summary.skipped_missing_media += 1
             return False
+
+        from photosphere.ai.protocol import analyze_with_retry
 
         provider = self._resolve_ai_provider()
         annotation, retries_used = analyze_with_retry(
@@ -220,6 +220,8 @@ class AnnotatePipeline:
             )
         if record.caption_index is None and annotation.caption:
             record.caption_index = en_captions.add_unique_value(annotation.caption)
+        if _is_fully_annotated(record):
+            hash_index.add(record)
         summary.ai_annotated += 1
         return True
 
@@ -235,13 +237,7 @@ class AnnotatePipeline:
         show_progress: bool = True,
     ) -> AnnotateSummary:
         """Backfill AI labels and captions for unannotated records in GCS."""
-        self.gcs.verify_bucket_classes(
-            self.settings.media_bucket,
-            self.settings.data_bucket,
-            expected_media_class=self.settings.media_storage_class,
-            expected_data_class=self.settings.data_storage_class,
-            strict=not dry_run,
-        )
+        verify_buckets(self.gcs, self.settings, strict=not dry_run)
         db_records, db_gen = load_remote_media_db(
             self.gcs, self.settings, init_db=False
         )
@@ -269,6 +265,9 @@ class AnnotatePipeline:
             logger.info("annotate_finished", **summary.model_dump())
             return summary
 
+        hash_index = PerceptualHashIndex.from_records(
+            r for r in db_records.values() if _is_fully_annotated(r)
+        )
         uncommitted = 0
         with tempfile.TemporaryDirectory(prefix="photosphere_annotate_") as tmp_dir_str:
             temp_dir = Path(tmp_dir_str)
@@ -283,7 +282,7 @@ class AnnotatePipeline:
                     pbar.set_postfix_str(record.hash[:10], refresh=True)
                     updated = self._annotate_record(
                         record,
-                        db_records,
+                        hash_index,
                         en_labels,
                         en_captions,
                         temp_dir,
@@ -322,7 +321,10 @@ class AnnotatePipeline:
                 en_captions_gen,
             )
 
-        release_ai_provider(self.ai_provider)
+        if self.ai_provider is not None:
+            from photosphere.ai.protocol import release_ai_provider
+
+            release_ai_provider(self.ai_provider)
         self._run_translation(
             en_labels, en_captions, summary=summary, show_progress=show_progress
         )

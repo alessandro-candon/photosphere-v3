@@ -18,7 +18,8 @@ from photosphere.deploy.deployer import (
     validate_cloud_run_region,
     validate_service_name,
 )
-from photosphere.init.models import (
+from photosphere.main import cli
+from photosphere.models.config import (
     AuthConfig,
     FirebaseConfig,
     GcpConfig,
@@ -26,8 +27,7 @@ from photosphere.init.models import (
     PipelineConfig,
     StorageConfig,
 )
-from photosphere.init.rest_client import RestApiError
-from photosphere.main import cli
+from photosphere.storage.rest_client import RestApiError
 
 
 def _sample_config(*, location: str = "europe-west8") -> PhotosphereConfig:
@@ -98,6 +98,20 @@ class FakeRestClient:
         if key in self.responses:
             return self.responses[key]
         return {}
+
+    def enable_services(self, project_id: str, service_ids: list[str]) -> None:
+        url = (
+            f"https://serviceusage.googleapis.com/v1/projects/{project_id}"
+            "/services:batchEnable"
+        )
+        _, data = self.request_json(
+            "POST",
+            url,
+            json_body={"serviceIds": list(service_ids)},
+            retry_without_quota_header=True,
+        )
+        if not data.get("done") and data.get("name"):
+            self.poll_lro(f"https://serviceusage.googleapis.com/v1/{data['name']}")
 
 
 def test_first_deploy_creates_service_sets_iam_and_adds_auth_domain() -> None:
@@ -329,7 +343,7 @@ def test_cli_deploy_dry_run_redacts_secret_and_skips_network(tmp_path: Path) -> 
     cfg_path.write_text(cfg.model_dump_json(indent=2), encoding="utf-8")
 
     runner = CliRunner()
-    with patch("photosphere.deploy.command.GoogleRestClient") as mock_rest:
+    with patch("photosphere.storage.rest_client.GoogleRestClient") as mock_rest:
         res = runner.invoke(
             cli,
             [
@@ -381,9 +395,9 @@ def test_cli_deploy_invokes_deployer_and_prints_url(tmp_path: Path) -> None:
 
     runner = CliRunner()
     with (
-        patch("photosphere.deploy.command.GoogleRestClient"),
+        patch("photosphere.storage.rest_client.GoogleRestClient"),
         patch(
-            "photosphere.deploy.command.CloudRunDeployer", return_value=fake_deployer
+            "photosphere.deploy.deployer.CloudRunDeployer", return_value=fake_deployer
         ),
     ):
         res = runner.invoke(
@@ -479,3 +493,49 @@ def test_deploy_whitelists_all_cloud_run_urls_and_extra_domains() -> None:
             "photos.example.com",
         ]
     }
+
+
+def test_cli_deploy_json_and_storage_sync_error(tmp_path: Path) -> None:
+    from photosphere.deploy.deployer import DeployResult
+    from photosphere.storage.gcs_client import StorageSyncError
+
+    cfg = _sample_config()
+    cfg_path = tmp_path / "photosphere.config.json"
+    cfg_path.write_text(cfg.model_dump_json(indent=2), encoding="utf-8")
+
+    fake_deployer = MagicMock()
+    fake_deployer.deploy.return_value = DeployResult(
+        project_id="my-gcp-proj",
+        region="europe-west8",
+        service_name="photosphere-ssr",
+        image=DEFAULT_SSR_IMAGE,
+        service_url="https://photosphere-ssr-xyz.a.run.app",
+        created=True,
+        session_secret_reused=False,
+        auth_domain_added=True,
+        service_urls=["https://photosphere-ssr-xyz.a.run.app"],
+        authorized_domains=["photosphere-ssr-xyz.a.run.app"],
+    )
+
+    runner = CliRunner()
+    with (
+        patch("photosphere.storage.rest_client.GoogleRestClient"),
+        patch(
+            "photosphere.deploy.deployer.CloudRunDeployer", return_value=fake_deployer
+        ),
+    ):
+        res_json = runner.invoke(
+            cli, ["-y", "--config-file", str(cfg_path), "deploy", "--json"]
+        )
+    assert res_json.exit_code == 0, res_json.output
+    payload = json.loads(res_json.output)
+    assert payload["service_url"] == "https://photosphere-ssr-xyz.a.run.app"
+    assert payload["created"] is True
+
+    with patch(
+        "photosphere.storage.rest_client.GoogleRestClient",
+        side_effect=StorageSyncError("missing creds"),
+    ):
+        res_err = runner.invoke(cli, ["-y", "--config-file", str(cfg_path), "deploy"])
+    assert res_err.exit_code != 0
+    assert "missing creds" in res_err.output

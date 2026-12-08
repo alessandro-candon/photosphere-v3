@@ -23,6 +23,8 @@ services:
     stdin_open: true
     tty: true
     entrypoint: ["photosphere", "init"]
+    environment:
+      PHOTOSPHERE_CONFIG_PATH: /app/photosphere.config.json
     volumes:
       - .:/app
       - ${HOME}/.config/gcloud:/home/appuser/.config/gcloud:ro
@@ -38,6 +40,7 @@ services:
     environment:
       PHOTOSPHERE_SKIPPED_DIR: /data/skipped
       PHOTOSPHERE_CACHE_DIR: /data/cache
+      PHOTOSPHERE_MODELS_DIR: /data/cache/models
       CLOUDSDK_CONFIG: /data/gcloud
       HOME: /tmp
     volumes:

@@ -13,8 +13,9 @@ from typing import Any
 from urllib.parse import urlparse
 
 import structlog
+from PIL import Image, ImageOps
 
-from photosphere.ai.normalize import normalize_caption, parse_tags_response
+from photosphere.ai.normalize import TAGS_PROMPT, normalize_caption, parse_tags_response
 from photosphere.ai.protocol import (
     AIInferenceError,
     AINotConfiguredError,
@@ -25,9 +26,6 @@ from photosphere.media.image import load_capped_rgb_image
 logger = structlog.get_logger(__name__)
 
 DEFAULT_MOONDREAM_API_URL = "https://api.moondream.ai/v1"
-TAGS_PROMPT = (
-    "Return 3 to 5 concise descriptive tags for this image as a JSON array of strings."
-)
 
 
 class RemoteMoondreamProvider:
@@ -68,15 +66,33 @@ class RemoteMoondreamProvider:
             headers["X-Moondream-Auth"] = self.api_key
         return headers
 
-    def _encode_image_data_url(self, image_path: Path) -> str:
+    def _encode_pil_data_url(self, rgb_image: Image.Image, source_label: str) -> str:
+        temp_img: Image.Image | None = None
         try:
-            rgb_image = load_capped_rgb_image(image_path, max_size=self.max_image_size)
+            working = rgb_image
+            if max(working.size) > self.max_image_size:
+                resized = ImageOps.contain(
+                    working,
+                    (self.max_image_size, self.max_image_size),
+                    Image.Resampling.LANCZOS,
+                )
+                temp_img = resized
+                working = resized
+            if working.mode != "RGB":
+                converted = working.convert("RGB")
+                if temp_img is not None:
+                    temp_img.close()
+                temp_img = converted
+                working = converted
             buf = io.BytesIO()
-            rgb_image.save(buf, format="JPEG", quality=90)
+            working.save(buf, format="JPEG", quality=90)
         except Exception as exc:
             raise AIInferenceError(
-                f"Failed to decode/encode image for remote AI ({image_path}): {exc}"
+                f"Failed to encode image for remote AI ({source_label}): {exc}"
             ) from exc
+        finally:
+            if temp_img is not None:
+                temp_img.close()
         b64 = base64.b64encode(buf.getvalue()).decode("ascii")
         return f"data:image/jpeg;base64,{b64}"
 
@@ -115,9 +131,14 @@ class RemoteMoondreamProvider:
             raise AIInferenceError(f"Remote AI returned non-object JSON from {url}.")
         return parsed
 
-    def analyze(self, image_path: Path) -> MediaAnnotation:
-        """Request caption and tags from the configured remote Moondream API."""
-        data_url = self._encode_image_data_url(image_path)
+    def analyze_image(
+        self,
+        rgb_image: Image.Image,
+        *,
+        source_label: str = "<in-memory>",
+    ) -> MediaAnnotation:
+        """Generate a normalized caption and tags from an in-memory PIL image."""
+        data_url = self._encode_pil_data_url(rgb_image, source_label)
         started = time.perf_counter()
 
         caption_resp = self._post_json(
@@ -131,13 +152,30 @@ class RemoteMoondreamProvider:
         raw_tags = str(tags_resp.get("answer") or tags_resp.get("tags") or "")
         caption = normalize_caption(raw_caption)
         labels = parse_tags_response(raw_tags, max_tags=self.max_tags)
+        if not labels and caption is None:
+            raise AIInferenceError(
+                f"Remote AI returned empty caption and tags for {source_label}"
+            )
 
         elapsed_ms = round((time.perf_counter() - started) * 1000, 1)
         logger.debug(
             "remote_ai_inference_completed",
-            image_path=str(image_path),
+            image_path=source_label,
             api_url=self.api_url,
             duration_ms=elapsed_ms,
             label_count=len(labels),
         )
         return MediaAnnotation(labels=labels, caption=caption)
+
+    def analyze(self, image_path: Path) -> MediaAnnotation:
+        """Request caption and tags from the configured remote Moondream API."""
+        try:
+            rgb_image = load_capped_rgb_image(image_path, max_size=self.max_image_size)
+        except Exception as exc:
+            raise AIInferenceError(
+                f"Failed to decode image for remote AI ({image_path}): {exc}"
+            ) from exc
+        try:
+            return self.analyze_image(rgb_image, source_label=str(image_path))
+        finally:
+            rgb_image.close()

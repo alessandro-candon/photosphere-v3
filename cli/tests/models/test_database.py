@@ -9,13 +9,13 @@ import jsonschema
 import pytest
 from pydantic import ValidationError
 
-from photosphere.init.models import PhotosphereConfig
+from photosphere.models.config import PhotosphereConfig
 from photosphere.models.database import (
     AlbumRecord,
     DeletedDatabase,
     KeyValueDictionary,
     MediaDatabase,
-    validate_against_contract,
+    parse_gs_uri,
 )
 from tests.conftest import CONTRACTS_DIR
 
@@ -37,11 +37,21 @@ def test_fixtures_pass_json_schemas_and_pydantic_models() -> None:
     jsonschema.validate(albums_fixture, _load("albums.schema.json"))
     jsonschema.validate(deleted_fixture, _load("deleted.schema.json"))
 
-    validate_against_contract(media_fixture, "media")
-    validate_against_contract(labels_fixture, "kv")
-    validate_against_contract(captions_fixture, "kv")
-    validate_against_contract(albums_fixture, "albums")
-    validate_against_contract(deleted_fixture, "deleted")
+    MediaDatabase.model_validate(media_fixture)
+    KeyValueDictionary.model_validate(labels_fixture)
+    KeyValueDictionary.model_validate(captions_fixture)
+    [AlbumRecord.model_validate(item) for item in albums_fixture]
+    DeletedDatabase.model_validate(deleted_fixture)
+
+
+def test_parse_gs_uri_valid_and_invalid() -> None:
+    assert parse_gs_uri("gs://bucket-a/path/to/file.jpg") == (
+        "bucket-a",
+        "path/to/file.jpg",
+    )
+    for bad in ("https://bucket/obj", "gs://bucket", "gs:///obj", "gs://bucket/"):
+        with pytest.raises(ValueError, match="Invalid GCS URI"):
+            parse_gs_uri(bad)
 
 
 def test_schema_and_models_reject_tinydb_wrapper_and_local_file_path() -> None:

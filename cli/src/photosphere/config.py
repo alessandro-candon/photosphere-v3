@@ -25,11 +25,8 @@ StorageClass = Literal["ARCHIVE", "STANDARD"]
 RoutingMode = Literal["chronological", "preserve"]
 AIProviderMode = Literal["local", "remote"]
 ProfileStatus = Literal["ok", "missing_config", "invalid_config"]
-_CONFIG_PATH_OVERRIDE: contextvars.ContextVar[Path | None] = contextvars.ContextVar(
-    "_CONFIG_PATH_OVERRIDE", default=None
-)
-_PROFILE_OVERRIDE: contextvars.ContextVar[str | None] = contextvars.ContextVar(
-    "_PROFILE_OVERRIDE", default=None
+_PRELOADED_JSON_SETTINGS: contextvars.ContextVar[dict[str, Any] | None] = (
+    contextvars.ContextVar("_PRELOADED_JSON_SETTINGS", default=None)
 )
 
 
@@ -80,11 +77,10 @@ class ProfileInfo:
 
 
 def _default_fallback_config_candidates() -> list[Path]:
-    """Return non-profile fallback locations checked for the default profile."""
+    """Return non-profile read fallback locations checked for the default profile."""
     return [
         Path.cwd() / DEFAULT_CONFIG_FILENAME,
         Path.cwd().parent / DEFAULT_CONFIG_FILENAME,
-        Path.home() / ".photosphere" / DEFAULT_CONFIG_FILENAME,
     ]
 
 
@@ -158,6 +154,21 @@ def default_models_dir() -> Path:
     return Path.home() / ".photosphere" / "cache"
 
 
+def resolve_init_target_config_path(
+    explicit_path: Path | None = None,
+    *,
+    profile: str | None = None,
+) -> Path:
+    """Resolve destination path when writing photosphere.config.json in init."""
+    if explicit_path is not None:
+        return explicit_path.expanduser().resolve()
+    env_path = os.getenv("PHOTOSPHERE_CONFIG_PATH")
+    if env_path:
+        return Path(env_path).expanduser().resolve()
+    active_profile = normalize_profile_name(profile)
+    return (profile_root_dir(active_profile) / DEFAULT_CONFIG_FILENAME).resolve()
+
+
 def resolve_photosphere_config_path(
     explicit_path: Path | None = None,
     *,
@@ -175,56 +186,66 @@ def resolve_photosphere_config_path(
         if not candidate.exists():
             raise ConfigFileError(f"PHOTOSPHERE_CONFIG_PATH not found: {candidate}")
         return candidate
-    active_profile = normalize_profile_name(
-        profile if profile is not None else _PROFILE_OVERRIDE.get()
-    )
+    active_profile = normalize_profile_name(profile)
     candidates: list[Path] = [
         profile_root_dir(active_profile) / DEFAULT_CONFIG_FILENAME
     ]
     if active_profile == DEFAULT_PROFILE:
-        candidates.extend(
-            [
-                Path.cwd() / DEFAULT_CONFIG_FILENAME,
-                Path.cwd().parent / DEFAULT_CONFIG_FILENAME,
-                Path.home() / ".photosphere" / DEFAULT_CONFIG_FILENAME,
-            ]
-        )
+        candidates.extend(_default_fallback_config_candidates())
     for candidate in candidates:
         if candidate.exists():
             return candidate.resolve()
     return None
 
 
+def _require_non_empty_str(section: dict[str, Any], key: str, section_name: str) -> str:
+    value = section[key]
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"'{section_name}.{key}' must be a non-empty string")
+    return value
+
+
 def _extract_settings_from_json(path: Path) -> dict[str, Any]:
-    raw = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(raw, dict):
-        raise ConfigFileError(f"Expected JSON object in {path}")
-    for key in ("version", "gcp", "storage", "firebase", "auth", "pipeline"):
-        if key not in raw:
-            raise ConfigFileError(f"Missing required section '{key}' in {path}")
-    gcp = raw["gcp"]
-    storage = raw["storage"]
-    pipeline = raw["pipeline"]
-    return {
-        "gcp_project_id": gcp["project_id"],
-        "media_bucket": storage["media_bucket"],
-        "media_storage_class": storage["media_storage_class"],
-        "data_bucket": storage["data_bucket"],
-        "data_storage_class": storage["data_storage_class"],
-        "target_lang": pipeline["target_lang"],
-    }
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            raise ValueError(f"Expected JSON object in {path}")
+        for key in ("version", "gcp", "storage", "firebase", "auth", "pipeline"):
+            if key not in raw:
+                raise ValueError(f"Missing required section '{key}' in {path}")
+        gcp = raw["gcp"]
+        storage = raw["storage"]
+        pipeline = raw["pipeline"]
+        if not isinstance(gcp, dict):
+            raise ValueError("'gcp' must be a JSON object")
+        if not isinstance(storage, dict):
+            raise ValueError("'storage' must be a JSON object")
+        if not isinstance(pipeline, dict):
+            raise ValueError("'pipeline' must be a JSON object")
+        return {
+            "gcp_project_id": _require_non_empty_str(gcp, "project_id", "gcp"),
+            "media_bucket": _require_non_empty_str(storage, "media_bucket", "storage"),
+            "media_storage_class": _require_non_empty_str(
+                storage, "media_storage_class", "storage"
+            ),
+            "data_bucket": _require_non_empty_str(storage, "data_bucket", "storage"),
+            "data_storage_class": _require_non_empty_str(
+                storage, "data_storage_class", "storage"
+            ),
+            "target_lang": _require_non_empty_str(pipeline, "target_lang", "pipeline"),
+        }
+    except ConfigFileError:
+        raise
+    except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+        raise ConfigFileError(
+            f"Invalid photosphere.config.json at {path}: {exc}"
+        ) from exc
 
 
 class _PhotosphereJsonSource(PydanticBaseSettingsSource):
     def __init__(self, settings_cls: type[BaseSettings]) -> None:
         super().__init__(settings_cls)
-        active_profile = _PROFILE_OVERRIDE.get()
-        path = _CONFIG_PATH_OVERRIDE.get() or resolve_photosphere_config_path(
-            profile=active_profile
-        )
-        self._data: dict[str, Any] = (
-            _extract_settings_from_json(path) if path is not None else {}
-        )
+        self._data: dict[str, Any] = dict(_PRELOADED_JSON_SETTINGS.get() or {})
 
     def get_field_value(
         self, field: FieldInfo, field_name: str
@@ -294,17 +315,11 @@ class PhotosphereSettings(BaseSettings):
         """Scope default cache_dir/skipped_dir to active profile unless overridden."""
         default_cache = profile_root_dir(DEFAULT_PROFILE) / "cache"
         default_skipped = profile_root_dir(DEFAULT_PROFILE) / "skipped"
-        cache_overridden = (
-            bool(os.getenv("PHOTOSPHERE_CACHE_DIR"))
-            or self.cache_dir != default_cache
-        )
-        if cache_overridden:
-            if (
-                not os.getenv("PHOTOSPHERE_MODELS_DIR")
-                and self.models_dir == default_models_dir()
-            ):
-                self.models_dir = self.cache_dir
-        elif self.profile != DEFAULT_PROFILE:
+        if (
+            self.profile != DEFAULT_PROFILE
+            and not os.getenv("PHOTOSPHERE_CACHE_DIR")
+            and self.cache_dir == default_cache
+        ):
             self.cache_dir = profile_root_dir(self.profile) / "cache"
 
         if (
@@ -313,6 +328,7 @@ class PhotosphereSettings(BaseSettings):
             and self.skipped_dir == default_skipped
         ):
             self.skipped_dir = profile_root_dir(self.profile) / "skipped"
+
     missing_date_prefix: str = Field(
         default="no_datetime",
         description="Object key prefix used when media lacks creation timestamp.",
@@ -393,35 +409,24 @@ class PhotosphereSettings(BaseSettings):
     ) -> PhotosphereSettings:
         """Load settings and fail fast if photosphere.config.json is absent."""
         active_profile = normalize_profile_name(profile)
-        prof_token = _PROFILE_OVERRIDE.set(active_profile)
-        try:
-            if os.getenv("STORAGE_EMULATOR_HOST"):
-                return cls(profile=active_profile, **overrides)
-            resolved = resolve_photosphere_config_path(
-                config_path, profile=active_profile
+        if os.getenv("STORAGE_EMULATOR_HOST"):
+            return cls(profile=active_profile, **overrides)
+        resolved = resolve_photosphere_config_path(config_path, profile=active_profile)
+        if resolved is None:
+            expected_profile_cfg = (
+                profile_root_dir(active_profile) / DEFAULT_CONFIG_FILENAME
             )
-            if resolved is None:
-                expected_profile_cfg = (
-                    profile_root_dir(active_profile) / DEFAULT_CONFIG_FILENAME
-                )
-                raise ConfigFileError(
-                    f"Missing photosphere.config.json for profile '{active_profile}'. "
-                    f"Place it at {expected_profile_cfg}, pass --config-file <path>, "
-                    "or run `photosphere init`."
-                )
-            try:
-                _extract_settings_from_json(resolved)
-            except (OSError, KeyError, json.JSONDecodeError) as exc:
-                raise ConfigFileError(
-                    f"Invalid photosphere.config.json at {resolved}: {exc}"
-                ) from exc
-            token = _CONFIG_PATH_OVERRIDE.set(resolved)
-            try:
-                return cls(profile=active_profile, **overrides)
-            finally:
-                _CONFIG_PATH_OVERRIDE.reset(token)
+            raise ConfigFileError(
+                f"Missing photosphere.config.json for profile '{active_profile}'. "
+                f"Place it at {expected_profile_cfg}, pass --config-file <path>, "
+                "or run `photosphere init`."
+            )
+        extracted = _extract_settings_from_json(resolved)
+        token = _PRELOADED_JSON_SETTINGS.set(extracted)
+        try:
+            return cls(profile=active_profile, **overrides)
         finally:
-            _PROFILE_OVERRIDE.reset(prof_token)
+            _PRELOADED_JSON_SETTINGS.reset(token)
 
     @property
     def skipped_manifest_path(self) -> Path:

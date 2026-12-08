@@ -14,19 +14,9 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from photosphere import __version__
-from photosphere.config import (
-    DEFAULT_CONFIG_FILENAME,
-    DEFAULT_PROFILE,
-    StorageClass,
-    normalize_profile_name,
-    profile_root_dir,
-)
+from photosphere.config import ConfigFileError, StorageClass
 
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-
-
-class BootstrapConfigError(RuntimeError):
-    """Raised when photosphere.config.json is missing, invalid, or cannot be written."""
 
 
 class GcpConfig(BaseModel):
@@ -136,32 +126,10 @@ class PhotosphereConfig(BaseModel):
     metadata: ConfigMetadata | None = None
 
 
-def resolve_config_path(
-    explicit_path: Path | None = None,
-    *,
-    profile: str | None = None,
-) -> Path:
-    """Resolve photosphere.config.json from explicit arg, env, or active profile."""
-    if explicit_path is not None:
-        return explicit_path.expanduser().resolve()
-    env_path = os.getenv("PHOTOSPHERE_CONFIG_PATH")
-    if env_path:
-        return Path(env_path).expanduser().resolve()
-    active_profile = normalize_profile_name(profile)
-    if active_profile == DEFAULT_PROFILE:
-        cwd_candidate = Path.cwd() / DEFAULT_CONFIG_FILENAME
-        if cwd_candidate.exists():
-            return cwd_candidate.resolve()
-        parent_candidate = Path.cwd().parent / DEFAULT_CONFIG_FILENAME
-        if parent_candidate.exists():
-            return parent_candidate.resolve()
-    return (profile_root_dir(active_profile) / DEFAULT_CONFIG_FILENAME).resolve()
-
-
 def load_and_validate_config(path: Path) -> PhotosphereConfig:
     """Read and validate photosphere.config.json from disk."""
     if not path.exists():
-        raise BootstrapConfigError(
+        raise ConfigFileError(
             f"Configuration file not found at {path}. "
             "Run `photosphere init` (or `make init`) first."
         )
@@ -170,7 +138,7 @@ def load_and_validate_config(path: Path) -> PhotosphereConfig:
         payload = json.loads(raw_text)
         return PhotosphereConfig.model_validate(payload)
     except (OSError, json.JSONDecodeError, ValidationError) as exc:
-        raise BootstrapConfigError(f"Invalid configuration at {path}: {exc}") from exc
+        raise ConfigFileError(f"Invalid configuration at {path}: {exc}") from exc
 
 
 def write_config_atomic(path: Path, config: PhotosphereConfig) -> None:
@@ -187,4 +155,4 @@ def write_config_atomic(path: Path, config: PhotosphereConfig) -> None:
     except OSError as exc:
         if tmp_path.exists():
             tmp_path.unlink(missing_ok=True)
-        raise BootstrapConfigError(f"Failed to write config to {path}: {exc}") from exc
+        raise ConfigFileError(f"Failed to write config to {path}: {exc}") from exc

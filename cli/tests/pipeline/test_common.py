@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from photosphere.ai.translator import KeyValueStore
+import pytest
+
 from photosphere.config import PhotosphereSettings
 from photosphere.models.database import FileType, MediaRecord
 from photosphere.pipeline.common import (
@@ -17,6 +18,8 @@ from photosphere.pipeline.common import (
     load_remote_media_db,
     sync_target_language_dictionaries,
 )
+from photosphere.storage.gcs_client import StorageSyncError
+from photosphere.storage.kv_store import KeyValueStore
 from tests.conftest import make_gcs
 
 
@@ -69,7 +72,9 @@ def test_load_and_commit_media_and_kv_stores(
         translator=fake_translator,
         target_lang="it",
     )
-    assert translated == 2
+    assert translated.total_translated == 2
+    assert translated.labels_translated == 1
+    assert translated.captions_translated == 1
     assert f"it_{LABELS_DB_SUFFIX}" in data_bkt.objects
     assert f"it_{CAPTIONS_DB_SUFFIX}" in data_bkt.objects
 
@@ -86,5 +91,32 @@ def test_create_ai_provider_passes_settings_to_loader(
 
     res = create_ai_provider(cli_settings, loader=fake_loader)
     assert res == "provider"
-    assert called["kwargs"]["cache_dir"] == cli_settings.cache_dir
+    assert called["kwargs"]["cache_dir"] == cli_settings.models_dir
     assert called["kwargs"]["offline"] is False
+
+
+def test_load_remote_kv_store_rejects_non_dict_and_sync_guards(
+    cli_settings: PhotosphereSettings,
+) -> None:
+    gcs, _, data_bkt = make_gcs()
+    gcs.upload_json_atomic(cli_settings.data_bucket, f"en_{LABELS_DB_SUFFIX}", ["bad"])
+    with pytest.raises(StorageSyncError, match="Expected JSON object"):
+        load_remote_kv_store(
+            gcs, cli_settings, f"en_{LABELS_DB_SUFFIX}", allow_missing=False
+        )
+
+    gcs.upload_json_atomic(
+        cli_settings.data_bucket, f"en_{LABELS_DB_SUFFIX}", {"0": "sky"}
+    )
+    gcs.upload_json_atomic(
+        cli_settings.data_bucket, f"en_{CAPTIONS_DB_SUFFIX}", {"0": "Blue sky."}
+    )
+    en_res = sync_target_language_dictionaries(
+        gcs, cli_settings, target_lang="en", verify_bucket_classes=True
+    )
+    assert en_res.target_lang == "en"
+    assert en_res.total_translated == 0
+    assert data_bkt.objects[f"en_{LABELS_DB_SUFFIX}"] == b'{"0":"sky"}'
+
+    with pytest.raises(ValueError, match="non-empty"):
+        sync_target_language_dictionaries(gcs, cli_settings, target_lang="   ")

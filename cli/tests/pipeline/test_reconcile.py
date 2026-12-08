@@ -182,3 +182,21 @@ def test_reconcile_retries_once_on_412_conflict_preserving_additions(
 
     deleted_raw, _ = gcs.download_json(cli_settings.data_bucket, DELETED_DB_FILENAME)
     assert deleted_raw == [HASH_3]
+
+
+def test_reconcile_aborts_on_missing_media_db_or_invalid_albums(
+    cli_settings: PhotosphereSettings,
+) -> None:
+    import pytest
+
+    from photosphere.storage.gcs_client import StorageSyncError
+
+    gcs, _, _ = make_gcs()
+    gcs.upload_json_atomic(cli_settings.data_bucket, DELETED_DB_FILENAME, [HASH_1])
+    with pytest.raises(StorageSyncError, match="not found"):
+        ReconcileDeletionsPipeline(cli_settings, gcs).run(show_progress=False)
+
+    gcs.upload_json_atomic(cli_settings.data_bucket, MEDIA_DB_FILENAME, {})
+    gcs.upload_json_atomic(cli_settings.data_bucket, ALBUMS_DB_FILENAME, {"bad": 1})
+    with pytest.raises(StorageSyncError, match="Expected JSON array"):
+        ReconcileDeletionsPipeline(cli_settings, gcs).run(show_progress=False)

@@ -6,6 +6,11 @@ import json
 import re
 from collections.abc import Sequence
 
+TAGS_PROMPT = (
+    "Return 3 to 5 concise (1-2 word) descriptive tags for this image "
+    "as a JSON array of strings, with no extra text."
+)
+
 _LIST_PREFIX_RE = re.compile(r"^\s*(?:[-*•]+|\d+[.):])\s*")
 _WHITESPACE_RE = re.compile(r"\s+")
 _EDGE_PUNCT_RE = re.compile(r"^[\s\"'`.,;:!?()\[\]{}]+|[\s\"'`.,;:!?()\[\]{}]+$")

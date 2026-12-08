@@ -2,43 +2,49 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
-from pathlib import Path
+from typing import Any
 
 import click
 
-from photosphere.config import (
-    ConfigFileError,
-    normalize_profile_name,
-    resolve_photosphere_config_path,
-)
-from photosphere.deploy.deployer import (
-    DEFAULT_SERVICE_NAME,
-    DEFAULT_SSR_IMAGE,
-    CloudRunDeployer,
-    DeployError,
-    DeployOptions,
-    build_service_payload,
-    validate_cloud_run_region,
-    validate_service_name,
-)
-from photosphere.init.models import BootstrapConfigError, load_and_validate_config
-from photosphere.init.rest_client import GoogleRestClient, RestApiError
+from photosphere.cli_context import get_cli_context
+from photosphere.config import ConfigFileError, resolve_photosphere_config_path
 
 _MIB = 1024 * 1024
+
+
+def _render_deploy_result(result: Any) -> None:
+    action = "Created" if result.created else "Updated"
+    click.echo(f"{action} Cloud Run service '{result.service_name}'")
+    click.echo(f"  URL:            {result.service_url}")
+    for alt_url in result.service_urls[1:]:
+        click.echo(f"  Alt URL:        {alt_url}")
+    click.echo(f"  Image:          {result.image}")
+    secret_status = "reused existing" if result.session_secret_reused else "set new"
+    click.echo(f"  Session secret: {secret_status}")
+    if result.auth_domain_added:
+        domains_str = ", ".join(result.authorized_domains) or "Cloud Run hostname"
+        click.echo(f"  Firebase Auth:  whitelisted authorized domains ({domains_str})")
+    elif result.authorized_domains:
+        domains_str = ", ".join(result.authorized_domains)
+        click.echo(
+            f"  Firebase Auth:  authorized domains already present ({domains_str})"
+        )
+    for warning in result.warnings:
+        click.echo(f"Warning: {warning}", err=True)
 
 
 @click.command("deploy")
 @click.option(
     "--image",
-    default=DEFAULT_SSR_IMAGE,
+    default=None,
     envvar="PHOTOSPHERE_SSR_IMAGE",
-    show_default=True,
     help="Published container image URI for Photosphere SSR.",
 )
 @click.option(
     "--service-name",
-    default=DEFAULT_SERVICE_NAME,
+    default="photosphere-ssr",
     show_default=True,
     help="Cloud Run service name.",
 )
@@ -132,10 +138,16 @@ _MIB = 1024 * 1024
     is_flag=True,
     help="Print the resolved Cloud Run service specification without calling GCP APIs.",
 )
+@click.option(
+    "--json",
+    "as_json",
+    is_flag=True,
+    help="Output deployment result as machine-readable JSON.",
+)
 @click.pass_context
 def deploy_command(
     ctx: click.Context,
-    image: str,
+    image: str | None,
     service_name: str,
     region: str | None,
     memory: str,
@@ -150,12 +162,23 @@ def deploy_command(
     extra_auth_domains: tuple[str, ...],
     skip_auth_domain: bool,
     dry_run: bool,
+    as_json: bool,
 ) -> None:
     """Deploy the published Photosphere SSR Docker image to Google Cloud Run."""
-    root_obj = ctx.obj if isinstance(ctx.obj, dict) else {}
-    profile = normalize_profile_name(root_obj.get("profile"))
-    explicit_config: Path | None = root_obj.get("config_path")
-    creds_path: Path | None = root_obj.get("credentials_path")
+    from photosphere.deploy.deployer import (
+        DEFAULT_SSR_IMAGE,
+        CloudRunDeployer,
+        DeployError,
+        DeployOptions,
+        build_service_payload,
+        validate_cloud_run_region,
+        validate_service_name,
+    )
+    from photosphere.models.config import load_and_validate_config
+    from photosphere.storage.gcs_client import StorageSyncError
+    from photosphere.storage.rest_client import GoogleRestClient, RestApiError
+
+    cli_ctx = get_cli_context(ctx)
 
     if min_instances > max_instances:
         raise click.ClickException(
@@ -163,7 +186,9 @@ def deploy_command(
         )
 
     try:
-        config_path = resolve_photosphere_config_path(explicit_config, profile=profile)
+        config_path = resolve_photosphere_config_path(
+            cli_ctx.config_path, profile=cli_ctx.profile
+        )
         if config_path is None:
             raise click.ClickException(
                 "Missing photosphere.config.json for the active profile. "
@@ -172,11 +197,12 @@ def deploy_command(
         config = load_and_validate_config(config_path)
         resolved_region = validate_cloud_run_region(region or config.gcp.location)
         resolved_service = validate_service_name(service_name)
-    except (ConfigFileError, BootstrapConfigError, DeployError) as exc:
+    except (ConfigFileError, DeployError) as exc:
         raise click.ClickException(str(exc)) from exc
 
+    resolved_image = (image if image is not None else DEFAULT_SSR_IMAGE).strip()
     options = DeployOptions(
-        image=image.strip(),
+        image=resolved_image,
         service_name=resolved_service,
         region=resolved_region,
         memory=memory.strip(),
@@ -209,34 +235,22 @@ def deploy_command(
         )
         return
 
-    click.echo(
-        f"Deploying {options.image} to Cloud Run service '{resolved_service}' "
-        f"in {config.gcp.project_id}/{resolved_region}..."
-    )
+    if not as_json:
+        click.echo(
+            f"Deploying {options.image} to Cloud Run service '{resolved_service}' "
+            f"in {config.gcp.project_id}/{resolved_region}..."
+        )
     try:
-        rest = GoogleRestClient(config.gcp.project_id, credentials_path=creds_path)
+        rest = GoogleRestClient(
+            config.gcp.project_id, credentials_path=cli_ctx.credentials_path
+        )
         deployer = CloudRunDeployer(rest)
         result = deployer.deploy(config, options)
-    except (BootstrapConfigError, DeployError, RestApiError) as exc:
+    except (ConfigFileError, DeployError, RestApiError, StorageSyncError) as exc:
         raise click.ClickException(f"Cloud Run deploy failed: {exc}") from exc
 
-    action = "Created" if result.created else "Updated"
-    click.echo(f"{action} Cloud Run service '{result.service_name}'")
-    click.echo(f"  URL:            {result.service_url}")
-    for alt_url in result.service_urls[1:]:
-        click.echo(f"  Alt URL:        {alt_url}")
-    click.echo(f"  Image:          {result.image}")
-    secret_status = "reused existing" if result.session_secret_reused else "set new"
-    click.echo(f"  Session secret: {secret_status}")
-    if result.auth_domain_added:
-        domains_str = ", ".join(result.authorized_domains) or "Cloud Run hostname"
-        click.echo(
-            f"  Firebase Auth:  whitelisted authorized domains ({domains_str})"
-        )
-    elif result.authorized_domains:
-        domains_str = ", ".join(result.authorized_domains)
-        click.echo(
-            f"  Firebase Auth:  authorized domains already present ({domains_str})"
-        )
-    for warning in result.warnings:
-        click.echo(f"Warning: {warning}", err=True)
+    if as_json:
+        click.echo(json.dumps(dataclasses.asdict(result), indent=2))
+        return
+
+    _render_deploy_result(result)

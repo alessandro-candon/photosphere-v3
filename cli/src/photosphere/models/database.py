@@ -19,6 +19,22 @@ SHA1_HEX_RE = re.compile(r"^[0-9a-f]{40}$")
 GS_URI_RE = re.compile(r"^gs://[^/]+/.+$")
 UINT_KEY_RE = re.compile(r"^(0|[1-9][0-9]*)$")
 
+MEDIA_DB_FILENAME = "photosphere_database_cloud.json"
+LABELS_DB_SUFFIX = "photosphere_image_labelling_database_cloud.json"
+CAPTIONS_DB_SUFFIX = "photosphere_image_caption_database_cloud.json"
+ALBUMS_DB_FILENAME = "photosphere_albums.json"
+DELETED_DB_FILENAME = "photosphere_deleted.json"
+
+
+def parse_gs_uri(uri: str) -> tuple[str, str]:
+    """Parse a ``gs://<bucket>/<object>`` URI into ``(bucket_name, object_name)``."""
+    if not uri.startswith("gs://"):
+        raise ValueError(f"Invalid GCS URI: {uri!r}")
+    bucket, sep, obj = uri[5:].partition("/")
+    if not sep or not bucket or not obj:
+        raise ValueError(f"Invalid GCS URI: {uri!r}")
+    return bucket, obj
+
 
 class FileType(StrEnum):
     """Supported cloud catalog media types."""
@@ -168,18 +184,3 @@ class SkippedManifest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     entries: list[SkippedEntry] = Field(default_factory=list)
-
-
-def validate_against_contract(
-    payload: object, kind: Literal["media", "kv", "albums", "deleted"]
-) -> None:
-    """Validate an already-parsed JSON object against strict v3 Pydantic models."""
-    if kind == "media":
-        MediaDatabase.model_validate(payload)
-    elif kind == "kv":
-        KeyValueDictionary.model_validate(payload)
-    elif kind == "deleted":
-        DeletedDatabase.model_validate(payload)
-    else:
-        for item in payload if isinstance(payload, list) else [payload]:
-            AlbumRecord.model_validate(item)

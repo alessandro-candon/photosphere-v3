@@ -36,10 +36,11 @@ def test_version_and_doctor_cli(
     tok_snap.mkdir(parents=True)
     (tok_snap / "tokenizer.json").write_text("{}", encoding="utf-8")
     (cache_dir / "huggingface" / "modules" / "transformers_modules").mkdir(parents=True)
-    (cache_dir / "easynmt" / "models--Helsinki-NLP--opus-mt-en-it").mkdir(parents=True)
+    (cache_dir / "opus_mt" / "models--Helsinki-NLP--opus-mt-en-it").mkdir(parents=True)
 
     monkeypatch.delenv("STORAGE_EMULATOR_HOST", raising=False)
     monkeypatch.setenv("PHOTOSPHERE_CACHE_DIR", str(cache_dir))
+    monkeypatch.setenv("PHOTOSPHERE_MODELS_DIR", str(cache_dir))
     monkeypatch.setenv("PHOTOSPHERE_AI_OFFLINE", "1")
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     monkeypatch.chdir(tmp_path)
@@ -48,12 +49,13 @@ def test_version_and_doctor_cli(
     assert doc_json.exit_code == 1
     payload = json.loads(doc_json.output)
     assert payload["cache_dir"] == str(cache_dir)
+    assert payload["models_dir"] == str(cache_dir)
     assert payload["ai_offline"] is True
     assert payload["cached_models"] == {
         "moondream2": True,
         "moondream2_tokenizer": True,
         "moondream2_modules": True,
-        "easynmt_models": ["models--Helsinki-NLP--opus-mt-en-it"],
+        "opus_mt_models": ["models--Helsinki-NLP--opus-mt-en-it"],
     }
 
     doc_table = runner.invoke(cli, ["doctor"])
@@ -131,8 +133,6 @@ def test_ingest_cli_dry_run_and_routing_mode(
 def test_prefetch_models_cli_invokes_provider_and_translator(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    import photosphere.main as main_mod
-
     seen: dict[str, Any] = {"vision": False, "langs": []}
 
     class FakePrefetchProvider:
@@ -149,16 +149,20 @@ def test_prefetch_models_cli_invokes_provider_and_translator(
         def prefetch(self, lang: str) -> None:
             seen["langs"].append(lang)
 
-    monkeypatch.setattr(main_mod, "Moondream2Provider", FakePrefetchProvider)
-    monkeypatch.setattr(main_mod, "EasyNMTTranslator", FakePrefetchTranslator)
+    monkeypatch.setattr(
+        "photosphere.ai.moondream2.Moondream2Provider", FakePrefetchProvider
+    )
+    monkeypatch.setattr(
+        "photosphere.ai.translator.OpusMTTranslator", FakePrefetchTranslator
+    )
 
     runner = CliRunner()
     res = runner.invoke(
         cli,
         [
             "prefetch-models",
-            "--cache-dir",
-            str(tmp_path / "cache"),
+            "--models-dir",
+            str(tmp_path / "models"),
             "--lang",
             "it",
             "--lang",
@@ -167,6 +171,7 @@ def test_prefetch_models_cli_invokes_provider_and_translator(
     )
     assert res.exit_code == 0, res.output
     payload = json.loads(res.output)
+    assert payload["models_dir"] == str(tmp_path / "models")
     assert payload["vision"] is True
     assert payload["languages"] == ["it", "fr"]
     assert seen == {"vision": True, "langs": ["it", "fr"]}
@@ -294,7 +299,7 @@ def test_profile_confirmation_prompt_and_doctor_propagation(
     monkeypatch.delenv("PHOTOSPHERE_SKIPPED_DIR", raising=False)
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr("photosphere.main._is_interactive_tty", lambda: True)
+    monkeypatch.setattr("photosphere.cli_context.is_interactive_tty", lambda: True)
 
     runner = CliRunner()
 
@@ -335,7 +340,7 @@ def test_profiles_cli_table_json_empty_and_tty_skip(
 ) -> None:
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr("photosphere.main._is_interactive_tty", lambda: True)
+    monkeypatch.setattr("photosphere.cli_context.is_interactive_tty", lambda: True)
 
     runner = CliRunner()
 
@@ -385,3 +390,183 @@ def test_profiles_cli_table_json_empty_and_tty_skip(
     assert data["profiles"][0]["active"] is False
     assert data["profiles"][1]["active"] is True
     assert data["profiles"][1]["gcp_project_id"] == "work-proj"
+
+
+def test_translate_json_and_blank_lang_validation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    gcs, _, _ = make_gcs(media_class="ARCHIVE", data_class="STANDARD")
+    gcs.upload_json_atomic(
+        "test-data-standard",
+        "en_photosphere_image_labelling_database_cloud.json",
+        {"0": "sky"},
+    )
+    gcs.upload_json_atomic(
+        "test-data-standard",
+        "en_photosphere_image_caption_database_cloud.json",
+        {"0": "A clear sky."},
+    )
+
+    class StubOpusMT:
+        def __init__(self, *_args: Any, **_kwargs: Any) -> None:
+            pass
+
+        def translate_missing_entries(
+            self, src: Any, tgt: Any, lang: str, **_kwargs: Any
+        ) -> int:
+            for k, v in src.store.items():
+                tgt.set_value_at_index(k, f"{lang}:{v}")
+            return len(src.store)
+
+        def release(self) -> None:
+            pass
+
+    monkeypatch.setenv("STORAGE_EMULATOR_HOST", "http://localhost:4443")
+    monkeypatch.setenv("PHOTOSPHERE_MEDIA_BUCKET", "test-media-archive")
+    monkeypatch.setenv("PHOTOSPHERE_DATA_BUCKET", "test-data-standard")
+    monkeypatch.setenv("PHOTOSPHERE_CACHE_DIR", str(tmp_path / "cache"))
+    monkeypatch.setattr(
+        "photosphere.storage.gcs_client._build_storage_client",
+        lambda *args, **kwargs: gcs._client,
+    )
+    monkeypatch.setattr("photosphere.ai.translator.OpusMTTranslator", StubOpusMT)
+
+    runner = CliRunner()
+    bad_res = runner.invoke(cli, ["translate", "--target-lang", "   "])
+    assert bad_res.exit_code != 0
+    assert "non-empty" in bad_res.output
+
+    res = runner.invoke(cli, ["translate", "--target-lang", "it", "--json"])
+    assert res.exit_code == 0, res.output
+    payload = json.loads(res.output)
+    assert payload == {
+        "target_lang": "it",
+        "labels_translated": 1,
+        "captions_translated": 1,
+        "total_translated": 2,
+    }
+
+
+def test_headless_services_and_doctor_corrupt_config_handling(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from photosphere.ai.prefetch import prefetch_all_models
+    from photosphere.config import PhotosphereSettings
+    from photosphere.doctor import run_doctor
+    from photosphere.pipeline.common import sync_target_language_dictionaries
+    from photosphere.pipeline.verify import verify_remote_databases
+
+    monkeypatch.delenv("STORAGE_EMULATOR_HOST", raising=False)
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    monkeypatch.chdir(tmp_path)
+
+    bad_cfg = tmp_path / "photosphere.config.json"
+    bad_cfg.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "gcp": None,
+                "storage": {},
+                "firebase": {},
+                "auth": {},
+                "pipeline": {},
+            }
+        ),
+        encoding="utf-8",
+    )
+    report = run_doctor()
+    assert report.config_path == str(bad_cfg.resolve())
+    assert any(err.startswith("config:") for err in report.errors)
+
+    gcs, _, _ = make_gcs(media_class="ARCHIVE", data_class="STANDARD")
+    gcs.upload_json_atomic("test-data-standard", "photosphere_database_cloud.json", {})
+    gcs.upload_json_atomic(
+        "test-data-standard",
+        "en_photosphere_image_labelling_database_cloud.json",
+        {"0": "tree"},
+    )
+    gcs.upload_json_atomic(
+        "test-data-standard",
+        "en_photosphere_image_caption_database_cloud.json",
+        {"0": "Green tree."},
+    )
+    settings = PhotosphereSettings(
+        media_bucket="test-media-archive",
+        data_bucket="test-data-standard",
+        cache_dir=tmp_path / "cache",
+        models_dir=tmp_path / "models",
+    )
+    verified = verify_remote_databases(gcs, settings, lang="en")
+    assert verified.labels_count == 1
+
+    # Corrupt albums_raw shape raises StorageSyncError instead of raw TypeError.
+    gcs.upload_json_atomic(
+        "test-data-standard", "photosphere_albums.json", {"bad": True}
+    )
+    with pytest.raises(StorageSyncError, match="Invalid database schema"):
+        verify_remote_databases(gcs, settings, lang="en")
+
+    class StubOpusMT:
+        def __init__(self, *_args: Any, **_kwargs: Any) -> None:
+            pass
+
+        def prefetch(self, _lang: str) -> None:
+            pass
+
+        def translate_missing_entries(
+            self, src: Any, tgt: Any, lang: str, **_kwargs: Any
+        ) -> int:
+            for k, v in src.store.items():
+                tgt.set_value_at_index(k, f"{lang}:{v}")
+            return len(src.store)
+
+        def release(self) -> None:
+            pass
+
+    monkeypatch.setattr("photosphere.ai.translator.OpusMTTranslator", StubOpusMT)
+    prefetch_summary = prefetch_all_models(
+        models_dir=tmp_path / "models", include_vision=False, langs=("it",)
+    )
+    assert prefetch_summary.languages == ["it"]
+    tr_summary = sync_target_language_dictionaries(
+        gcs,
+        settings,
+        target_lang="it",
+        verify_bucket_classes=False,
+        show_progress=False,
+    )
+    assert tr_summary.total_translated == 2
+
+
+def test_main_and_verify_db_lazy_imports_in_subprocess() -> None:
+    import subprocess
+    import sys
+
+    code = """
+import sys
+import photosphere.main  # noqa: F401
+forbidden = [
+    "av",
+    "pillow_heif",
+    "imagehash",
+    "google.cloud.storage",
+    "requests",
+    "google.auth",
+    "rich",
+    "photosphere.ai",
+]
+loaded = [m for m in forbidden if m in sys.modules]
+assert not loaded, f"Eagerly imported on photosphere.main: {loaded}"
+
+from photosphere.pipeline.verify import verify_remote_databases  # noqa: F401
+assert "photosphere.ai" not in sys.modules, (
+    "verify_remote_databases imported photosphere.ai"
+)
+"""
+    res = subprocess.run(
+        [sys.executable, "-c", code],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res.returncode == 0, res.stderr or res.stdout

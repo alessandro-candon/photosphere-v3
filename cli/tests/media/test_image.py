@@ -29,7 +29,7 @@ def test_image_processor_scales_thumbnails_transposes_exif_and_preserves_rgba(
     processor = ImageProcessor()
     thumb_dir = tmp_path / "thumbs"
 
-    png_meta = processor.process(png_path, thumb_dir)
+    png_meta, _ = processor.process_for_ingest(png_path, thumb_dir)
     assert png_meta.file_type == FileType.IMAGE
     assert png_meta.average_hash is not None
     assert len(png_meta.average_hash) == 64
@@ -40,7 +40,7 @@ def test_image_processor_scales_thumbnails_transposes_exif_and_preserves_rgba(
         assert max(png_thumb.size) == THUMBNAIL_PIXEL_SIZE
         assert png_thumb.size == (280, 140)
 
-    jpg_meta = processor.process(jpg_path, thumb_dir, sha1="c" * 40)
+    jpg_meta, _ = processor.process_for_ingest(jpg_path, thumb_dir, sha1="c" * 40)
     assert jpg_meta.sha1 == "c" * 40
     assert jpg_meta.thumbnail_path is not None
     with Image.open(jpg_meta.thumbnail_path) as jpg_thumb:
@@ -55,7 +55,7 @@ def test_image_processor_raises_media_decode_error_on_corrupt_file(
     bad_img = tmp_path / "corrupt.jpg"
     bad_img.write_bytes(b"not-a-valid-jpeg")
     with pytest.raises(MediaDecodeError, match="Failed to decode image"):
-        ImageProcessor().process(bad_img, tmp_path / "thumbs")
+        ImageProcessor().process_for_ingest(bad_img, tmp_path / "thumbs")
 
 
 def test_exif_datetime_and_gps_parsers() -> None:
@@ -76,6 +76,14 @@ def test_exif_datetime_and_gps_parsers() -> None:
         None,
         None,
     )
+    assert _extract_gps_pair({1: "N", 2: (999.0, 0, 0), 3: "E", 4: (9.0, 0, 0)}) == (
+        None,
+        None,
+    )
+    assert _extract_gps_pair({1: "N", 2: (45.0, 0, 0), 3: "W", 4: (250.0, 0, 0)}) == (
+        None,
+        None,
+    )
 
 
 def test_process_for_ingest_single_pass_cascade_and_skip_thumbnail(
@@ -87,7 +95,7 @@ def test_process_for_ingest_single_pass_cascade_and_skip_thumbnail(
     processor = ImageProcessor()
     thumb_dir = tmp_path / "thumbs"
 
-    baseline = processor.process(jpg_path, thumb_dir / "baseline")
+    baseline, _ = processor.process_for_ingest(jpg_path, thumb_dir / "baseline")
     meta, ai_image = processor.process_for_ingest(
         jpg_path,
         thumb_dir / "cascade",

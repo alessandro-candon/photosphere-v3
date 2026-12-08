@@ -6,21 +6,14 @@ import mimetypes
 import tempfile
 import time
 from pathlib import Path
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 import structlog
 from PIL import Image
 from pydantic import BaseModel, Field
 
-from photosphere.ai.protocol import (
-    AIProvider,
-    analyze_with_retry,
-    load_optional_ai_provider,
-    release_ai_provider,
-)
-from photosphere.ai.translator import EasyNMTTranslator, KeyValueStore
 from photosphere.config import PhotosphereSettings, RoutingMode
-from photosphere.dedup.hashing import PerceptualHashIndex, find_similar_annotated_record
+from photosphere.dedup.hashing import PerceptualHashIndex
 from photosphere.dedup.skipped import SkippedManager, SkipReason
 from photosphere.media.base import (
     MediaDecodeError,
@@ -43,10 +36,16 @@ from photosphere.pipeline.common import (
     load_remote_kv_store,
     load_remote_media_db,
     sync_target_language_dictionaries,
+    verify_buckets,
 )
 from photosphere.progress import tqdm_progress, truncate_label
 from photosphere.storage.checkpoint import CheckpointEntry, CheckpointStore
 from photosphere.storage.gcs_client import GCSStorageClient
+from photosphere.storage.kv_store import KeyValueStore
+
+if TYPE_CHECKING:
+    from photosphere.ai.protocol import AIProvider
+    from photosphere.ai.translator import OpusMTTranslator
 
 logger = structlog.get_logger(__name__)
 
@@ -121,7 +120,16 @@ def _build_remote_object_key(
 def _build_record_from_checkpoint(
     metadata: MediaMetadata,
     entry: CheckpointEntry,
+    *,
+    en_labels: KeyValueStore,
+    en_captions: KeyValueStore,
 ) -> MediaRecord:
+    label_indexes = (
+        en_labels.add_unique_multiple_values(entry.labels) if entry.labels else []
+    )
+    caption_index = (
+        en_captions.add_unique_value(entry.caption) if entry.caption else None
+    )
     return MediaRecord(
         hash=metadata.sha1,
         average_hash=metadata.average_hash,
@@ -133,8 +141,8 @@ def _build_record_from_checkpoint(
         latitude=metadata.latitude,
         longitude=metadata.longitude,
         geohash=metadata.geohash,
-        label_indexes=entry.label_indexes,
-        caption_index=entry.caption_index,
+        label_indexes=label_indexes,
+        caption_index=caption_index,
     )
 
 
@@ -146,7 +154,7 @@ class IngestPipeline:
         settings: PhotosphereSettings,
         gcs_client: GCSStorageClient,
         ai_provider: AIProvider | None = None,
-        translator: EasyNMTTranslator | None = None,
+        translator: OpusMTTranslator | None = None,
     ) -> None:
         self.settings = settings
         self.gcs = gcs_client
@@ -165,14 +173,20 @@ class IngestPipeline:
         return load_remote_media_db(self.gcs, self.settings, init_db=init_db)
 
     def _load_kv_store(
-        self, object_name: str, *, allow_missing: bool
+        self, object_name: str, *, allow_missing: bool, flush: bool = True
     ) -> tuple[KeyValueStore, int | None]:
         return load_remote_kv_store(
-            self.gcs, self.settings, object_name, allow_missing=allow_missing
+            self.gcs,
+            self.settings,
+            object_name,
+            allow_missing=allow_missing,
+            flush=flush,
         )
 
     def _resolve_ai_provider(self) -> AIProvider:
         if self.ai_provider is None:
+            from photosphere.ai.protocol import load_optional_ai_provider
+
             self.ai_provider = create_ai_provider(
                 self.settings, loader=load_optional_ai_provider
             )
@@ -191,13 +205,12 @@ class IngestPipeline:
         ai_image: Image.Image | None = None,
     ) -> tuple[list[int], int | None]:
         dedup_started = time.perf_counter()
-        similar = (
-            hash_index.find_similar(metadata.average_hash)
+        active_index = (
+            hash_index
             if hash_index is not None
-            else find_similar_annotated_record(
-                metadata.average_hash, db_records.values()
-            )
+            else PerceptualHashIndex.from_records(db_records.values())
         )
+        similar = active_index.find_similar(metadata.average_hash)
         dedup_ms = (time.perf_counter() - dedup_started) * 1000
         if similar is not None:
             summary.reused_annotations += 1
@@ -210,6 +223,8 @@ class IngestPipeline:
 
         if no_ai:
             return [], None
+
+        from photosphere.ai.protocol import analyze_with_retry
 
         provider = self._resolve_ai_provider()
         target_image = (
@@ -302,7 +317,12 @@ class IngestPipeline:
                     ai_max_image_size=ai_max_image_size,
                 )
             else:
-                metadata = self.video_processor.process(file_path, thumb_dir, sha1=sha1)
+                metadata = self.video_processor.process(
+                    file_path,
+                    thumb_dir,
+                    sha1=sha1,
+                    generate_thumbnail=generate_thumbnail,
+                )
                 ai_image = None
         except MediaDecodeError as exc:
             logger.warning(
@@ -440,6 +460,12 @@ class IngestPipeline:
             and not no_ai
         )
 
+        generate_thumb = (
+            not is_resumable
+            and not is_duplicate
+            and (not dry_run or (preview_ai and media_type == FileType.VIDEO))
+        )
+
         metadata, ai_image = self._extract_media_or_skip(
             file_path,
             input_dir,
@@ -448,7 +474,7 @@ class IngestPipeline:
             sha1=sha1,
             dry_run=dry_run,
             summary=summary,
-            generate_thumbnail=not is_resumable and not is_duplicate,
+            generate_thumbnail=generate_thumb,
             extract_exif=not is_duplicate,
             ai_max_image_size=(
                 self.settings.ai_max_image_size if need_ai_image else None
@@ -461,7 +487,9 @@ class IngestPipeline:
             if is_resumable:
                 resumable_sha1s.remove(metadata.sha1)
                 entry = self.checkpoint.entries[metadata.sha1]
-                record = _build_record_from_checkpoint(metadata, entry)
+                record = _build_record_from_checkpoint(
+                    metadata, entry, en_labels=en_labels, en_captions=en_captions
+                )
                 db_records[metadata.sha1] = record
                 if hash_index is not None:
                     hash_index.add(record)
@@ -550,14 +578,24 @@ class IngestPipeline:
                 ai_image.close()
 
         source_uri, thumb_uri = self._upload_media_pair(metadata, source_key)
+        checkpoint_labels = [
+            en_labels.store[str(idx)]
+            for idx in label_indexes
+            if str(idx) in en_labels.store
+        ]
+        checkpoint_caption = (
+            en_captions.store.get(str(caption_index))
+            if caption_index is not None
+            else None
+        )
         self.checkpoint.record(
             CheckpointEntry(
                 sha1=metadata.sha1,
                 routing_mode=routing_mode,
                 source_bucket_uri=source_uri,
                 thumbnail_bucket_uri=thumb_uri,
-                label_indexes=label_indexes,
-                caption_index=caption_index,
+                labels=checkpoint_labels,
+                caption=checkpoint_caption,
             )
         )
 
@@ -608,21 +646,24 @@ class IngestPipeline:
         en_captions: KeyValueStore,
         *,
         summary: IngestSummary,
+        en_dict_grew: bool = False,
         show_progress: bool = True,
     ) -> None:
         target_lang = self.settings.target_lang
         if target_lang != "en" and (
-            self.translator is not None or summary.ai_annotated > 0
+            self.translator is not None or summary.ai_annotated > 0 or en_dict_grew
         ):
-            summary.translated_entries += sync_target_language_dictionaries(
+            result = sync_target_language_dictionaries(
                 self.gcs,
                 self.settings,
                 en_labels,
                 en_captions,
                 translator=self.translator,
                 target_lang=target_lang,
+                verify_bucket_classes=False,
                 show_progress=show_progress,
             )
+            summary.translated_entries += result.total_translated
 
     def run(
         self,
@@ -637,24 +678,20 @@ class IngestPipeline:
         show_progress: bool = True,
     ) -> IngestSummary:
         """Execute full local-to-GCS ingestion pipeline."""
-        self.gcs.verify_bucket_classes(
-            self.settings.media_bucket,
-            self.settings.data_bucket,
-            expected_media_class=self.settings.media_storage_class,
-            expected_data_class=self.settings.data_storage_class,
-            strict=not dry_run,
-        )
+        verify_buckets(self.gcs, self.settings, strict=not dry_run)
         if not dry_run:
             self.checkpoint.validate_routing_mode(routing_mode)
         resumable_sha1s = set(self.checkpoint.entries.keys()) if not dry_run else set()
 
         db_records, db_gen = self._load_remote_db(init_db=init_db)
         en_labels, en_labels_gen = self._load_kv_store(
-            f"en_{LABELS_DB_SUFFIX}", allow_missing=init_db
+            f"en_{LABELS_DB_SUFFIX}", allow_missing=init_db, flush=not dry_run
         )
         en_captions, en_captions_gen = self._load_kv_store(
-            f"en_{CAPTIONS_DB_SUFFIX}", allow_missing=init_db
+            f"en_{CAPTIONS_DB_SUFFIX}", allow_missing=init_db, flush=not dry_run
         )
+        initial_en_labels_count = len(en_labels.store)
+        initial_en_captions_count = len(en_captions.store)
         known_target_uris: set[str] = {
             rec.source_bucket_uri
             for rec in db_records.values()
@@ -726,22 +763,39 @@ class IngestPipeline:
                             summary.periodic_commits += 1
 
         if dry_run and preview_ai:
-            release_ai_provider(self.ai_provider)
-        elif not dry_run and (
-            uncommitted_uploads > 0 or summary.resumed_from_checkpoint > 0 or init_db
-        ):
-            db_gen, en_labels_gen, en_captions_gen = self._commit_databases(
-                db_records,
-                db_gen,
-                en_labels,
-                en_labels_gen,
-                en_captions,
-                en_captions_gen,
+            if self.ai_provider is not None:
+                from photosphere.ai.protocol import release_ai_provider
+
+                release_ai_provider(self.ai_provider)
+        elif not dry_run:
+            if (
+                uncommitted_uploads > 0
+                or summary.resumed_from_checkpoint > 0
+                or init_db
+            ):
+                db_gen, en_labels_gen, en_captions_gen = self._commit_databases(
+                    db_records,
+                    db_gen,
+                    en_labels,
+                    en_labels_gen,
+                    en_captions,
+                    en_captions_gen,
+                )
+                self.checkpoint.clear()
+            if self.ai_provider is not None:
+                from photosphere.ai.protocol import release_ai_provider
+
+                release_ai_provider(self.ai_provider)
+            en_dict_grew = (
+                len(en_labels.store) > initial_en_labels_count
+                or len(en_captions.store) > initial_en_captions_count
             )
-            self.checkpoint.clear()
-            release_ai_provider(self.ai_provider)
             self._run_translation(
-                en_labels, en_captions, summary=summary, show_progress=show_progress
+                en_labels,
+                en_captions,
+                summary=summary,
+                en_dict_grew=en_dict_grew,
+                show_progress=show_progress,
             )
 
         logger.info("ingest_finished", **summary.model_dump())

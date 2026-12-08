@@ -24,8 +24,8 @@ class CheckpointEntry(BaseModel):
     routing_mode: RoutingMode = "chronological"
     source_bucket_uri: str
     thumbnail_bucket_uri: str | None = None
-    label_indexes: list[int] = Field(default_factory=list)
-    caption_index: int | None = None
+    labels: list[str] = Field(default_factory=list)
+    caption: str | None = None
     recorded_at: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
 
 
@@ -76,10 +76,6 @@ class CheckpointStore:
                 f"which conflicts with --routing-mode {routing_mode}. "
                 "Resume with the matching mode or remove the checkpoint file."
             )
-
-    def is_completed(self, sha1: str) -> bool:
-        """Return True if SHA-1 hash is already recorded in checkpoint."""
-        return sha1 in self.entries
 
     def record(self, entry: CheckpointEntry) -> None:
         """Append a completed entry to the NDJSON log and flush to disk."""
