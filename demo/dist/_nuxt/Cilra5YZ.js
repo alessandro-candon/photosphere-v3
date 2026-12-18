@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{$ as e,A as t,F as n,X as r,h as i,i as a,ot as o,v as s,vt as c}from"#entry";import{n as l,t as u}from"./KfIaiZEn.js";var d=n({__name:`default`,setup(n){let d=s(),f=a(),{theme:p}=i(f),{isAuthenticated:m,userEmail:h,logout:g}=u();return(n,i)=>(r(),t(l,{authenticated:c(m),"user-email":c(h),"current-path":c(d).path,theme:c(p),onLogout:c(g),onToggleTheme:c(f).toggleTheme},{default:o(()=>[e(n.$slots,`default`)]),_:3},8,[`authenticated`,`user-email`,`current-path`,`theme`,`onLogout`,`onToggleTheme`]))}});export{d as default};

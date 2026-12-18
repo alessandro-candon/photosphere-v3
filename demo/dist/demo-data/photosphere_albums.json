@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Travel Highlights",
+    "hashes": [
+      "bf74d307096d64c45efae1c9606415409fa03cf7",
+      "ef6652104e8064203411c1f4d5b60d6f80a59954",
+      "024d411243d985aefdb3d598db2fefd7730db1a3",
+      "6aae1fc887a7833bf046b359e7bfc7907135aad9",
+      "0c0962ff66f0b4b381a3261d4a1ec372ef02c59a",
+      "8ef86f5ea3d15c2dfa9668437cdae6ca9e07b8cf",
+      "3fcb6fd0c4dd699a1aa22dfa67f040e178bb0c72",
+      "0f6e1f647f5c557fa3a2bfe76c9b02cfcdb4ae36",
+      "681978f63a72ecfe632440d1755210d9142125bd",
+      "a929b8d7267855cca52a564b70e9058411b73b4a",
+      "0014d71af95c691a054962b3db8141752dbafca0",
+      "3ff0ea436fee4c9a2c47ce419873d7dbe5a42351",
+      "4a20cbafea17d7cd3bdeb39716b365f160243aa3"
+    ]
+  },
+  {
+    "name": "Nature & Light",
+    "hashes": [
+      "bf74d307096d64c45efae1c9606415409fa03cf7",
+      "523fbaf27ae47da48651e447cf89a1cebc1a44c1",
+      "024d411243d985aefdb3d598db2fefd7730db1a3",
+      "865dcaa8b4a2233f875c92a98272c78368247d1f",
+      "0c0962ff66f0b4b381a3261d4a1ec372ef02c59a",
+      "6e9c39bcc092812f627b9d715bb872a53bdf4b7e",
+      "3fcb6fd0c4dd699a1aa22dfa67f040e178bb0c72",
+      "afbc57e26527036853da6aa2aab91a28cc4db6d0",
+      "681978f63a72ecfe632440d1755210d9142125bd",
+      "456bb7125821972183b1085ac6c1379fe14e55fd"
+    ]
+  },
+  {
+    "name": "Urban & Architecture",
+    "hashes": [
+      "ef6652104e8064203411c1f4d5b60d6f80a59954",
+      "6aae1fc887a7833bf046b359e7bfc7907135aad9",
+      "8ef86f5ea3d15c2dfa9668437cdae6ca9e07b8cf",
+      "0f6e1f647f5c557fa3a2bfe76c9b02cfcdb4ae36",
+      "a929b8d7267855cca52a564b70e9058411b73b4a"
+    ]
+  },
+  {
+    "name": "Editorial & Portraits",
+    "hashes": [
+      "34543435ace1784180f1fd563931f678864d165b",
+      "ade057487695a4d4f9d52baec68cbb637591d4ed",
+      "1e800be6692480d9b2fede921c6daa2a47cd96d7",
+      "87bc9f1064bdedda01f09ccedce00b44e44822ff"
+    ]
+  }
+]
