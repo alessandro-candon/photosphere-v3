@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  cli:
+    name: CLI (Lint, Typecheck, Test)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: cli
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081 # v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: cli/uv.lock
+
+      - name: Install CLI dependencies
+        run: uv sync --locked --dev
+
+      - name: Lint and check formatting (ruff)
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Type-check (pyright & mypy)
+        run: |
+          uv run pyright src tests
+          uv run mypy src tests
+
+      - name: Run unit and integration tests (pytest)
+        run: uv run pytest tests
+
+  ssr:
+    name: SSR (Format, Typecheck, Test, Build)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: ssr
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+        with:
+          version: 12
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: ssr/pnpm-lock.yaml
+
+      - name: Install SSR dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check formatting (prettier)
+        run: pnpm format
+
+      - name: Type-check (nuxt typecheck & vue-tsc)
+        run: pnpm type-check
+
+      - name: Run tests (vitest)
+        run: pnpm test
+
+      - name: Build SSR app
+        env:
+          PHOTOSPHERE_SKIP_BUILD_CONFIG: "1"
+        run: pnpm build
