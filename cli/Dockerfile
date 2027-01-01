@@ -23,7 +23,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     fi
 
 # ---- bootstrap (used by `docker compose run --rm init` before config exists) -
-FROM python:3.12-slim-bookworm AS bootstrap
+FROM python:3.15-slim-bookworm AS bootstrap
 
 RUN useradd --create-home --uid 1000 appuser
 WORKDIR /app
